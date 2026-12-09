@@ -28,9 +28,6 @@ import net.kyori.adventure.identity.Identity;
 import net.kyori.adventure.text.Component;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.spongepowered.api.Server;
-import org.spongepowered.api.advancement.Advancement;
-import org.spongepowered.api.advancement.AdvancementProgress;
-import org.spongepowered.api.advancement.AdvancementTree;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.data.type.SkinPart;
 import org.spongepowered.api.data.value.MapValue;
@@ -40,7 +37,6 @@ import org.spongepowered.api.entity.Entity;
 import org.spongepowered.api.entity.living.player.CooldownTracker;
 import org.spongepowered.api.entity.living.player.Player;
 import org.spongepowered.api.entity.living.player.User;
-import org.spongepowered.api.entity.living.player.chat.ChatVisibility;
 import org.spongepowered.api.entity.living.player.gamemode.GameMode;
 import org.spongepowered.api.entity.living.player.tab.TabList;
 import org.spongepowered.api.event.Cause;
@@ -48,10 +44,7 @@ import org.spongepowered.api.item.inventory.Container;
 import org.spongepowered.api.item.inventory.Inventory;
 import org.spongepowered.api.network.ServerConnectionState;
 import org.spongepowered.api.network.ServerSideConnection;
-import org.spongepowered.api.scoreboard.Scoreboard;
 import org.spongepowered.api.service.permission.Subject;
-import org.spongepowered.api.statistic.Statistic;
-import org.spongepowered.api.world.border.WorldBorder;
 import org.spongepowered.api.world.server.ServerWorld;
 import org.spongepowered.plugin.PluginContainer;
 
@@ -136,15 +129,6 @@ public interface ServerPlayer extends Player, Subject {
     }
 
     /**
-     * {@link Keys#CHAT_VISIBILITY}
-     *
-     * @return Chat visibility setting
-     */
-    default Value.Mutable<ChatVisibility> chatVisibility() {
-        return this.requireValue(Keys.CHAT_VISIBILITY).asMutable();
-    }
-
-    /**
      * {@link Keys#CHAT_COLORS_ENABLED}
      *
      * @return Whether colors are enabled in chat
@@ -217,20 +201,6 @@ public interface ServerPlayer extends Player, Subject {
     boolean kick(Component reason);
 
     /**
-     * Gets the {@link Scoreboard} displayed to the player.
-     *
-     * @return The scoreboard displayed to the player
-     */
-    Scoreboard scoreboard();
-
-    /**
-     * Sets the {@link Scoreboard} displayed to the player.
-     *
-     * @param scoreboard The scoreboard to display
-     */
-    void setScoreboard(Scoreboard scoreboard);
-
-    /**
      * Manually respawns the player.
      *
      * <p>If the player is not dead, this method will return {@code false}</p>
@@ -240,56 +210,12 @@ public interface ServerPlayer extends Player, Subject {
     boolean respawn();
 
     /**
-     * Gets the {@link WorldBorder} for this player, if present. If no border is
-     * set, an empty {@code Optional} is returned.
-     *
-     * @return The {@code WorldBorder} of this player as an {@code Optional}, if
-     *     present
-     */
-    Optional<WorldBorder> worldBorder();
-
-    /**
-     * Sets the {@link WorldBorder} that this player sees. If {@code null}, the
-     * border is unset, reverting to the border of the world the player is
-     * currently in.
-     *
-     * <p>The values that are set may be altered by events, so users should
-     * check the returned value if they need to know if an event altered the
-     * values in some way. If no alterations were made, the supplied object
-     * and the returned object (within the optional) will be the same.</p>
-     *
-     * @param border The world border to be used, may be {@code null}
-     * @return the values that were actually set, which may be different
-     *         from those requested. If the result is an empty optional,
-     *         then the player does not have a personal border, and uses
-     *         that of the world they are in instead.
-     */
-    Optional<WorldBorder> setWorldBorder(@Nullable WorldBorder border);
-
-    /**
      * Gets the {@link CooldownTracker} for this player, allowing control
      * over the player's item cooldowns.
      *
      * @return This player's cooldown tracker
      */
     CooldownTracker cooldownTracker();
-
-    /**
-     * Gets the {@link AdvancementProgress} for the
-     * specified {@link Advancement}.
-     *
-     * @param advancement The advancement
-     * @return The advancement progress
-     */
-    AdvancementProgress progress(Advancement advancement);
-
-    /**
-     * Gets all the {@link AdvancementTree}s that this
-     * {@link Player} already unlocked.
-     *
-     * @return The advancement trees
-     */
-    Collection<AdvancementTree> unlockedAdvancementTrees();
 
     /**
      * {@link Keys#HAS_VIEWED_CREDITS}
@@ -335,15 +261,6 @@ public interface ServerPlayer extends Player, Subject {
      */
     default Value<GameMode> previousGameMode() {
         return this.requireValue(Keys.PREVIOUS_GAME_MODE);
-    }
-
-    /**
-     * {@link Keys#STATISTICS}
-     *
-     * @return The statistics of the player
-     */
-    default MapValue.Mutable<Statistic, Long> statistics() {
-        return this.requireValue(Keys.STATISTICS).asMutable();
     }
 
     /**

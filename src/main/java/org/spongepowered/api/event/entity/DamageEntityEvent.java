@@ -24,53 +24,46 @@
  */
 package org.spongepowered.api.event.entity;
 
-import org.spongepowered.api.block.entity.carrier.Dispenser;
 import org.spongepowered.api.entity.Entity;
-import org.spongepowered.api.entity.living.monster.skeleton.Skeleton;
 import org.spongepowered.api.entity.living.player.Player;
-import org.spongepowered.api.entity.projectile.arrow.ArrowLike;
 import org.spongepowered.api.event.Cause;
-import org.spongepowered.api.event.cause.entity.damage.DamageType;
-import org.spongepowered.api.event.cause.entity.damage.source.DamageSource;
 import org.spongepowered.api.event.impl.entity.AbstractDamageEntityEventPost;
-import org.spongepowered.api.item.ItemTypes;
 import org.spongepowered.api.item.inventory.ItemStack;
 import org.spongepowered.api.world.World;
-import org.spongepowered.api.world.difficulty.Difficulties;
 import org.spongepowered.api.world.difficulty.Difficulty;
 import org.spongepowered.eventgen.annotations.ImplementedBy;
 import org.spongepowered.eventgen.annotations.PropertySettings;
 
 /**
  * Represents the base event for when an {@link Entity} is being "damaged".
- * The uniqueness of this event is that all {@link DamageSource}s can deal
+ * The uniqueness of this event is that all {@code DamageSource}s can deal
  * varying amounts of damage with varying modifiers based on various reasons.
  * Due to this ambiguous variety of information that is possible to provide,
  * the {@link DamageEntityEvent} can be summarized as so:
  *
- * <p>An {@link ArrowLike},
- *  that was shot by a {@link Skeleton},
- *    with an enchanted {@link ItemTypes#BOW} {@link ItemStack},
+ * <p>An {@code ArrowLike},
+ *  that was shot by a {@code Skeleton},
+ *    with an enchanted {@code ItemTypes#BOW} {@link ItemStack},
  *  when the {@link World} {@link Difficulty} was set to
- *  {@link Difficulties#HARD},
+ *  {@code Difficulties#HARD},
  * will deal possibly "5" damage to any {@link Entity} it hits.
  * </p>
  *
  * <p>The issue with representing this type of "logic flow" is that a
- * particular amount of damage from a {@link DamageSource}, even if specified
- * to a particular {@link DamageType}, has no static finalized amount of damage
+ * particular amount of damage from a {@code DamageSource}, even if specified
+ * to a particular {@code DamageType}, has no static finalized amount of damage
  * to deal to a particular {@link Entity}. To properly represent this,
- * a {@link DamageSource} has various "states" such as:
- * {@link DamageSource#isMagic()}, or {@link DamageSource#isBypassingArmor()}.
- * Quite simply, the {@link DamageSource} will always be the "first" element
+ * a {@code DamageSource} has various "states" such as:
+ * {@code DamageSource#isMagic()}, or {@code DamageSource#isBypassingArmor()}.
+ * Quite simply, the {@code DamageSource} will always be the "first" element
  * within a {@link Cause} that can be retrieved from {@link #cause()}.</p>
  *
  * <p>Next, any additional "aides" in attacking the {@link Entity} will
  * be included in order of "priority of relation" to "attacking" the entity. In
  * short, if another {@link Entity} is considered a "team member" to the
  * attacking {@link Entity}, the "team member" may be a second element within
- * the {@link Cause}. The same can be said if an {@link ArrowLike} was shot from
- * a {@link Dispenser} that was triggered by a {@link Player} flipping a
+ * the {@link Cause}. The same can be said if an {@code ArrowLike} was shot from
+ * a {@code Dispenser} that was triggered by a {@link Player} flipping a
  * switch.</p>
  */
 public interface DamageEntityEvent extends DamageCalculationEvent {

@@ -16,3 +16,13 @@ dependencyResolutionManagement {
     repositoriesMode = RepositoriesMode.FAIL_ON_PROJECT_REPOS
     pluginManagement.repositories.forEach(repositories::add)
 }
+
+// The root project is core (org.spongepowered:spongeapi). Content is split per Minecraft version, with what every
+// supported version has in common in content:shared; incubating holds mechanics that have no stability guarantee yet.
+include("content:shared")
+include("content:minecraft-26.4")
+include("content:minecraft-26.3")
+include("content:minecraft-26.2")
+include("content:minecraft-26.1")
+include("incubating")
+include("bom")

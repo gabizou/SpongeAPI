@@ -32,7 +32,7 @@ import java.util.UUID;
 
 /**
  * A team member represents something which has a meaningful {@link Component}
- * representation on a {@link Team}. The client may be able to link the team
+ * representation on a {@code Team}. The client may be able to link the team
  * {@link Component} entry to a particular object, and perform extra functionality.
  *
  * <p>Examples include:</p>
@@ -47,7 +47,7 @@ public interface TeamMember {
 
     /**
      * Gets a {@link Component} representing this team member, suitable for adding
-     * to an {@link Team} with {@link Team#addMember(Component)}.
+     * to an {@code Team} with {@code Team#addMember(Component)}.
      *
      * @return an {@link Component} representing this team member
      */

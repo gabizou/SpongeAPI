@@ -29,7 +29,6 @@ import net.kyori.adventure.audience.Audience;
 import org.spongepowered.api.ResourceKey;
 import org.spongepowered.api.block.BlockSnapshot;
 import org.spongepowered.api.block.BlockState;
-import org.spongepowered.api.block.BlockTypes;
 import org.spongepowered.api.block.transaction.BlockTransaction;
 import org.spongepowered.api.data.type.HandType;
 import org.spongepowered.api.entity.Entity;
@@ -38,11 +37,7 @@ import org.spongepowered.api.entity.living.player.CooldownTracker;
 import org.spongepowered.api.entity.living.player.Player;
 import org.spongepowered.api.entity.living.player.User;
 import org.spongepowered.api.event.block.InteractBlockEvent;
-import org.spongepowered.api.event.cause.entity.DismountType;
-import org.spongepowered.api.event.cause.entity.MovementType;
 import org.spongepowered.api.event.cause.entity.SpawnType;
-import org.spongepowered.api.event.cause.entity.damage.DamageType;
-import org.spongepowered.api.event.cause.entity.damage.source.DamageSource;
 import org.spongepowered.api.event.item.inventory.InteractItemEvent;
 import org.spongepowered.api.item.inventory.ItemStackSnapshot;
 import org.spongepowered.api.profile.GameProfile;
@@ -53,8 +48,6 @@ import org.spongepowered.api.world.LocatableBlock;
 import org.spongepowered.api.world.Location;
 import org.spongepowered.api.world.World;
 import org.spongepowered.api.world.explosion.Explosion;
-import org.spongepowered.api.world.portal.Portal;
-import org.spongepowered.api.world.portal.PortalLogic;
 import org.spongepowered.api.world.server.ServerLocation;
 import org.spongepowered.api.world.server.ServerWorld;
 import org.spongepowered.eventgen.annotations.NoFactoryMethod;
@@ -123,16 +116,6 @@ public final class EventContextKeys {
     public static final EventContextKey<UUID> CREATOR = EventContextKeys.key(ResourceKey.sponge("creator"), UUID.class);
 
     /**
-     * Represents the {@link DamageType} to an entity.
-     */
-    public static final EventContextKey<DamageType> DAMAGE_TYPE = EventContextKeys.key(ResourceKey.sponge("damage_type"), DamageType.class);
-
-    /**
-     * Used when a {@link Player} dismounts from an {@link Entity}.
-     */
-    public static final EventContextKey<DismountType> DISMOUNT_TYPE = EventContextKeys.key(ResourceKey.sponge("dismount_type"), DismountType.class);
-
-    /**
      * Represents the target {@link Entity}.
      * <p>
      * Used when an entity, such as a Player, targets an entity via an
@@ -180,20 +163,10 @@ public final class EventContextKeys {
     public static final EventContextKey<Ticks> ITEM_COOLDOWN = EventContextKeys.key(ResourceKey.sponge("item_cooldown"), Ticks.class);
 
     /**
-     * Represents the last {@link DamageSource} to an {@link Entity}.
-     */
-    public static final EventContextKey<DamageSource> LAST_DAMAGE_SOURCE = EventContextKeys.key(ResourceKey.sponge("last_damage_source"), DamageSource.class);
-
-    /**
      * Used during command execution, indicates the {@link ServerLocation} that the
      * command is centered around.
      */
     public static final EventContextKey<ServerLocation> LOCATION = EventContextKeys.key(ResourceKey.sponge("location"), ServerLocation.class);
-
-    /**
-     * Represents the {@link MovementType} when an entity moves.
-     */
-    public static final EventContextKey<MovementType> MOVEMENT_TYPE = EventContextKeys.key(ResourceKey.sponge("movement_type"), MovementType.class);
 
     /**
      * Represents the source {@link BlockSnapshot} of a block notification.
@@ -206,12 +179,12 @@ public final class EventContextKeys {
     public static final EventContextKey<UUID> NOTIFIER = EventContextKeys.key(ResourceKey.sponge("notifier"), UUID.class);
 
     /**
-     * Used when a {@link BlockTypes#PISTON_HEAD} extends.
+     * Used when a {@code BlockTypes#PISTON_HEAD} extends.
      */
     public static final EventContextKey<ServerWorld> PISTON_EXTEND = EventContextKeys.key(ResourceKey.sponge("piston_extend"), ServerWorld.class);
 
     /**
-     * Used when a {@link BlockTypes#PISTON_HEAD} retracts.
+     * Used when a {@code BlockTypes#PISTON_HEAD} retracts.
      */
     public static final EventContextKey<ServerWorld> PISTON_RETRACT = EventContextKeys.key(ResourceKey.sponge("piston_retract"), ServerWorld.class);
 
@@ -234,16 +207,6 @@ public final class EventContextKeys {
      * Represents a {@link PluginContainer}.
      */
     public static final EventContextKey<PluginContainer> PLUGIN = EventContextKeys.key(ResourceKey.sponge("plugin"), PluginContainer.class);
-
-    /**
-     * Represents a {@link Portal}.
-     */
-    public static final EventContextKey<Portal> PORTAL = EventContextKeys.key(ResourceKey.sponge("portal"), Portal.class);
-
-    /**
-     * Represents a {@link PortalLogic}.
-     */
-    public static final EventContextKey<PortalLogic> PORTAL_LOGIC = EventContextKeys.key(ResourceKey.sponge("portal_logic"), PortalLogic.class);
 
     /**
      * Represents a {@link ProjectileSource}.

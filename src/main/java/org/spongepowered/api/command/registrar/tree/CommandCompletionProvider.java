@@ -25,7 +25,6 @@
 package org.spongepowered.api.command.registrar.tree;
 
 import org.spongepowered.api.command.parameter.managed.ValueCompleter;
-import org.spongepowered.api.util.annotation.CatalogedBy;
 
 /**
  * Used with {@link CommandTreeNodeTypes}, completion providers alter the
@@ -33,6 +32,5 @@ import org.spongepowered.api.util.annotation.CatalogedBy;
  * requiring a request to the server. They do not otherwise affect the
  * parse-time behaviour of a parameter.
  */
-@CatalogedBy(CommandCompletionProviders.class)
 public interface CommandCompletionProvider extends ValueCompleter {
 }

@@ -26,14 +26,8 @@ package org.spongepowered.api.event.cause.entity.damage;
 
 import org.spongepowered.api.ResourceKey;
 import org.spongepowered.api.Sponge;
-import org.spongepowered.api.effect.potion.PotionEffect;
-import org.spongepowered.api.effect.potion.PotionEffectType;
-import org.spongepowered.api.effect.potion.PotionEffectTypes;
 import org.spongepowered.api.entity.Entity;
 import org.spongepowered.api.entity.living.player.Player;
-import org.spongepowered.api.event.cause.entity.damage.source.DamageSource;
-import org.spongepowered.api.item.enchantment.Enchantment;
-import org.spongepowered.api.item.enchantment.EnchantmentType;
 import org.spongepowered.api.item.inventory.ItemStack;
 import org.spongepowered.api.item.inventory.ItemStackSnapshot;
 import org.spongepowered.api.registry.DefaultedRegistryReference;
@@ -53,7 +47,7 @@ public final class DamageStepTypes {
 
     /**
      * Represents a {@link DamageStep} that "absorbs" damage based on
-     * the {@link PotionEffectTypes#ABSORPTION} level on the
+     * the {@code PotionEffectTypes#ABSORPTION} level on the
      * {@link Entity}.
      */
     public static final DefaultedRegistryReference<DamageStepType> ABSORPTION = DamageStepTypes.key(ResourceKey.sponge("absorption"));
@@ -66,12 +60,12 @@ public final class DamageStepTypes {
 
     /**
      * Represents a {@link DamageStep} that will reduce damage based on
-     * the {@link EnchantmentType}s applicable to an {@link ItemStack} that is
+     * the {@code EnchantmentType}s applicable to an {@link ItemStack} that is
      * considered to be "armor" currently equipped on the owner.
      *
      * <p>Usually, within the {@link DamageStep#cause()} will reside
-     * an {@link ItemStackSnapshot} and an {@link Enchantment} signifying
-     * that the {@link EnchantmentType} of the {@link ItemStack} is modifying the
+     * an {@link ItemStackSnapshot} and an {@code Enchantment} signifying
+     * that the {@code EnchantmentType} of the {@link ItemStack} is modifying the
      * incoming/outgoing damage. There can be multiple {@link DamageStep}s
      * of this type in a single event due to the variety of possibilities in
      * customization of armor handling.</p>
@@ -93,12 +87,12 @@ public final class DamageStepTypes {
 
     /**
      * Represents a {@link DamageStep} that will reduce damage based on
-     * the {@link PotionEffectTypes#RESISTANCE} or any other
-     * {@link PotionEffectType} that can be deemed as reducing incoming damage.
+     * the {@code PotionEffectTypes#RESISTANCE} or any other
+     * {@code PotionEffectType} that can be deemed as reducing incoming damage.
      *
      * <p>Usually, within the {@link DamageStep#cause()} will reside
-     * a {@link PotionEffect} including the amplifier and duration, signifying
-     * that the {@link PotionEffectType} is modifying the incoming damage.</p>
+     * a {@code PotionEffect} including the amplifier and duration, signifying
+     * that the {@code PotionEffectType} is modifying the incoming damage.</p>
      */
     public static final DefaultedRegistryReference<DamageStepType> DEFENSIVE_POTION_EFFECT = DamageStepTypes.key(ResourceKey.sponge("defensive_potion_effect"));
 
@@ -117,17 +111,17 @@ public final class DamageStepTypes {
 
     /**
      * Represents a {@link DamageStep} that will modify freezing damage.
-     * E.g. {@link org.spongepowered.api.entity.living.monster.Blaze} take more damage from freezing sources.
+     * E.g. {@code org.spongepowered.api.content.entity.living.monster.Blaze} take more damage from freezing sources.
      */
     public static final DefaultedRegistryReference<DamageStepType> FREEZING_BONUS = DamageStepTypes.key(ResourceKey.sponge("freezing_bonus"));
 
     /**
      * Represents the {@link DamageStep} that will modify damage from
-     * a {@link DamageSource#source()} that is a {@link org.spongepowered.api.entity.FallingBlock}.
+     * a {@code DamageSource#source()} that is a {@code org.spongepowered.api.content.entity.FallingBlock}.
      *
      * <p>Usually, within the {@link DamageStep#cause()} will reside
-     * an {@link ItemStackSnapshot} and an {@link Enchantment} signifying
-     * that the {@link EnchantmentType} of the {@link ItemStack} is modifying the
+     * an {@link ItemStackSnapshot} and an {@code Enchantment} signifying
+     * that the {@code EnchantmentType} of the {@link ItemStack} is modifying the
      * incoming/outgoing damage.</p>
      */
     public static final DefaultedRegistryReference<DamageStepType> HARD_HAT = DamageStepTypes.key(ResourceKey.sponge("hard_hat"));
@@ -140,17 +134,17 @@ public final class DamageStepTypes {
 
     /**
      * Represents a {@link DamageStep} that will reduce outgoing damage
-     * based on a {@link PotionEffect}.
+     * based on a {@code PotionEffect}.
      *
      * <p>Usually, within the {@link DamageStep#cause()} will reside
-     * a {@link PotionEffect} including the amplifier and duration, signifying
-     * that the {@link PotionEffectType} is reducing the outgoing damage.</p>
+     * a {@code PotionEffect} including the amplifier and duration, signifying
+     * that the {@code PotionEffectType} is reducing the outgoing damage.</p>
      */
     public static final DefaultedRegistryReference<DamageStepType> NEGATIVE_POTION_EFFECT = DamageStepTypes.key(ResourceKey.sponge("negative_potion_effect"));
 
     /**
      * Represents the {@link DamageStep} that will increase damage from
-     * a {@link PotionEffect} affecting the attacker.
+     * a {@code PotionEffect} affecting the attacker.
      */
     public static final DefaultedRegistryReference<DamageStepType> OFFENSIVE_POTION_EFFECT = DamageStepTypes.key(ResourceKey.sponge("offensive_potion_effect"));
 
@@ -178,11 +172,11 @@ public final class DamageStepTypes {
 
     /**
      * Represents the {@link DamageStep} that will modify damage from
-     * an {@link EnchantmentType} on an equipped {@link ItemStack}.
+     * an {@code EnchantmentType} on an equipped {@link ItemStack}.
      *
      * <p>Usually, within the {@link DamageStep#cause()} will reside
-     * an {@link ItemStackSnapshot} and an {@link Enchantment} signifying
-     * that the {@link EnchantmentType} of the {@link ItemStack} is modifying the
+     * an {@link ItemStackSnapshot} and an {@code Enchantment} signifying
+     * that the {@code EnchantmentType} of the {@link ItemStack} is modifying the
      * incoming/outgoing damage.</p>
      */
     public static final DefaultedRegistryReference<DamageStepType> WEAPON_ENCHANTMENT = DamageStepTypes.key(ResourceKey.sponge("weapon_enchantment"));

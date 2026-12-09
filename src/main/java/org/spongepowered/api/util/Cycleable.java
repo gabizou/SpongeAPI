@@ -25,14 +25,13 @@
 package org.spongepowered.api.util;
 
 import org.spongepowered.api.block.BlockState;
-import org.spongepowered.api.data.type.DyeColor;
 
 /**
  * Represents a type of {@link Enum} or pseudo enum,
  * that can be "cycled" for the "next" value. The uses are
  * varying, but usually related to cycling {@link BlockState}s. Note that
  * {@link Cycleable} is <b>NOT</b> intended to cycle between "types" that have
- * no particular ordering, such as {@link DyeColor}, etc.
+ * no particular ordering, such as {@code DyeColor}, etc.
  * due to their non-ordered nature. Applying an ordering on such types is not
  * recommended as there is no logic to a particular ordering, except that of
  * which they are registered.

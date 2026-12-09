@@ -25,9 +25,7 @@
 package org.spongepowered.api.entity.ai.goal;
 
 import org.spongepowered.api.registry.DefaultedRegistryValue;
-import org.spongepowered.api.util.annotation.CatalogedBy;
 
-@CatalogedBy(GoalTypes.class)
 public interface GoalType extends DefaultedRegistryValue<GoalType> {
 
     /**

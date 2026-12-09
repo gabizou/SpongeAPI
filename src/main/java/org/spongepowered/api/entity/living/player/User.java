@@ -26,7 +26,6 @@ package org.spongepowered.api.entity.living.player;
 
 import org.spongepowered.api.ResourceKey;
 import org.spongepowered.api.Server;
-import org.spongepowered.api.block.entity.EnderChest;
 import org.spongepowered.api.data.DataHolder;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.data.value.MapValue;
@@ -39,7 +38,6 @@ import org.spongepowered.api.item.inventory.ArmorEquipable;
 import org.spongepowered.api.item.inventory.Carrier;
 import org.spongepowered.api.item.inventory.Inventory;
 import org.spongepowered.api.item.inventory.entity.PlayerInventory;
-import org.spongepowered.api.item.inventory.entity.UserInventory;
 import org.spongepowered.api.item.inventory.type.CarriedInventory;
 import org.spongepowered.api.profile.GameProfile;
 import org.spongepowered.api.service.permission.Subject;
@@ -142,14 +140,14 @@ public interface User extends DataHolder.Mutable, ArmorEquipable, Tamer, Subject
      * {@inheritDoc}
      *
      * Note that this may be either a {@link PlayerInventory} or
-     * {@link UserInventory}, depending on whether the user is online or not.
+     * {@code UserInventory}, depending on whether the user is online or not.
      */
     @Override
     CarriedInventory<? extends Carrier> inventory();
 
     /**
      * Gets the {@link Inventory} available for this Player's shared
-     * {@link EnderChest} contents.
+     * {@code EnderChest} contents.
      *
      * @return The ender chest inventory
      */

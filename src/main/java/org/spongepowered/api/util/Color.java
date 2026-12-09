@@ -32,7 +32,6 @@ import org.spongepowered.api.data.persistence.DataSerializable;
 import org.spongepowered.api.data.persistence.DataView;
 import org.spongepowered.api.data.persistence.InvalidDataException;
 import org.spongepowered.api.data.persistence.Queries;
-import org.spongepowered.api.data.type.DyeColor;
 import org.spongepowered.math.vector.Vector3d;
 import org.spongepowered.math.vector.Vector3f;
 import org.spongepowered.math.vector.Vector3i;
@@ -142,25 +141,6 @@ public final class Color implements DataSerializable, RGBLike {
      */
     public static Color of(final Vector3d vector3d) {
         return new Color((int) Math.round(vector3d.x()), (int) Math.round(vector3d.y()), (int) Math.round(vector3d.z()));
-    }
-
-    /**
-     * Creates a new {@link Color} combining the provided {@link DyeColor}
-     * objects. Since {@link DyeColor}s can be converted into {@link Color}
-     * objects themselves, their summation and average is taken into effect
-     * to properly mix the colors together.
-     *
-     * @param colors The colors to mix
-     * @return The final output mixed color
-     */
-    public static Color mixDyeColors(final DyeColor... colors) {
-        Objects.requireNonNull(colors, "No nulls allowed!");
-        final Color[] actualColors = new Color[colors.length];
-        for (int i = 0; i < colors.length; i++) {
-            actualColors[i] = colors[i].color();
-        }
-
-        return Color.mixColors(actualColors);
     }
 
     /**
@@ -304,22 +284,6 @@ public final class Color implements DataSerializable, RGBLike {
         final Color[] newColorArray = new Color[colors.length + 1];
         newColorArray[0] = this;
         System.arraycopy(colors, 0, newColorArray, 1, colors.length);
-        return Color.mixColors(newColorArray);
-    }
-
-    /**
-     * Similar to {@link #mixWithColors(Color...)}, mixes the
-     * provided {@link DyeColor}s with this {@link Color}.
-     *
-     * @param dyeColors The dye colors to mix
-     * @return The new color
-     */
-    public Color mixWithDyes(final DyeColor... dyeColors) {
-        final Color[] newColorArray = new Color[dyeColors.length + 1];
-        newColorArray[0] = this;
-        for (int i = 0; i < dyeColors.length; i++) {
-            newColorArray[i + 1] = dyeColors[i].color();
-        }
         return Color.mixColors(newColorArray);
     }
 

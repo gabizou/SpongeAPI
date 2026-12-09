@@ -94,7 +94,7 @@ public interface DropItemEvent extends Event, Cancellable {
      *
      * <p>Canceling this event does not guarantee that the associated
      * inventory is rolled back when this event is cancelled. You might
-     * want to listen to {@link org.spongepowered.api.event.item.inventory.container.ClickContainerEvent.Drop}.</p>
+     * want to listen to {@code org.spongepowered.api.content.event.item.inventory.container.ClickContainerEvent.Drop}.</p>
      */
     interface Dispense extends DropItemEvent, SpawnEntityEvent {}
 

@@ -81,7 +81,7 @@ public interface ChangeInventoryEvent extends Event, AffectSlotEvent {
     /**
      * An interaction resulting in dropping an item.
      * <p>Note this is for dropping items with no container open.</p>
-     * <p>See {@link org.spongepowered.api.event.item.inventory.container.ClickContainerEvent.Drop} for events with a container open.</p>
+     * <p>See {@code org.spongepowered.api.content.event.item.inventory.container.ClickContainerEvent.Drop} for events with a container open.</p>
      */
     interface Drop extends ChangeInventoryEvent, DropItemEvent.Dispense {
 

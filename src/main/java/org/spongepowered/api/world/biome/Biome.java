@@ -31,15 +31,12 @@ import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.data.value.Value;
 import org.spongepowered.api.datapack.DataPackSerializable;
 import org.spongepowered.api.effect.sound.SoundType;
-import org.spongepowered.api.entity.EntityCategories;
 import org.spongepowered.api.entity.EntityCategory;
 import org.spongepowered.api.entity.EntityType;
-import org.spongepowered.api.entity.living.golem.SnowGolem;
 import org.spongepowered.api.registry.DefaultedRegistryValue;
 import org.spongepowered.api.tag.Taggable;
 import org.spongepowered.api.util.Color;
 import org.spongepowered.api.util.CopyableBuilder;
-import org.spongepowered.api.util.annotation.CatalogedBy;
 import org.spongepowered.api.world.biome.ambient.ParticleConfig;
 import org.spongepowered.api.world.biome.ambient.SoundConfig;
 import org.spongepowered.api.world.biome.climate.GrassColorModifier;
@@ -47,9 +44,6 @@ import org.spongepowered.api.world.biome.climate.Precipitation;
 import org.spongepowered.api.world.biome.climate.TemperatureModifier;
 import org.spongepowered.api.world.biome.spawner.NaturalSpawnCost;
 import org.spongepowered.api.world.biome.spawner.NaturalSpawner;
-import org.spongepowered.api.world.generation.carver.Carver;
-import org.spongepowered.api.world.generation.feature.DecorationStep;
-import org.spongepowered.api.world.generation.feature.PlacedFeature;
 
 import java.util.List;
 import java.util.Map;
@@ -58,7 +52,6 @@ import java.util.Optional;
 /**
  * Represents a biome.
  */
-@CatalogedBy(Biomes.class)
 public interface Biome extends DefaultedRegistryValue<Biome>, DataHolder, Taggable<Biome>, DataPackSerializable {
 
     /**
@@ -75,7 +68,7 @@ public interface Biome extends DefaultedRegistryValue<Biome>, DataHolder, Taggab
     /**
      * Gets the temperature of this biome.
      * <p>May influence grass and foliage color
-     * and {@link SnowGolem} temperature damage</p>
+     * and {@code SnowGolem} temperature damage</p>
      *
      * @return The temperature
      */
@@ -86,7 +79,7 @@ public interface Biome extends DefaultedRegistryValue<Biome>, DataHolder, Taggab
     /**
      * Gets the humidity of this biome.
      * <p>May influence grass and foliage color
-     * and {@link org.spongepowered.api.block.BlockTypes#FIRE} blocks burning out faster.</p>
+     * and {@code org.spongepowered.api.content.block.BlockTypes#FIRE} blocks burning out faster.</p>
      *
      * @return The humidity
      */
@@ -124,31 +117,11 @@ public interface Biome extends DefaultedRegistryValue<Biome>, DataHolder, Taggab
 
     // Biome Generation
 
-    /**
-     * Gets the carvers used in world generation.
-     * <p>For more details see {@link Carver}</p>
-     *
-     * @return The carvers
-     */
-    default List<Carver> carvers() {
-        return this.require(Keys.CARVERS);
-    }
-
-    /**
-     * Gets the features used in world generation.
-     * <p>For more details see {@link PlacedFeature}</p>
-     *
-     * @return The features
-     */
-    default Map<DecorationStep, List<PlacedFeature>> features() {
-        return this.require(Keys.FEATURES);
-    }
-
     // Natural Spawning
 
     /**
      * Gets spawn chance during world generation.
-     * <p>The entity to spawn is picked randomly from {@link #spawners()} of type {@link EntityCategories#CREATURE}</p>
+     * <p>The entity to spawn is picked randomly from {@link #spawners()} of type {@code EntityCategories#CREATURE}</p>
      *
      * @return The spawn chance
      */

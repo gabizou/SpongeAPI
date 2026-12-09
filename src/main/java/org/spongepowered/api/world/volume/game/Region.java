@@ -30,7 +30,6 @@ import org.spongepowered.api.entity.Entity;
 import org.spongepowered.api.util.AABB;
 import org.spongepowered.api.util.RandomProvider;
 import org.spongepowered.api.world.WorldType;
-import org.spongepowered.api.world.border.WorldBorder;
 import org.spongepowered.api.world.volume.biome.BiomeVolume;
 import org.spongepowered.api.world.volume.block.BlockVolume;
 import org.spongepowered.api.world.volume.block.entity.BlockEntityVolume;
@@ -49,24 +48,6 @@ public interface Region<R extends Region<R>> extends
     RandomProvider {
 
     WorldType worldType();
-
-    /**
-     * Gets the {@link WorldBorder} for this {@link Region}.
-     *
-     * @return The border.
-     */
-    WorldBorder border();
-
-    /**
-     * Sets ths {@link WorldBorder} for this {@link Region}.
-     *
-     * <p>As events may alter the final border set to the </p>
-     *
-     * @param worldBorder The border to set.
-     * @return The {@link WorldBorder} that was set, which may not be the border
-     *         that was provided.
-     */
-    WorldBorder setBorder(WorldBorder worldBorder);
 
     boolean isInBorder(Entity entity);
 

@@ -28,18 +28,12 @@ import net.kyori.adventure.audience.Audience;
 import net.kyori.adventure.audience.ForwardingAudience;
 import net.kyori.adventure.resource.ResourcePackRequest;
 import net.kyori.adventure.text.Component;
-import org.spongepowered.api.block.entity.CommandBlock;
 import org.spongepowered.api.command.manager.CommandManager;
-import org.spongepowered.api.entity.living.Hostile;
-import org.spongepowered.api.entity.living.animal.Animal;
 import org.spongepowered.api.entity.living.player.gamemode.GameMode;
 import org.spongepowered.api.entity.living.player.server.ServerPlayer;
 import org.spongepowered.api.event.lifecycle.RegisterCommandEvent;
-import org.spongepowered.api.item.recipe.RecipeManager;
-import org.spongepowered.api.map.MapStorage;
 import org.spongepowered.api.network.ServerSideConnection;
 import org.spongepowered.api.profile.GameProfileManager;
-import org.spongepowered.api.scoreboard.Scoreboard;
 import org.spongepowered.api.service.ServiceProvider;
 import org.spongepowered.api.user.UserManager;
 import org.spongepowered.api.util.Ticks;
@@ -77,13 +71,6 @@ public interface Server extends ForwardingAudience, Engine, LocaleSource {
      * @return The datapack manager
      */
     DataPackManager dataPackManager();
-
-    /**
-     * Retrieves the {@link RecipeManager}.
-     *
-     * @return The recipe manager
-     */
-    RecipeManager recipeManager();
 
     /**
      * Gets if multiple {@link ServerWorld worlds} will be loaded by the server.
@@ -183,21 +170,21 @@ public interface Server extends ForwardingAudience, Engine, LocaleSource {
     boolean isPVPEnabled();
 
     /**
-     * Gets if {@link CommandBlock command blocks} will run commands.
+     * Gets if {@code CommandBlock} will run commands.
      *
      * @return True if enabled, false if not
      */
     boolean areCommandBlocksEnabled();
 
     /**
-     * Gets if {@link Hostile monsters} will naturally spawn.
+     * Gets if {@code Hostile} will naturally spawn.
      *
      * @return True if enabled, false if not
      */
     boolean isMonsterSpawnsEnabled();
 
     /**
-     * Gets if {@link Animal animals} will naturally spawn.
+     * Gets if {@code Animal} will naturally spawn.
      *
      * @return True if enabled, false if not
      */
@@ -259,20 +246,6 @@ public interface Server extends ForwardingAudience, Engine, LocaleSource {
      * @return The {@link ServerPlayer} or empty if not found
      */
     Optional<ServerPlayer> player(String name);
-
-    /**
-     * Gets the 'server' scoreboard. In Vanilla, this is the scoreboard of
-     * dimension 0 (the overworld).
-     * <p>
-     * The server scoreboard is used with the Vanilla /scoreboard command,
-     * automatic score updating through criteria, and other things.
-     *
-     * @implNote The server scoreboard may not be available if dimension 0
-     * is not yet loaded. In Vanilla, this will only occur when the
-     * server is first starting, as dimension 0 is normally always loaded.
-     * @return the server scoreboard, if available.
-     */
-    Optional<? extends Scoreboard> serverScoreboard();
 
     /**
      * Returns information about the chunk layout used by this server
@@ -398,13 +371,4 @@ public interface Server extends ForwardingAudience, Engine, LocaleSource {
      */
     CommandManager commandManager();
 
-    /**
-     * Gets the map storage for this server
-     * <p>
-     * This allows for control over the server's maps,
-     * including obtaining and creating them
-     *
-     * @return MapStorage
-     */
-    MapStorage mapStorage();
 }

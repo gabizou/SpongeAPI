@@ -29,7 +29,6 @@ import org.spongepowered.api.util.Ticks;
 import org.spongepowered.api.util.annotation.DoNotStore;
 import org.spongepowered.api.world.World;
 import org.spongepowered.api.world.WorldLike;
-import org.spongepowered.api.world.generation.GenerationRegion;
 import org.spongepowered.api.world.volume.biome.BiomeVolume;
 import org.spongepowered.api.world.volume.block.BlockVolume;
 import org.spongepowered.api.world.volume.block.entity.BlockEntityVolume;
@@ -47,7 +46,7 @@ import org.spongepowered.math.vector.Vector3i;
  * usable "live" proto chunk instance will be a {@link WorldChunk} with a valid
  * {@link World} instance.</p>
  *
- * <p>A chunk may not be attached to a {@link World} or {@link GenerationRegion}
+ * <p>A chunk may not be attached to a {@link World} or {@code GenerationRegion}
  * if it is in the process of being generated.</p>
  */
 @DoNotStore
@@ -77,7 +76,7 @@ public interface Chunk<P extends Chunk<P>> extends
      * The {@link ChunkState} stipulates the potential validity of various
      * operations that can be performed.
      *
-     * <p>A fully generated chunk will return {@link ChunkStates#FULL} - though
+     * <p>A fully generated chunk will return {@code ChunkStates#FULL} - though
      * care should be taken as the chunk may be an {@link #isEmpty() empty} one.
      * </p>
      *

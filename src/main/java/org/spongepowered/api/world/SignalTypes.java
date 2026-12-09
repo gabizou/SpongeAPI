@@ -26,7 +26,6 @@ package org.spongepowered.api.world;
 
 import org.spongepowered.api.ResourceKey;
 import org.spongepowered.api.Sponge;
-import org.spongepowered.api.block.BlockTypes;
 import org.spongepowered.api.registry.DefaultedRegistryReference;
 import org.spongepowered.api.registry.Registry;
 import org.spongepowered.api.registry.RegistryKey;
@@ -57,7 +56,7 @@ public final class SignalTypes {
 
     /**
      * Doesn't directly power anything but can be extracted
-     * by some blocks (e.g. {@link BlockTypes#COMPARATOR}).
+     * by some blocks (e.g. {@code BlockTypes#COMPARATOR}).
      */
     public static final DefaultedRegistryReference<SignalType> ANALOG = SignalTypes.key(ResourceKey.sponge("analog"));
 

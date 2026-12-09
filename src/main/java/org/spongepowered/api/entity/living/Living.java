@@ -29,7 +29,6 @@ import org.spongepowered.api.data.type.BodyPart;
 import org.spongepowered.api.data.value.ListValue;
 import org.spongepowered.api.data.value.MapValue;
 import org.spongepowered.api.data.value.Value;
-import org.spongepowered.api.effect.potion.PotionEffect;
 import org.spongepowered.api.entity.Attackable;
 import org.spongepowered.api.entity.Entity;
 import org.spongepowered.api.entity.attribute.Attribute;
@@ -43,7 +42,7 @@ import java.util.Optional;
 /**
  * Represents an entity that is living, and therefor can be damaged.
  *
- * <p>Living entities can have {@link PotionEffect}s, breathing air
+ * <p>Living entities can have {@code PotionEffect}s, breathing air
  * under water, custom names, hold {@link Attribute}s, and become invisible.</p>
  */
 public interface Living extends AttributeHolder, Entity, Attackable {
@@ -51,7 +50,7 @@ public interface Living extends AttributeHolder, Entity, Attackable {
     /**
      * {@link Keys#ABSORPTION}
      *
-     * @return The amount of {@link org.spongepowered.api.effect.potion.PotionEffectTypes#ABSORPTION}
+     * @return The amount of {@code org.spongepowered.api.content.effect.potion.PotionEffectTypes#ABSORPTION}
      */
     default Value.Mutable<Double> absorption() {
         return this.requireValue(Keys.ABSORPTION).asMutable();
@@ -163,15 +162,6 @@ public interface Living extends AttributeHolder, Entity, Attackable {
      */
     default Optional<Value.Mutable<Boolean>> canGrief() {
         return this.getValue(Keys.CAN_GRIEF).map(Value::asMutable);
-    }
-
-    /**
-     * {@link Keys#POTION_EFFECTS}
-     *
-     * @return The potion effects that are present on the living entity
-     */
-    default ListValue.Mutable<PotionEffect> potionEffects() {
-        return this.requireValue(Keys.POTION_EFFECTS).asMutable();
     }
 
     /**

@@ -32,14 +32,12 @@ import org.spongepowered.api.ResourceKeyed;
 import org.spongepowered.api.Sponge;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.entity.living.player.gamemode.GameMode;
-import org.spongepowered.api.entity.living.trader.WanderingTrader;
 import org.spongepowered.api.util.Identifiable;
 import org.spongepowered.api.util.MinecraftDayTime;
 import org.spongepowered.api.util.Nameable;
 import org.spongepowered.api.util.Ticks;
 import org.spongepowered.api.world.SerializationBehavior;
 import org.spongepowered.api.world.WorldType;
-import org.spongepowered.api.world.border.WorldBorder;
 import org.spongepowered.api.world.difficulty.Difficulty;
 import org.spongepowered.api.world.gamerule.GameRuleHolder;
 import org.spongepowered.api.world.generation.config.WorldGenerationConfig;
@@ -47,15 +45,13 @@ import org.spongepowered.api.world.server.ServerWorld;
 import org.spongepowered.api.world.server.WorldArchetype;
 import org.spongepowered.api.world.server.WorldArchetypeType;
 import org.spongepowered.api.world.storage.WorldProperties;
-import org.spongepowered.api.world.weather.Weather;
-import org.spongepowered.api.world.weather.WeatherUniverse;
 
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.function.Consumer;
 
-public interface ServerWorldProperties extends WorldProperties, GameRuleHolder, Nameable, Identifiable, ResourceKeyed, WeatherUniverse.Mutable {
+public interface ServerWorldProperties extends WorldProperties, GameRuleHolder, Nameable, Identifiable, ResourceKeyed {
 
     /**
      * Gets the {@link ServerWorld} that correlates to this properties, if available.
@@ -114,49 +110,12 @@ public interface ServerWorldProperties extends WorldProperties, GameRuleHolder, 
     }
 
     /**
-     * Gets whether logic surrounding a {@link org.spongepowered.math.vector.Vector3i spawn position} is performed.
-     *
-     * <p>It is up to the implementation on how this setting is handled. For Vanilla Minecraft, the following occurs:</p>
-     *     <ul>
-     *         <li>If the world is new, a spawn point is calculated</li>
-     *         <li>The chunks around the spawn point within a radius are kept loaded in memory</li>
-     *     </ul>
-     *
-     * @return performs spawn logic
-     */
-    default boolean performsSpawnLogic() {
-        return this.require(Keys.PERFORM_SPAWN_LOGIC);
-    }
-
-    /**
-     * Sets whether logic surrounding a {@link org.spongepowered.math.vector.Vector3i spawn position} is performed.
-     *
-     * <p>It is up to the implementation on how this setting is handled. For Vanilla Minecraft, the following occurs:</p>
-     *     <ul>
-     *         <li>If the world is new, a spawn point is calculated</li>
-     *         <li>The chunks around the spawn point within a radius are kept loaded in memory</li>
-     *     </ul>
-     *
-     * @param performsSpawnLogic Performs spawn logic
-     */
-    default void setPerformsSpawnLogic(boolean performsSpawnLogic) {
-        this.offer(Keys.PERFORM_SPAWN_LOGIC, performsSpawnLogic);
-    }
-
-    /**
      * Gets the {@link WorldGenerationConfig}
      * @return The world generation settings
      */
     default WorldGenerationConfig worldGenerationConfig() {
         return this.require(Keys.WORLD_GEN_CONFIG);
     }
-
-    /**
-     * Sets the in-game time of day.
-     *
-     * @param time The time of day
-     */
-    void setDayTime(MinecraftDayTime time);
 
     /**
      * Gets the {@link WorldType}.
@@ -177,82 +136,6 @@ public interface ServerWorldProperties extends WorldProperties, GameRuleHolder, 
     }
 
     /**
-     * Gets whether PVP combat is enabled.
-     *
-     * @return pvp
-     */
-    default boolean pvp() {
-        return this.require(Keys.PVP);
-    }
-
-    /**
-     * Sets whether PVP combat is enabled.
-     *
-     * @param pvp pvp
-     */
-    default void setPvp(boolean pvp) {
-        this.offer(Keys.PVP, pvp);
-    }
-
-    /**
-     * Gets the default {@link GameMode}.
-     *
-     * @return The game mode
-     */
-    default GameMode gameMode() {
-        return this.require(Keys.GAME_MODE);
-    }
-
-    /**
-     * Sets the {@link GameMode}.
-     *
-     * @param gameMode game mode
-     */
-    default void setGameMode(GameMode gameMode) {
-        this.offer(Keys.GAME_MODE, gameMode);
-    }
-
-    /**
-     * Sets if this is in hardcore mode.
-     *
-     * @param hardcore hardcore
-     */
-    default void setHardcore(boolean hardcore) {
-        this.offer(Keys.HARDCORE, hardcore);
-    }
-
-    /**
-     * Gets whether commands are enabled.
-     *
-     * <p>It is up to the implementation to determine how this is respected.</p>
-     *
-     * @return Commands
-     */
-    default boolean commands() {
-        return this.require(Keys.COMMANDS);
-    }
-
-    /**
-     * Sets whether commands are enabled.
-     *
-     * <p>It is up to the implementation to determine how this is respected.</p>
-     *
-     * @param commands commands
-     */
-    default void setCommands(boolean commands) {
-        this.offer(Keys.COMMANDS, commands);
-    }
-
-    /**
-     * Sets the {@link Difficulty}.
-     *
-     * @param difficulty The difficulty
-     */
-    default void setDifficulty(Difficulty difficulty) {
-        this.offer(Keys.WORLD_DIFFICULTY, difficulty);
-    }
-
-    /**
      * Gets the {@link SerializationBehavior}.
      *
      * @return Serialization behavior
@@ -270,120 +153,7 @@ public interface ServerWorldProperties extends WorldProperties, GameRuleHolder, 
         this.offer(Keys.SERIALIZATION_BEHAVIOR, behavior);
     }
 
-    /**
-     * Gets the delay before a {@link WanderingTrader} will be spawned, in ticks.
-     *
-     * <p>
-     *     In vanilla minecraft, 24,000 ticks is the default delay.
-     * </p>
-     *
-     * @return The delay, in ticks
-     */
-    @Deprecated(forRemoval = true, since = "19.0")
-    Ticks wanderingTraderSpawnDelay();
 
-    /**
-     * Sets the delay before a {@link WanderingTrader} will be spawned.
-     *
-     * @param delay The delay, in ticks
-     */
-    @Deprecated(forRemoval = true, since = "19.0")
-    void setWanderingTraderSpawnDelay(Ticks delay);
-
-    /**
-     * Gets the chance that a {@link WanderingTrader} will be spawned, as a percentage
-     *
-     * <p>
-     *     In vanilla Minecraft, 25% is the default chance
-     * </p>
-     *
-     * @return The delay, as a percentage
-     */
-    @Deprecated(forRemoval = true, since = "19.0")
-    int wanderingTraderSpawnChance();
-
-    /**
-     * Sets the chance that a {@link WanderingTrader} will be spawned.
-     *
-     * @param chance The chance, as a percentage
-     */
-    @Deprecated(forRemoval = true, since = "19.0")
-    void setWanderingTraderSpawnChance(int chance);
-
-    /**
-     * Gets the {@link UUID unique id} of the {@link WanderingTrader} that has been spawned.
-     *
-     * @return The unique id or {@link Optional#empty()} if one has not been spawned
-     */
-    @Deprecated(forRemoval = true, since = "19.0")
-    Optional<UUID> wanderTraderUniqueId();
-
-    /**
-     * Sets the {@link WanderingTrader}.
-     *
-     * <p>
-     *     In vanilla Minecraft, this will become the spawned trader.
-     * </p>
-     *
-     * @param trader The trader
-     */
-    @Deprecated(forRemoval = true, since = "19.0")
-    void setWanderingTrader(@Nullable WanderingTrader trader);
-
-    /**
-     * Gets the custom {@link BossBar bars}.
-     *
-     * @return The boss bars
-     */
-    List<KeyedValue<BossBar>> customBossBars();
-
-    /**
-     * Sets the custom {@link BossBar bars}.
-     *
-     * @param bars The boss bars
-     */
-    void setCustomBossBars(@Nullable List<KeyedValue<BossBar>> bars);
-
-    /**
-     * Gets the view distance.
-     *
-     * <p>In Vanilla Minecraft, this is in units of chunks and is considered the radius. Consult your specific
-     * implementation vendor for further details.</p>
-     *
-     * @return View distance
-     */
-    default int viewDistance() {
-        return this.require(Keys.VIEW_DISTANCE);
-    }
-
-    /**
-     * Sets the view distance (in chunks).
-     *
-     * <p>In Vanilla Minecraft, this is in units of chunks and is considered the radius. Additionally it must be greater
-     * than 3 and less than or equal to 32.</p>
-     *
-     * <p>Consult your specific implementation vendor for further details.</p>
-     *
-     * @param viewDistance The view distance
-     */
-    default void setViewDistance(@Nullable Integer viewDistance) {
-        this.offer(Keys.VIEW_DISTANCE, viewDistance);
-    }
-
-    /**
-     * Gets the saved {@link WorldBorder} for this world.
-     *
-     * @return The world border
-     */
-    default WorldBorder worldBorder() {
-        return this.require(Keys.WORLD_BORDER);
-    }
-
-    @Override
-    @Deprecated(forRemoval = true, since = "19.0")
-    default Weather weather() {
-        return this.require(Keys.WEATHER);
-    }
 
     default WorldArchetypeType worldArchetypeType() {
         return this.require(Keys.WORLD_ARCHETYPE_TYPE);

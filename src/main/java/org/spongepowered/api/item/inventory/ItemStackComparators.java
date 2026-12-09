@@ -73,7 +73,7 @@ public final class ItemStackComparators {
     public static final Supplier<Comparator<ItemStack>> ITEM_DATA = Sponge.game().factoryProvider().provide(Factory.class).byData().byDurability().asSupplier();
 
     /**
-     * Compares ItemStacks based on their {@link Value}s ignoring {@link Keys#ITEM_DURABILITY}.
+     * Compares ItemStacks based on their {@link Value}s ignoring {@code ContentKeys#ITEM_DURABILITY}.
      */
     public static final Supplier<Comparator<ItemStack>> ITEM_DATA_IGNORE_DURABILITY = Sponge.game().factoryProvider().provide(Factory.class).byData().asSupplier();
 

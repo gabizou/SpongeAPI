@@ -30,20 +30,17 @@ import org.spongepowered.api.Server;
 import org.spongepowered.api.block.BlockSnapshot;
 import org.spongepowered.api.block.BlockType;
 import org.spongepowered.api.entity.living.player.server.ServerPlayer;
-import org.spongepowered.api.raid.Raid;
 import org.spongepowered.api.util.Identifiable;
 import org.spongepowered.api.world.BlockChangeFlag;
 import org.spongepowered.api.world.SerializationBehavior;
 import org.spongepowered.api.world.World;
 import org.spongepowered.api.world.WorldType;
-import org.spongepowered.api.world.WorldTypes;
 import org.spongepowered.api.world.chunk.OfflineChunk;
 import org.spongepowered.api.world.chunk.WorldChunk;
 import org.spongepowered.api.world.explosion.Explosion;
 import org.spongepowered.api.world.generation.ChunkGenerator;
 import org.spongepowered.api.world.server.storage.ServerWorldProperties;
 import org.spongepowered.api.world.volume.game.InteractableVolume;
-import org.spongepowered.api.world.weather.WeatherUniverse;
 import org.spongepowered.math.vector.Vector3i;
 
 import java.io.IOException;
@@ -55,7 +52,7 @@ import java.util.UUID;
 import java.util.stream.Stream;
 
 public interface ServerWorld extends World<ServerWorld, ServerLocation>, Identifiable, InteractableVolume,
-        ServerLocationCreator, WeatherUniverse.Mutable {
+        ServerLocationCreator {
 
     @Override
     Server engine();
@@ -225,24 +222,6 @@ public interface ServerWorld extends World<ServerWorld, ServerLocation>, Identif
 
     @Override
     Collection<ServerPlayer> players();
-
-    /**
-     * Gets all {@link Raid}s occuring in this {@link ServerWorld}.
-     *
-     * <p>Please note by default, some {@link WorldType}s such as {@link WorldTypes#THE_NETHER}
-     * will not contain any Raids because the game prevents Raids from starting in the nether.</p>
-     *
-     * @return All the raids in this world.
-     */
-    Collection<Raid> raids();
-
-    /**
-     * Gets the {@link Raid} occurring at a position in the world.
-     *
-     * @param blockPosition The location of the Raid.
-     * @return The raid at that location, if present
-     */
-    Optional<Raid> raidAt(Vector3i blockPosition);
 
     /**
      * Gets the {@link BossBar} of the ender dragon fight occurring in this {@link ServerWorld}.

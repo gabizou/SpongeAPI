@@ -1,0 +1,120 @@
+/*
+ * This file is part of SpongeAPI, licensed under the MIT License (MIT).
+ *
+ * Copyright (c) SpongePowered <https://www.spongepowered.org>
+ * Copyright (c) contributors
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in
+ * all copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+ * THE SOFTWARE.
+ */
+package org.spongepowered.api.content.world.generation;
+
+import java.util.Objects;
+import org.spongepowered.api.Sponge;
+import org.spongepowered.api.content.world.generation.config.flat.FlatGeneratorConfig;
+import org.spongepowered.api.content.world.generation.config.noise.NoiseGeneratorConfig;
+import org.spongepowered.api.world.biome.provider.BiomeProvider;
+import org.spongepowered.api.world.generation.ChunkGenerator;
+import org.spongepowered.api.world.server.ServerWorld;
+
+/**
+ * The content-specific part of {@link ChunkGenerator}: members whose signatures name
+ * Minecraft content, which core cannot reference. Every {@link ChunkGenerator} of an
+ * implementation is a {@link ContentChunkGenerator}; use {@link #of(ChunkGenerator)} to reach it.
+ */
+public interface ContentChunkGenerator extends ChunkGenerator {
+
+    /**
+     * Gets the content-specific view of the given {@link ChunkGenerator}.
+     *
+     * @param value The value
+     * @return The value as a {@link ContentChunkGenerator}
+     * @throws UnsupportedOperationException If the implementation has no such view
+     */
+    static ContentChunkGenerator of(final ChunkGenerator value) {
+        if (value instanceof final ContentChunkGenerator content) {
+            return content;
+        }
+        throw new UnsupportedOperationException(value + " has no ContentChunkGenerator view in this implementation");
+    }
+
+
+    static ConfigurableChunkGenerator<FlatGeneratorConfig> flat(final FlatGeneratorConfig config) {
+        return Sponge.game().factoryProvider().provide(ContentChunkGenerator.Factory.class).flat(Objects.requireNonNull(config, "config"));
+    }
+
+    static ConfigurableChunkGenerator<NoiseGeneratorConfig> noise(final BiomeProvider provider, final NoiseGeneratorConfig config) {
+        return Sponge.game().factoryProvider().provide(ContentChunkGenerator.Factory.class).noise(Objects.requireNonNull(provider, "provider"), Objects.requireNonNull(config, "config"));
+    }
+
+    static ConfigurableChunkGenerator<NoiseGeneratorConfig> overworld() {
+        return Sponge.game().factoryProvider().provide(ContentChunkGenerator.Factory.class).overworld();
+    }
+
+    static ConfigurableChunkGenerator<NoiseGeneratorConfig> theNether() {
+        return Sponge.game().factoryProvider().provide(ContentChunkGenerator.Factory.class).theNether();
+    }
+
+    static ConfigurableChunkGenerator<NoiseGeneratorConfig> theEnd() {
+        return Sponge.game().factoryProvider().provide(ContentChunkGenerator.Factory.class).theEnd();
+    }
+
+
+    interface Factory {
+
+        /**
+         * Creates a chunk generator based on given configuration.
+         *
+         * @param config The flat generator configuration
+         * @return The new chunk generator
+         */
+        ConfigurableChunkGenerator<FlatGeneratorConfig> flat(FlatGeneratorConfig config);
+
+        /**
+         * Creates a chunk generator bases on given biome provider and configuration
+         *
+         * @param provider The biome provider
+         * @param config The noise generator configuration
+         * @return The new chunk generator
+         */
+        ConfigurableChunkGenerator<NoiseGeneratorConfig> noise(BiomeProvider provider, NoiseGeneratorConfig config);
+
+        /**
+         * Creates a chunk generator like the vanilla {@code WorldTypes#OVERWORLD}.
+         *
+         * @return The new chunk generator
+         */
+        ConfigurableChunkGenerator<NoiseGeneratorConfig> overworld();
+
+        /**
+         * Creates a chunk generator like the vanilla {@code WorldTypes#THE_NETHER}.
+         *
+         * @return The new chunk generator
+         */
+        ConfigurableChunkGenerator<NoiseGeneratorConfig> theNether();
+
+        /**
+         * Creates a chunk generator like the vanilla {@code WorldTypes#THE_END}.
+         *
+         * @return The new chunk generator
+         */
+        ConfigurableChunkGenerator<NoiseGeneratorConfig> theEnd();
+    }
+
+
+}

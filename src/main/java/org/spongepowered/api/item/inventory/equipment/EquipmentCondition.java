@@ -27,7 +27,6 @@ package org.spongepowered.api.item.inventory.equipment;
 import net.kyori.adventure.text.ComponentLike;
 import org.spongepowered.api.data.type.StringRepresentable;
 import org.spongepowered.api.registry.DefaultedRegistryValue;
-import org.spongepowered.api.util.annotation.CatalogedBy;
 
 import java.util.Objects;
 import java.util.function.Supplier;
@@ -35,7 +34,6 @@ import java.util.function.Supplier;
 /**
  * Represents some condition for {@link EquipmentType}.
  */
-@CatalogedBy(EquipmentConditions.class)
 public interface EquipmentCondition extends DefaultedRegistryValue<EquipmentCondition>, StringRepresentable, ComponentLike {
 
     /**

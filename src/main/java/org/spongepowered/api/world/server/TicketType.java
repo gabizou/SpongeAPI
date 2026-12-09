@@ -28,13 +28,11 @@ import org.spongepowered.api.Sponge;
 import org.spongepowered.api.registry.DefaultedRegistryValue;
 import org.spongepowered.api.util.ResettableBuilder;
 import org.spongepowered.api.util.Ticks;
-import org.spongepowered.api.util.annotation.CatalogedBy;
 
 /**
  * Represents a type of {@link Ticket chunk loading ticket} that can be obtained
  * to ensure chunks remain loaded in a {@link ServerWorld}.
  */
-@CatalogedBy(TicketTypes.class)
 public interface TicketType extends DefaultedRegistryValue<TicketType> {
 
     static Builder builder() {

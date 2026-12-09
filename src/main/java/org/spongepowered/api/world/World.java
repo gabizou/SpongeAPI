@@ -38,7 +38,6 @@ import org.spongepowered.api.world.chunk.WorldChunk;
 import org.spongepowered.api.world.storage.WorldProperties;
 import org.spongepowered.api.world.volume.archetype.ArchetypeVolumeCreator;
 import org.spongepowered.api.world.volume.block.PhysicsAwareMutableBlockVolume;
-import org.spongepowered.api.world.weather.WeatherUniverse;
 import org.spongepowered.math.vector.Vector3d;
 import org.spongepowered.math.vector.Vector3i;
 
@@ -58,7 +57,6 @@ public interface World<W extends World<W, L>, L extends Location<W, L>> extends
     PhysicsAwareMutableBlockVolume<W>,
     ContextSource,
     ArchetypeVolumeCreator,
-    WeatherUniverse,
     RegistryHolder {
 
     /**

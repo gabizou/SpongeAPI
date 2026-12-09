@@ -26,16 +26,12 @@ package org.spongepowered.api.command.selector;
 
 import org.spongepowered.api.ResourceKey;
 import org.spongepowered.api.Sponge;
-import org.spongepowered.api.advancement.Advancement;
-import org.spongepowered.api.advancement.criteria.AdvancementCriterion;
 import org.spongepowered.api.command.CommandCause;
 import org.spongepowered.api.data.persistence.DataView;
 import org.spongepowered.api.entity.Entity;
 import org.spongepowered.api.entity.EntityType;
 import org.spongepowered.api.entity.living.player.Player;
 import org.spongepowered.api.entity.living.player.gamemode.GameMode;
-import org.spongepowered.api.scoreboard.Team;
-import org.spongepowered.api.scoreboard.objective.Objective;
 import org.spongepowered.api.util.Range;
 import org.spongepowered.api.world.server.ServerLocation;
 import org.spongepowered.math.vector.Vector3d;
@@ -199,7 +195,7 @@ public interface Selector {
         Builder sortAlgorithm(SelectorSortAlgorithm algorithm);
 
         /**
-         * Adds an {@link Advancement} constraint to this selector, requiring
+         * Adds an {@code Advancement} constraint to this selector, requiring
          * that the advancement must be granted to be selected.
          *
          * @param advancement The key of the advancement that players must have.
@@ -208,35 +204,13 @@ public interface Selector {
         Builder addAdvancement(ResourceKey advancement);
 
         /**
-         * Adds an {@link Advancement} constraint to this selector, requiring
+         * Adds an {@code Advancement} constraint to this selector, requiring
          * that the advancement must NOT be granted to be selected.
          *
          * @param advancement The key of the advancement that players must not have.
          * @return This builder, for chaining
          */
         Builder addNotAdvancement(ResourceKey advancement);
-
-        /**
-         * Adds an {@link AdvancementCriterion} constraint to this selector,
-         * requiring that the criterion on the given {@link Advancement} must
-         * be granted to be selected.
-         *
-         * @param advancement The key of the advancement
-         * @param criterion The criterion the player must have
-         * @return This builder, for chaining
-         */
-        Builder addAdvancementCriterion(ResourceKey advancement, AdvancementCriterion criterion);
-
-        /**
-         * Adds an {@link AdvancementCriterion} constraint to this selector,
-         * requiring that the criterion on the given {@link Advancement} must
-         * not be granted to be selected.
-         *
-         * @param advancement The key of the advancement
-         * @param criterion The criterion the player must not have
-         * @return This builder, for chaining
-         */
-        Builder addNotAdvancementCriterion(ResourceKey advancement, AdvancementCriterion criterion);
 
         /**
          * Adds an {@link DataView} as an NBT style constraint.
@@ -344,7 +318,7 @@ public interface Selector {
         Builder addNotGameMode(GameMode mode);
 
         /**
-         * Adds a {@link Team} constraint to the selector, requiring that
+         * Adds a {@code Team} constraint to the selector, requiring that
          * players are in any team
          *
          * @return This builder, for chaining
@@ -352,34 +326,12 @@ public interface Selector {
         Builder anyTeam();
 
         /**
-         * Adds a {@link Team} constraint to the selector, requiring that
+         * Adds a {@code Team} constraint to the selector, requiring that
          * players are not in any team
          *
          * @return This builder, for chaining
          */
         Builder noTeam();
-
-        /**
-         * Adds a {@link Team} constraint to the selector, requiring that
-         * players are in a specific team
-         *
-         * <p>Cannot be used with {@link #addNotTeam(Team)}</p>
-         *
-         * @param team The specific team
-         * @return This builder, for chaining
-         */
-        Builder addTeam(Team team);
-
-        /**
-         * Adds a {@link Team} constraint to the selector, requiring that
-         * players are not in a specific team
-         *
-         * <p>Cannot be used with {@link #addTeam(Team)}</p>
-         *
-         * @param team The specific team
-         * @return This builder, for chaining
-         */
-        Builder addNotTeam(Team team);
 
         /**
          * Adds a name constraint to the selector, requiring that entities have
@@ -402,17 +354,6 @@ public interface Selector {
          * @return This builder, for chaining
          */
         Builder addNotName(String name);
-
-        /**
-         * Adds an {@link Objective} constraint to the selector, requiring that
-         * players have a given score in an objective in a given range
-         * (inclusive).
-         *
-         * @param objective The objective to check against
-         * @param range The range
-         * @return This builder, for chaining
-         */
-        Builder addObjective(Objective objective, Range<Integer> range);
 
         /**
          * Adds a tag constrain to the selector, requiring that

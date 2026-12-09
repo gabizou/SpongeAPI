@@ -34,7 +34,6 @@ import org.spongepowered.api.data.value.ListValue;
 import org.spongepowered.api.data.value.SetValue;
 import org.spongepowered.api.data.value.Value;
 import org.spongepowered.api.effect.VanishState;
-import org.spongepowered.api.event.cause.entity.damage.source.DamageSource;
 import org.spongepowered.api.projectile.source.EntityProjectileSource;
 import org.spongepowered.api.scoreboard.TeamMember;
 import org.spongepowered.api.util.AABB;
@@ -219,20 +218,6 @@ public interface Entity extends Identifiable, HoverEventSource<HoverEvent.ShowEn
     boolean setTransform(Transform transform);
 
     /**
-     * Sets the {@link ServerLocation} of this entity to the {@link ServerWorld}'s spawn
-     * point.
-     *
-     * @param world The world to transfer to
-     * @return Whether the transfer was successful, returns false if the action
-     *      is cancelled or not possible (eg. because the entity has been
-     *      removed)
-     */
-    default boolean transferToWorld(final ServerWorld world) {
-        Objects.requireNonNull(world, "World cannot be null");
-        return this.transferToWorld(world, world.properties().spawnPosition().toDouble());
-    }
-
-    /**
      * Sets the {@link ServerLocation} of this entity to a new position in a world.
      *
      * @param world The world to transfer to
@@ -271,26 +256,6 @@ public interface Entity extends Identifiable, HoverEventSource<HoverEvent.ShowEn
      * within one game tick.
      */
     void remove();
-
-    /**
-     * Damages this {@link Entity} with the given {@link DamageSource}.
-     *
-     * @param damage The damage to deal
-     * @param damageSource The cause of the damage
-     * @return True if damaging the entity was successful
-     */
-    default boolean damage(final double damage, final Supplier<? extends DamageSource> damageSource) {
-        return this.damage(damage, damageSource.get());
-    }
-
-    /**
-     * Damages this {@link Entity} with the given {@link DamageSource}.
-     *
-     * @param damage The damage to deal
-     * @param damageSource The cause of the damage
-     * @return True if damaging the entity was successful
-     */
-    boolean damage(double damage, DamageSource damageSource);
 
     default void foo() {
 

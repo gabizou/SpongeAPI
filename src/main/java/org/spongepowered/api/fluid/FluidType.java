@@ -33,21 +33,19 @@ import org.spongepowered.api.item.ItemType;
 import org.spongepowered.api.registry.DefaultedRegistryValue;
 import org.spongepowered.api.state.StateContainer;
 import org.spongepowered.api.tag.Taggable;
-import org.spongepowered.api.util.annotation.CatalogedBy;
 
 /**
  * The functional equivalent of an {@link ItemType} or {@link BlockType},
  * except for fluids. Normally, the gameplay mechanics of fluids are entirely
  * dependent on the implementation of a fluid; however, they are representable
  * as {@link FluidStack}s, where a certain amount of a {@link FluidType} for
- * a specified volume "exists" within a {@link Keys#FLUID_TANK_CONTENTS Fluid Tank Value}.
+ * a specified volume "exists" within a {@code ContentKeys#FLUID_TANK_CONTENTS}.
  *
- * <p>Normally, {@link Keys#FLUID_TANK_CONTENTS} can be either retrieved from
+ * <p>Normally, {@code ContentKeys#FLUID_TANK_CONTENTS} can be either retrieved from
  * either a {@link BlockState} or {@link BlockEntity} that specifically handles
  * fluids. Depending on the implementation, a fluid stack may be used differently
  * than how vanilla implementations handle them.</p>
  */
-@CatalogedBy(FluidTypes.class)
 public interface FluidType extends DefaultedRegistryValue<FluidType>, StateContainer<FluidState>, DataHolder.Immutable<FluidType>, Taggable<FluidType> {
 
 }

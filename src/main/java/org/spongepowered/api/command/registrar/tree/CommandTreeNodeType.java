@@ -47,7 +47,7 @@ import org.spongepowered.api.util.annotation.CatalogedBy;
  * </ul>
  *
  * <p>Some of these types may have an alternative
- * {@link CommandCompletionProviders completion provider} that may be used in
+ * {@code CommandCompletionProviders} that may be used in
  * conjunction with this node type that provides alternative completions.</p>
  *
  * <p>Note that these types do not contain any parsing logic themselves, they

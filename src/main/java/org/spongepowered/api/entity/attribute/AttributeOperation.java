@@ -26,13 +26,11 @@ package org.spongepowered.api.entity.attribute;
 
 import org.spongepowered.api.data.type.StringRepresentable;
 import org.spongepowered.api.registry.DefaultedRegistryValue;
-import org.spongepowered.api.util.annotation.CatalogedBy;
 
 /**
  * Represents an operation which can be applied to transform the value of an
  * {@link Attribute}.
  */
-@CatalogedBy(AttributeOperations.class)
 public interface AttributeOperation extends DefaultedRegistryValue<AttributeOperation>, StringRepresentable {
 
 }

@@ -28,7 +28,6 @@ import org.spongepowered.api.Sponge;
 import org.spongepowered.api.util.Axis;
 import org.spongepowered.api.util.ResettableBuilder;
 import org.spongepowered.api.util.rotation.Rotation;
-import org.spongepowered.api.util.rotation.Rotations;
 import org.spongepowered.math.matrix.Matrix4d;
 import org.spongepowered.math.vector.Vector3d;
 
@@ -124,7 +123,7 @@ public interface Transformation {
      * taken place, this method returns the direction of mirroring
      * <strong>before any rotation has taken place</strong>, such
      * that if the {@link #rotation()} was set to
-     * {@link Rotations#NONE}, this would be the direction of
+     * {@code Rotations#NONE}, this would be the direction of
      * mirroring.</p>
      *
      * @param axis The {@link Axis}

@@ -25,10 +25,7 @@
 package org.spongepowered.api.world.generation;
 
 import org.spongepowered.api.Sponge;
-import org.spongepowered.api.world.WorldTypes;
 import org.spongepowered.api.world.biome.provider.BiomeProvider;
-import org.spongepowered.api.world.generation.config.flat.FlatGeneratorConfig;
-import org.spongepowered.api.world.generation.config.noise.NoiseGeneratorConfig;
 import org.spongepowered.api.world.server.ServerWorld;
 
 import java.util.Objects;
@@ -37,79 +34,17 @@ import java.util.Objects;
  * A chunk generator.
  * <p>
  * Vanilla builtin generators include
- * - configurable flat generator see {@link FlatGeneratorConfig}
- * - configurable noise generator see {@link NoiseGeneratorConfig}.
+ * - configurable flat generator see {@code FlatGeneratorConfig}
+ * - configurable noise generator see {@code NoiseGeneratorConfig}.
  * <p>
  * Other chunk generators may be provided by third parties and may be obtained from
  * - {@link ServerWorld#generator()}
  */
 public interface ChunkGenerator {
-
-    static ConfigurableChunkGenerator<FlatGeneratorConfig> flat(final FlatGeneratorConfig config) {
-        return Sponge.game().factoryProvider().provide(ChunkGenerator.Factory.class).flat(Objects.requireNonNull(config, "config"));
-    }
-
-    static ConfigurableChunkGenerator<NoiseGeneratorConfig> noise(final BiomeProvider provider, final NoiseGeneratorConfig config) {
-        return Sponge.game().factoryProvider().provide(ChunkGenerator.Factory.class).noise(Objects.requireNonNull(provider, "provider"), Objects.requireNonNull(config, "config"));
-    }
-
-    static ConfigurableChunkGenerator<NoiseGeneratorConfig> overworld() {
-        return Sponge.game().factoryProvider().provide(ChunkGenerator.Factory.class).overworld();
-    }
-
-    static ConfigurableChunkGenerator<NoiseGeneratorConfig> theNether() {
-        return Sponge.game().factoryProvider().provide(ChunkGenerator.Factory.class).theNether();
-    }
-
-    static ConfigurableChunkGenerator<NoiseGeneratorConfig> theEnd() {
-        return Sponge.game().factoryProvider().provide(ChunkGenerator.Factory.class).theEnd();
-    }
-
     /**
      * Returns the biome provider.
      *
      * @return The biome provider
      */
     BiomeProvider biomeProvider();
-
-    interface Factory {
-
-        /**
-         * Creates a chunk generator based on given configuration.
-         *
-         * @param config The flat generator configuration
-         * @return The new chunk generator
-         */
-        ConfigurableChunkGenerator<FlatGeneratorConfig> flat(FlatGeneratorConfig config);
-
-        /**
-         * Creates a chunk generator bases on given biome provider and configuration
-         *
-         * @param provider The biome provider
-         * @param config The noise generator configuration
-         * @return The new chunk generator
-         */
-        ConfigurableChunkGenerator<NoiseGeneratorConfig> noise(BiomeProvider provider, NoiseGeneratorConfig config);
-
-        /**
-         * Creates a chunk generator like the vanilla {@link WorldTypes#OVERWORLD}.
-         *
-         * @return The new chunk generator
-         */
-        ConfigurableChunkGenerator<NoiseGeneratorConfig> overworld();
-
-        /**
-         * Creates a chunk generator like the vanilla {@link WorldTypes#THE_NETHER}.
-         *
-         * @return The new chunk generator
-         */
-        ConfigurableChunkGenerator<NoiseGeneratorConfig> theNether();
-
-        /**
-         * Creates a chunk generator like the vanilla {@link WorldTypes#THE_END}.
-         *
-         * @return The new chunk generator
-         */
-        ConfigurableChunkGenerator<NoiseGeneratorConfig> theEnd();
-    }
 }

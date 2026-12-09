@@ -34,8 +34,6 @@ import org.spongepowered.api.data.value.ListValue;
 import org.spongepowered.api.data.value.SetValue;
 import org.spongepowered.api.data.value.Value;
 import org.spongepowered.api.item.ItemType;
-import org.spongepowered.api.item.enchantment.Enchantment;
-import org.spongepowered.api.item.enchantment.EnchantmentType;
 import org.spongepowered.api.util.Tuple;
 import org.spongepowered.api.util.weighted.VariableAmount;
 import org.spongepowered.api.util.weighted.WeightedTable;
@@ -316,7 +314,7 @@ public final class ItemStackBuilderPopulators {
      * elements for a particular key'ed {@link org.spongepowered.api.data.value.ListValue.Mutable}.
      *
      * <p>An example usage of this can be for generating a randomized list
-     * of {@link Enchantment}s with varying enchantment levels.</p>
+     * of {@code Enchantment}s with varying enchantment levels.</p>
      *
      * <p>Note that custom data is not supported through this method, use
      * {@link #values(Iterable)} or any variant thereof for applying custom data.</p>
@@ -514,108 +512,6 @@ public final class ItemStackBuilderPopulators {
     public static BiConsumer<ItemStack.Builder, Random> values(final WeightedTable<Value.Immutable<?>> weightedTable) {
         Objects.requireNonNull(weightedTable, "WeightedTable cannot be null!");
         return (builder, random) -> weightedTable.get(random).forEach(builder::add);
-    }
-
-    /**
-     * Creates a new {@link BiConsumer} that takes the provided
-     * {@link EnchantmentType} and applies it to the generated {@link ItemStack}.
-     * The enchantmentType level is varied based on vanilla mechanics.
-     *
-     * @param enchantmentType The singular enchantmentType to add
-     * @return The new biconsumer to apply to an itemstack builder
-     */
-    public static BiConsumer<ItemStack.Builder, Random> enchantment(final EnchantmentType enchantmentType) {
-        return ItemStackBuilderPopulators.enchantment(fixed(1), enchantmentType);
-    }
-
-    /**
-     * Creates a new {@link BiConsumer} that takes the provided
-     * {@link EnchantmentType} and applies it to the generated {@link ItemStack}.
-     * The enchantmentType level is defined by the variable amount provided.
-     *
-     * @param level The variance in enchantmentType level
-     * @param enchantmentType The enchantmentType to add
-     * @return The new biconsumer to apply to an itemstack builder
-     */
-    public static BiConsumer<ItemStack.Builder, Random> enchantment(final VariableAmount level, final EnchantmentType enchantmentType) {
-        Objects.requireNonNull(level, "VariableAmount cannot be null!");
-        Objects.requireNonNull(enchantmentType, "EnchantmentType cannot be null!");
-        return ItemStackBuilderPopulators.enchantments(fixed(1), List.of(new Tuple<>(enchantmentType, level)));
-    }
-
-    /**
-     * Creates a new {@link BiConsumer} that takes the provided
-     * {@link Collection} of {@link EnchantmentType}s and applies a
-     * singular {@link EnchantmentType} with varying levels to the generated
-     * {@link ItemStack}.
-     *
-     * @param enchantmentTypes The enchantment pool to choose from
-     * @return The new biconsumer to apply to an itemstack builder
-     */
-    public static BiConsumer<ItemStack.Builder, Random> enchantmentsWithVanillaLevelVariance(final Collection<EnchantmentType> enchantmentTypes) {
-        return ItemStackBuilderPopulators.enchantmentsWithVanillaLevelVariance(fixed(1), List.copyOf(enchantmentTypes));
-    }
-
-    /**
-     * Creates a new {@link BiConsumer} that takes the provided
-     * {@link EnchantmentType}s and applies a variable amount of enchantmentTypes
-     * with varying levels to the generated {@link ItemStack}.
-     *
-     * @param amount The variable amount of enchantmentTypes to use
-     * @param enchantmentType The first enchantmentType to add
-     * @param enchantmentTypes The additional enchantmentTypes to use
-     * @return The new biconsumer to apply to an itemstack builder
-     */
-    public static BiConsumer<ItemStack.Builder, Random> enchantmentsWithVanillaLevelVariance(final VariableAmount amount, final EnchantmentType enchantmentType,
-            final EnchantmentType... enchantmentTypes) {
-        return ItemStackBuilderPopulators.enchantmentsWithVanillaLevelVariance(amount,
-                Stream.concat(Stream.of(enchantmentType), Arrays.stream(enchantmentTypes)).collect(Collectors.toUnmodifiableList()));
-    }
-
-    /**
-     * Creates a new {@link BiConsumer} that takes the provided
-     * {@link Collection} of {@link EnchantmentType}s and applies a varying amount
-     * of generated enchantments to the generated {@link ItemStack}.
-     *
-     * @param amount The varying amount of enchantments to use
-     * @param itemEnchantmentTypes The enchantment pool to use
-     * @return The new biconsumer to apply to an itemstack builder
-     */
-    public static BiConsumer<ItemStack.Builder, Random> enchantmentsWithVanillaLevelVariance(final VariableAmount amount,
-            final Collection<EnchantmentType> itemEnchantmentTypes) {
-        Objects.requireNonNull(amount, "Variable amount cannot be null!");
-        Objects.requireNonNull(itemEnchantmentTypes, "EnchantmentType collection cannot be null!");
-        final List<Tuple<EnchantmentType, VariableAmount>> list = itemEnchantmentTypes.stream()
-                .map(enchantment -> {
-                    Objects.requireNonNull(enchantment, "EnchantmentType cannot be null!");
-                    final int minimum = enchantment.minimumLevel();
-                    final int maximum = enchantment.maximumLevel();
-                    return new Tuple<>(enchantment, baseWithRandomAddition(minimum, maximum - minimum));
-                })
-                .collect(Collectors.toList());
-        return ItemStackBuilderPopulators.enchantments(amount, list);
-    }
-
-    /**
-     * Creates a new {@link BiConsumer} that takes the provided
-     * {@link Collection} of coupled {@link EnchantmentType} and
-     * {@link VariableAmount} to apply varying enchantments of varying amounts
-     * to the generated {@link ItemStack}.
-     *
-     * @param amount The varying amount of enchantments
-     * @param enchantments The collection of enchantment tuples combining the
-     *     enchantment and the variable amount of level to apply
-     * @return The new biconsumer to apply to an itemstack builder
-     */
-    public static BiConsumer<ItemStack.Builder, Random> enchantments(final VariableAmount amount,
-            final Collection<Tuple<EnchantmentType, VariableAmount>> enchantments) {
-        Objects.requireNonNull(amount, "VariableAmount cannot be null!");
-        final WeightedTable<Function<Random, Enchantment>> suppliers = new WeightedTable<>(amount);
-        for (final Tuple<EnchantmentType, VariableAmount> enchantment : enchantments) {
-            suppliers.add(random ->
-                Enchantment.builder().type(enchantment.first()).level(enchantment.second().flooredAmount(random)).build(), 1);
-        }
-        return ItemStackBuilderPopulators.listValueSuppliers(Keys.APPLIED_ENCHANTMENTS, suppliers);
     }
 
     // Suppress default constructor to ensure non-instantiability.
