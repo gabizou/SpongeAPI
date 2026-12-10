@@ -64,10 +64,11 @@ tasks {
             .map { it.removePrefix(":content:minecraft-") }.sorted()
         val publishRoot = providers.gradleProperty("javadocPublishRoot").get()
         (options as StandardJavadocDocletOptions).apply {
-            taglets("org.spongepowered.javadoc.taglet.ContentTypeTaglet")
+            taglets("org.spongepowered.javadoc.taglet.ContentTypeTaglet", "org.spongepowered.javadoc.taglet.ContentKeyTaglet")
             tagletPath(*taglet.files.toTypedArray())
             jFlags(
                 "-Dsponge.content.current=$minecraftVersion",
+                "-Dsponge.content.coordinate=org.spongepowered:sponge-content-mc$minecraftVersion:${rootProject.version}",
                 "-Dsponge.content.versions=${versions.joinToString(",")}",
                 "-Dsponge.content.javadocUrl=${publishRoot}sponge-content-mc{mc}/${rootProject.version}/"
             )

@@ -36,6 +36,8 @@ import java.util.function.Supplier;
 
 /**
  * A type of item.
+ *
+ * @contentKey rarity() ITEM_RARITY
  */
 public interface ItemType extends DefaultedRegistryValue<ItemType>, ComponentLike, DataHolder.Immutable<ItemType>, Taggable<ItemType> {
 

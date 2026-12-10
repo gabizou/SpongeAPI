@@ -45,6 +45,9 @@ import java.util.function.Supplier;
 /**
  * Represents mutable {@link ItemStackLike}. Can be compared
  * using the comparators listed in {@link ItemStackComparators}.
+ *
+ * @contentKey addAttributeModifier() ITEM_ATTRIBUTES
+ * @contentKey attributeModifier() ITEM_ATTRIBUTES
  */
 public interface ItemStack extends ItemStackLike, SerializableDataHolder.Mutable {
 

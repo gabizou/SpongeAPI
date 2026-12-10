@@ -53,6 +53,9 @@ import java.util.Optional;
 import org.spongepowered.api.util.ContentHolder;
 
 /**
+ * @contentKey chatVisibility() CHAT_VISIBILITY
+ * @contentKey gameMode() GAME_MODE
+ * @contentKey previousGameMode() PREVIOUS_GAME_MODE
  * @contentType
  */
 public interface ServerPlayer extends ContentHolder, Player, Subject {

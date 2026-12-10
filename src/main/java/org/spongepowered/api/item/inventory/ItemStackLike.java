@@ -45,6 +45,8 @@ import java.util.function.Supplier;
  * <p>{@link ItemStackLike} have a variety of properties and data. It is advised to
  * use {@link ValueContainer#get(Key)} in order to retrieve information regarding
  * this item stack.</p>
+ *
+ * @contentKey attributeModifiers() ITEM_ATTRIBUTES
  */
 public interface ItemStackLike extends SerializableDataHolder, ComponentLike, HoverEventSource<HoverEvent.ShowItem> {
 

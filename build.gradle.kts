@@ -225,7 +225,8 @@ tasks {
                     links("https://jd.advntr.dev/$it/${libs.versions.adventure.get()}/")
                 }
                 addBooleanOption("quiet", true)
-                taglets("org.spongepowered.javadoc.taglet.ContentTypeTaglet")
+                taglets("org.spongepowered.javadoc.taglet.ContentTypeTaglet",
+                    "org.spongepowered.javadoc.taglet.ContentKeyTaglet")
                 tagletPath(*taglet.files.toTypedArray())
             }
         }

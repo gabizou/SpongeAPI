@@ -43,6 +43,29 @@ import java.util.Optional;
 
 /**
  * Represents a biome.
+ *
+ * @contentKey temperature() BIOME_TEMPERATURE
+ * @contentKey humidity() HUMIDITY
+ * @contentKey precipitation() PRECIPITATION
+ * @contentKey hasPrecipitation() HAS_PRECIPITATION
+ * @contentKey temperatureModifier() TEMPERATURE_MODIFIER
+ * @contentKey carvers() CARVERS
+ * @contentKey features() FEATURES
+ * @contentKey generationSpawnChance() SPAWN_CHANCE
+ * @contentKey spawners() NATURAL_SPAWNERS
+ * @contentKey cost() NATURAL_SPAWNER_COST
+ * @contentKey fogColor() FOG_COLOR
+ * @contentKey waterColor() WATER_COLOR
+ * @contentKey waterFogColor() WATER_FOG_COLOR
+ * @contentKey skyColor() SKY_COLOR
+ * @contentKey foliageColor() FOLIAGE_COLOR
+ * @contentKey grassColor() GRASS_COLOR
+ * @contentKey grassColorModifier() GRASS_COLOR_MODIFIER
+ * @contentKey ambientParticle() AMBIENT_PARTICLE
+ * @contentKey ambientSound() AMBIENT_SOUND
+ * @contentKey ambientMood() AMBIENT_MOOD
+ * @contentKey additionalAmbientSound() AMBIENT_ADDITIONAL_SOUND
+ * @contentKey backgroundMusic() BACKGROUND_MUSIC
  */
 public interface Biome extends DefaultedRegistryValue<Biome>, DataHolder, Taggable<Biome>, DataPackSerializable {
 

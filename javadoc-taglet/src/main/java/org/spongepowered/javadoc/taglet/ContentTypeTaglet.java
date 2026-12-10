@@ -51,7 +51,8 @@ import javax.lang.model.util.ElementFilter;
  *
  * <p>Configured with system properties on the javadoc JVM (Gradle {@code jFlags}):
  * {@code sponge.content.versions} (comma-separated, e.g. {@code 26.1,26.4}), {@code sponge.content.current} (the
- * version this run documents) and {@code sponge.content.javadocUrl} (a URL with a {@code {mc}} placeholder). In a run
+ * version this run documents), {@code sponge.content.javadocUrl} (a URL with a {@code {mc}} placeholder)
+ * and {@code sponge.content.coordinate} (the Maven coordinate of the content artifact). In a run
  * without the content sources (core alone) no companion is found and the tag renders nothing.</p>
  */
 public final class ContentTypeTaglet implements Taglet {
@@ -101,6 +102,11 @@ public final class ContentTypeTaglet implements Taglet {
         final String page = this.packageOf(companion).getQualifiedName().toString().replace('.', '/') + "/"
             + companion.getSimpleName() + ".html";
         final String current = System.getProperty("sponge.content.current", "");
+        final String simple = element.getSimpleName().toString();
+        final String variable = Character.toLowerCase(simple.charAt(0)) + simple.substring(1);
+        final int typeParameters = companion.getTypeParameters().size();
+        final String view = companion.getSimpleName() + (typeParameters == 0 ? ""
+            : "<" + "?, ".repeat(typeParameters).replaceAll(", $", "") + ">");
         final StringBuilder out = new StringBuilder("<dt>Available in content");
         if (!current.isEmpty()) {
             out.append(" (Minecraft ").append(current).append(')');
@@ -126,6 +132,13 @@ public final class ContentTypeTaglet implements Taglet {
             }
             out.append("</ul>");
         }
+        out.append("<p>Reach it with <code>").append(view).append(" content = ").append(variable)
+            .append(".content();</code>");
+        final String coordinate = System.getProperty("sponge.content.coordinate", "");
+        if (!coordinate.isEmpty()) {
+            out.append(" requires <code>").append(coordinate).append("</code>");
+        }
+        out.append(". Asking for a view the implementation doesn't provide throws <code>ClassCastException</code>.</p>");
         // the other versions' javadoc, as plain links: javadoc pages allow no inline script for a <select>
         final String url = System.getProperty("sponge.content.javadocUrl", "");
         final List<String> others = List.of(System.getProperty("sponge.content.versions", "").split(",")).stream()

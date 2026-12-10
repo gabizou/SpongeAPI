@@ -172,7 +172,6 @@ public interface TabListEntry extends ContentHolder {
      * Represents a builder class to create mutable {@link TabListEntry}s.
      *
      * @see TabListEntry
-     *
      * @contentType
      */
     interface Builder extends ContentHolder, org.spongepowered.api.util.Builder<TabListEntry, Builder>, CopyableBuilder<TabListEntry, Builder> {
