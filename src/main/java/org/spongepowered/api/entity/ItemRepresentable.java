@@ -28,6 +28,9 @@ import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.data.value.Value;
 import org.spongepowered.api.item.inventory.ItemStackSnapshot;
 
+/**
+ * @contentType
+ */
 public interface ItemRepresentable extends Entity {
 
     /**

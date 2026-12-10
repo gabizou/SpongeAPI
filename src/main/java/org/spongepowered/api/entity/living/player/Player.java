@@ -40,6 +40,8 @@ import net.kyori.adventure.audience.Audience;
 
 /**
  * A Player is the representation of an actual unit playing the game.
+ *
+ * @contentType
  */
 public interface Player extends Humanoid, Identified, LocaleSource, Audience, BossBarViewer, Carrier, Aerial {
 

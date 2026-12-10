@@ -31,6 +31,8 @@ import java.util.Optional;
 
 /**
  * Represents an {@link Entity} which can be leashed.
+ *
+ * @contentType
  */
 public interface Leashable extends Entity {
 

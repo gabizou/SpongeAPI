@@ -32,6 +32,8 @@ import java.util.Collection;
 
 /**
  * Represents a {@link Client} view of a remote or local world.
+ *
+ * @contentType
  */
 public interface ClientWorld extends World<ClientWorld, ClientLocation> {
 

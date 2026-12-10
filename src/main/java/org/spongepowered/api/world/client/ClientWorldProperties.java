@@ -26,5 +26,8 @@ package org.spongepowered.api.world.client;
 
 import org.spongepowered.api.world.storage.WorldProperties;
 
+/**
+ * @contentType
+ */
 public interface ClientWorldProperties extends WorldProperties {
 }

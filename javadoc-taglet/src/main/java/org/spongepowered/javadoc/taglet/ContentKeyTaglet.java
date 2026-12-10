@@ -41,12 +41,11 @@ import javax.lang.model.element.TypeElement;
 
 /**
  * {@code @contentKey member() KEY} on a core type says that the member was removed from core and its data is the
- * content key {@code ContentKeys.KEY}. Renders a "Moved to content keys" section linking each key. In a run without
- * the content sources ({@code ContentKeys} not documented) it renders nothing.
+ * content key {@code KEY}, in {@code ContentKeys} or the version's {@code MinecraftKeys}. Renders a "Moved to content
+ * keys" section linking each key, and marking a key a supported version lacks. In a run without the content sources
+ * it renders nothing. Subtypes see these keys through {@link ContentTypeTaglet}.
  */
 public final class ContentKeyTaglet implements Taglet {
-
-    private static final String CONTENT_KEYS = "org.spongepowered.api.content.data.ContentKeys";
 
     private DocletEnvironment env;
 
@@ -72,29 +71,19 @@ public final class ContentKeyTaglet implements Taglet {
 
     @Override
     public String toString(final List<? extends DocTree> tags, final Element element) {
-        final TypeElement keys = this.env.getElementUtils().getTypeElement(CONTENT_KEYS);
-        if (keys == null || !this.env.isIncluded(keys)) {
-            return "";
-        }
-        final String toRoot = "../".repeat(this.env.getElementUtils().getPackageOf(element).getQualifiedName()
-            .toString().split("[.]").length);
-        final String page = toRoot + CONTENT_KEYS.replace('.', '/') + ".html";
+        final ContentSupport support = ContentSupport.of(this.env);
         final Map<String, String> moved = new LinkedHashMap<>();
         for (final DocTree tag : tags) {
-            final String text = ((UnknownBlockTagTree) tag).getContent().stream().map(Object::toString)
-                .collect(Collectors.joining()).trim();
-            final String[] parts = text.split(" +");
-            if (parts.length >= 2) {
+            final String[] parts = ((UnknownBlockTagTree) tag).getContent().stream().map(Object::toString)
+                .collect(Collectors.joining()).trim().split(" +");
+            if (parts.length >= 2 && support.keyHolder(parts[1]) != null) {
                 moved.put(parts[0], parts[1]);
             }
         }
         if (moved.isEmpty()) {
             return "";
         }
-        final StringBuilder out = new StringBuilder("<dt>Moved to content keys:</dt><dd><ul>");
-        moved.forEach((member, key) -> out.append("<li><code>").append(member).append("</code> is <code><a href=\"")
-            .append(page).append('#').append(key).append("\">ContentKeys.").append(key).append("</a></code></li>"));
-        return out.append("</ul>Read them with <code>get(ContentKeys.KEY)</code> or <code>require(ContentKeys.KEY)</code>"
-            + " on the holder.</dd>").toString();
+        return "<dt>Moved to content keys:</dt><dd><ul>" + support.keyItems((TypeElement) element, moved) + "</ul>"
+            + "Read them with <code>get(key)</code> or <code>require(key)</code> on the holder.</dd>";
     }
 }

@@ -33,6 +33,8 @@ import org.spongepowered.api.data.SerializableDataHolder;
  * the {@link ItemStack} of which the snapshot was created from. Being that
  * it is a snapshot, a snapshot cannot be modified, but modifications will
  * result in a new instance of the {@link ItemStackSnapshot}.
+ *
+ * @contentType
  */
 public interface ItemStackSnapshot extends ItemStackLike, SerializableDataHolder.Immutable<ItemStackSnapshot> {
 

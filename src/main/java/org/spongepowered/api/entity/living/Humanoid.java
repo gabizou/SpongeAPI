@@ -33,6 +33,8 @@ import org.spongepowered.api.profile.property.ProfileProperty;
 
 /**
  * Represents a human-like entity in game, such as {@link Player} or {@code Human}s.
+ *
+ * @contentType
  */
 public interface Humanoid extends Living, ArmorEquipable, Tamer {
 

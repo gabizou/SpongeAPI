@@ -30,6 +30,8 @@ import org.spongepowered.api.util.Ticks;
 
 /**
  * Represents an Item.
+ *
+ * @contentType
  */
 public interface Item extends Entity, ItemRepresentable {
 

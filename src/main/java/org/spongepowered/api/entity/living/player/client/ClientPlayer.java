@@ -26,5 +26,8 @@ package org.spongepowered.api.entity.living.player.client;
 
 import org.spongepowered.api.entity.living.player.Player;
 
+/**
+ * @contentType
+ */
 public interface ClientPlayer extends Player {
 }

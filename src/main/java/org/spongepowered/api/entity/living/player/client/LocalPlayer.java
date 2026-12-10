@@ -26,6 +26,8 @@ package org.spongepowered.api.entity.living.player.client;
 
 /**
  * Represents the client's player
+ *
+ * @contentType
  */
 public interface LocalPlayer extends ClientPlayer {
 }

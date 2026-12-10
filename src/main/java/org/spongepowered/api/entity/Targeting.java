@@ -29,6 +29,9 @@ import org.spongepowered.api.data.value.Value;
 
 import java.util.Optional;
 
+/**
+ * @contentType
+ */
 public interface Targeting extends Entity {
 
     /**

@@ -26,6 +26,8 @@ package org.spongepowered.api.entity.living.player.client;
 
 /**
  * Represents a player on a client that is not the client's {@link LocalPlayer player}.
+ *
+ * @contentType
  */
 public interface RemotePlayer extends ClientPlayer {
 

@@ -41,6 +41,9 @@ import org.spongepowered.math.vector.Vector3i;
 
 import java.util.Objects;
 
+/**
+ * @contentType
+ */
 public interface WorldLike<P extends WorldLike<P>> extends
     Region<P>,
     BiomeVolume.Modifiable<P>, // Because this is mutable
