@@ -54,6 +54,8 @@ import org.spongepowered.api.util.ContentHolder;
 
 /**
  * Represents a typical Minecraft Server.
+ *
+ * @contentType
  */
 public interface Server extends ContentHolder, ForwardingAudience, Engine, LocaleSource {
 

@@ -52,6 +52,9 @@ import java.util.Collection;
 import java.util.Optional;
 import org.spongepowered.api.util.ContentHolder;
 
+/**
+ * @contentType
+ */
 public interface ServerPlayer extends ContentHolder, Player, Subject {
 
     @Override

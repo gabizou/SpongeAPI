@@ -33,6 +33,8 @@ import org.spongepowered.api.util.ContentHolder;
 
 /**
  * Represents the properties of a {@link World} which are persisted across runtime instances.
+ *
+ * @contentType
  */
 public interface WorldProperties extends ContentHolder, DataHolder.Mutable {
 

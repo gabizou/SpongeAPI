@@ -33,9 +33,47 @@ dependencies {
     compileOnly(libs.errorprone.annotations)
 }
 
+val taglet: Configuration by configurations.creating
+
+dependencies {
+    taglet(project(":javadoc-taglet"))
+}
+
 tasks {
     compileJava {
         options.release.set(javaTarget.toInt())
+    }
+    // The javadoc published for this Minecraft version: core, the shared content and this version's content in one
+    // run, so @contentType on a core type can link its content companion
+    register<Javadoc>("contentJavadoc") {
+        description = "Javadoc for core, content:shared and Minecraft $minecraftVersion together"
+        group = "documentation"
+        val main = sourceSets.main.get()
+        source(rootProject.extensions.getByType<SourceSetContainer>()["main"].allJava)
+        source(project(":content:shared").extensions.getByType<SourceSetContainer>()["main"].allJava)
+        // a package split between shared and this version has a package-info in both; one run takes one
+        val shared = project(":content:shared")
+        source(main.allJava.matching {
+            exclude { it.name == "package-info.java" && shared.file("src/main/java/" + it.relativePath.pathString).exists() }
+        })
+        classpath = main.compileClasspath
+        setDestinationDir(layout.buildDirectory.dir("docs/contentJavadoc").get().asFile)
+        dependsOn(taglet)
+        // the other supported versions' javadoc, named like indra-crossdoc names it (base + artifactId + version)
+        val versions = rootProject.subprojects.map { it.path }.filter { it.startsWith(":content:minecraft-") }
+            .map { it.removePrefix(":content:minecraft-") }.sorted()
+        val publishRoot = providers.gradleProperty("javadocPublishRoot").get()
+        (options as StandardJavadocDocletOptions).apply {
+            taglets("org.spongepowered.javadoc.taglet.ContentTypeTaglet")
+            tagletPath(*taglet.files.toTypedArray())
+            jFlags(
+                "-Dsponge.content.current=$minecraftVersion",
+                "-Dsponge.content.versions=${versions.joinToString(",")}",
+                "-Dsponge.content.javadocUrl=${publishRoot}sponge-content-mc{mc}/${rootProject.version}/"
+            )
+            tags("apiNote:a:API Note:", "implSpec:a:Implementation Requirements:", "implNote:a:Implementation Note:")
+            addBooleanOption("quiet", true)
+        }
     }
     jar {
         manifest {

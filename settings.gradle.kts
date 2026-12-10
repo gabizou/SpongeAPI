@@ -26,3 +26,5 @@ include("content:minecraft-26.2")
 include("content:minecraft-26.1")
 include("incubating")
 include("bom")
+// build-only: the javadoc taglet behind @contentType, never published
+include("javadoc-taglet")

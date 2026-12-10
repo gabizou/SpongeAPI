@@ -48,7 +48,7 @@ public interface ContentTabListEntryBuilder extends TabListEntry.Builder {
      *
      * @param gameMode The gamemode
      * @return The builder
-     * @see TabListEntry#setGameMode(GameMode)
+     * @see ContentTabListEntry#setGameMode(GameMode)
      */
     TabListEntry.Builder gameMode(GameMode gameMode);
 

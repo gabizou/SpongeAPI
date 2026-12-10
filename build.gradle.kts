@@ -40,6 +40,12 @@ nexusPublishing {
     }
 }
 
+val taglet: Configuration by configurations.creating
+
+dependencies {
+    taglet(project(":javadoc-taglet"))
+}
+
 tasks {
     register("printSourceDirs") {
         doLast {
@@ -219,8 +225,11 @@ tasks {
                     links("https://jd.advntr.dev/$it/${libs.versions.adventure.get()}/")
                 }
                 addBooleanOption("quiet", true)
+                taglets("org.spongepowered.javadoc.taglet.ContentTypeTaglet")
+                tagletPath(*taglet.files.toTypedArray())
             }
         }
+        dependsOn(taglet)
     }
 
     withType(JavaCompile::class).configureEach {

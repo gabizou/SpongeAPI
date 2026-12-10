@@ -118,6 +118,8 @@ public interface Selector {
 
     /**
      * Creates a {@link Selector} based on the provided criteria.
+     *
+     * @contentType
      */
     interface Builder extends ContentHolder, org.spongepowered.api.util.Builder<Selector, Builder> {
 

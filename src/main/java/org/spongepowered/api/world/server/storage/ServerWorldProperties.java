@@ -48,6 +48,9 @@ import java.util.Optional;
 import java.util.UUID;
 import java.util.function.Consumer;
 
+/**
+ * @contentType
+ */
 public interface ServerWorldProperties extends WorldProperties, Nameable, Identifiable, ResourceKeyed {
 
     /**

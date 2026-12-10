@@ -38,6 +38,9 @@ import org.spongepowered.math.vector.Vector3i;
 import java.util.Objects;
 import org.spongepowered.api.util.ContentHolder;
 
+/**
+ * @contentType
+ */
 public interface Region<R extends Region<R>> extends ContentHolder,
     EnvironmentalVolume,
     SignalAwareVolume,

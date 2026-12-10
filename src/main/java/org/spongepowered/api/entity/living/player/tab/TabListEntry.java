@@ -36,6 +36,8 @@ import org.spongepowered.api.util.ContentHolder;
 
 /**
  * Represents the information attached to an entry in a {@link TabList}.
+ *
+ * @contentType
  */
 public interface TabListEntry extends ContentHolder {
 
@@ -170,6 +172,8 @@ public interface TabListEntry extends ContentHolder {
      * Represents a builder class to create mutable {@link TabListEntry}s.
      *
      * @see TabListEntry
+     *
+     * @contentType
      */
     interface Builder extends ContentHolder, org.spongepowered.api.util.Builder<TabListEntry, Builder>, CopyableBuilder<TabListEntry, Builder> {
 

@@ -42,6 +42,8 @@ import java.util.Optional;
  *
  * <p>Living entities can have {@code PotionEffect}s, breathing air
  * under water, custom names, hold {@code Attribute}s, and become invisible.</p>
+ *
+ * @contentType
  */
 public interface Living extends Entity, Attackable {
 
