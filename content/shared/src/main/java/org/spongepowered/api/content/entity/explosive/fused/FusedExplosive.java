@@ -26,7 +26,7 @@ package org.spongepowered.api.content.entity.explosive.fused;
 
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.data.value.Value;
-import org.spongepowered.api.entity.explosive.Explosive;
+import org.spongepowered.api.content.entity.explosive.Explosive;
 import org.spongepowered.api.util.Ticks;
 import org.spongepowered.api.content.data.ContentKeys;
 

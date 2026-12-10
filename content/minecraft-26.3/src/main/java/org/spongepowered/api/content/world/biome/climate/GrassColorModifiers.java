@@ -32,7 +32,7 @@ import org.spongepowered.api.registry.RegistryKey;
 import org.spongepowered.api.registry.RegistryScope;
 import org.spongepowered.api.registry.RegistryScopes;
 import org.spongepowered.api.registry.RegistryTypes;
-import org.spongepowered.api.world.biome.climate.GrassColorModifier;
+import org.spongepowered.api.content.registry.ContentRegistryTypes;
 import org.spongepowered.api.util.annotation.CatalogFor;
 
 @SuppressWarnings("unused")
@@ -54,10 +54,10 @@ public final class GrassColorModifiers {
     }
 
     public static Registry<GrassColorModifier> registry() {
-        return Sponge.game().registry(RegistryTypes.GRASS_COLOR_MODIFIER);
+        return Sponge.game().registry(ContentRegistryTypes.GRASS_COLOR_MODIFIER);
     }
 
     private static DefaultedRegistryReference<GrassColorModifier> key(final ResourceKey location) {
-        return RegistryKey.of(RegistryTypes.GRASS_COLOR_MODIFIER, location).asDefaultedReference(Sponge::game);
+        return RegistryKey.of(ContentRegistryTypes.GRASS_COLOR_MODIFIER, location).asDefaultedReference(Sponge::game);
     }
 }

@@ -47,7 +47,6 @@ import org.spongepowered.api.util.Ticks;
 import org.spongepowered.api.world.LocatableBlock;
 import org.spongepowered.api.world.Location;
 import org.spongepowered.api.world.World;
-import org.spongepowered.api.world.explosion.Explosion;
 import org.spongepowered.api.world.server.ServerLocation;
 import org.spongepowered.api.world.server.ServerWorld;
 import org.spongepowered.eventgen.annotations.NoFactoryMethod;
@@ -145,7 +144,7 @@ public final class EventContextKeys {
     public static final EventContextKey<BlockSnapshot> GROWTH_ORIGIN = EventContextKeys.key(ResourceKey.sponge("growth_origin"), BlockSnapshot.class);
 
     /**
-     * Used when an {@link Living} ignites causing an {@link Explosion}.
+     * Used when an {@link Living} ignites causing an {@code Explosion}.
      */
     public static final EventContextKey<Living> IGNITER = EventContextKeys.key(ResourceKey.sponge("igniter"), Living.class);
 

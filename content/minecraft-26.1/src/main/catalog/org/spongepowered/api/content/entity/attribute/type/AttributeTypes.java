@@ -32,8 +32,7 @@ import org.spongepowered.api.registry.RegistryKey;
 import org.spongepowered.api.registry.RegistryScope;
 import org.spongepowered.api.registry.RegistryScopes;
 import org.spongepowered.api.registry.RegistryTypes;
-import org.spongepowered.api.entity.attribute.type.AttributeType;
-import org.spongepowered.api.entity.attribute.type.RangedAttributeType;
+import org.spongepowered.api.content.registry.ContentRegistryTypes;
 import org.spongepowered.api.util.annotation.CatalogFor;
 
 /**
@@ -118,10 +117,10 @@ public final class AttributeTypes {
     }
 
     public static Registry<AttributeType> registry() {
-        return Sponge.game().registry(RegistryTypes.ATTRIBUTE_TYPE);
+        return Sponge.game().registry(ContentRegistryTypes.ATTRIBUTE_TYPE);
     }
 
     private static DefaultedRegistryReference<RangedAttributeType> key(final ResourceKey location) {
-        return RegistryKey.of(RegistryTypes.ATTRIBUTE_TYPE, location).asDefaultedReference(Sponge::game);
+        return RegistryKey.of(ContentRegistryTypes.ATTRIBUTE_TYPE, location).asDefaultedReference(Sponge::game);
     }
 }

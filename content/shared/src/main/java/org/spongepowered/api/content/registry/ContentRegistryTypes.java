@@ -106,23 +106,23 @@ import org.spongepowered.api.content.data.type.WallConnectionState;
 import org.spongepowered.api.content.data.type.WireAttachmentType;
 import org.spongepowered.api.content.data.type.WolfSoundVariant;
 import org.spongepowered.api.content.data.type.WolfVariant;
-import org.spongepowered.api.effect.particle.ParticleOption;
-import org.spongepowered.api.effect.particle.ParticleType;
+import org.spongepowered.api.content.effect.particle.ParticleOption;
+import org.spongepowered.api.content.effect.particle.ParticleType;
 import org.spongepowered.api.content.effect.potion.PotionEffectType;
-import org.spongepowered.api.effect.sound.SoundType;
-import org.spongepowered.api.effect.sound.music.MusicDisc;
+import org.spongepowered.api.content.effect.sound.SoundType;
+import org.spongepowered.api.content.effect.sound.music.MusicDisc;
 import org.spongepowered.api.entity.EntityCategory;
 import org.spongepowered.api.entity.EntityType;
-import org.spongepowered.api.entity.ai.goal.GoalExecutorType;
-import org.spongepowered.api.entity.ai.goal.GoalType;
-import org.spongepowered.api.entity.attribute.AttributeOperation;
-import org.spongepowered.api.entity.attribute.type.AttributeType;
+import org.spongepowered.api.content.entity.ai.goal.GoalExecutorType;
+import org.spongepowered.api.content.entity.ai.goal.GoalType;
+import org.spongepowered.api.content.entity.attribute.AttributeOperation;
+import org.spongepowered.api.content.entity.attribute.type.AttributeType;
 import org.spongepowered.api.content.entity.display.BillboardType;
 import org.spongepowered.api.content.entity.display.ItemDisplayType;
 import org.spongepowered.api.content.entity.display.TextAlignment;
 import org.spongepowered.api.content.entity.living.monster.boss.dragon.phase.DragonPhaseType;
 import org.spongepowered.api.content.entity.living.player.chat.ChatVisibility;
-import org.spongepowered.api.entity.living.player.gamemode.GameMode;
+import org.spongepowered.api.content.entity.living.player.gamemode.GameMode;
 import org.spongepowered.api.content.event.cause.entity.DismountType;
 import org.spongepowered.api.content.event.cause.entity.MovementType;
 import org.spongepowered.api.event.cause.entity.SpawnType;
@@ -172,13 +172,13 @@ import org.spongepowered.api.world.LightType;
 import org.spongepowered.api.world.SignalType;
 import org.spongepowered.api.world.WorldType;
 import org.spongepowered.api.world.biome.Biome;
-import org.spongepowered.api.world.biome.climate.GrassColorModifier;
-import org.spongepowered.api.world.biome.climate.Precipitation;
-import org.spongepowered.api.world.biome.climate.TemperatureModifier;
+import org.spongepowered.api.content.world.biome.climate.GrassColorModifier;
+import org.spongepowered.api.content.world.biome.climate.Precipitation;
+import org.spongepowered.api.content.world.biome.climate.TemperatureModifier;
 import org.spongepowered.api.world.chunk.ChunkState;
-import org.spongepowered.api.world.difficulty.Difficulty;
-import org.spongepowered.api.world.explosion.ExplosionBlockInteraction;
-import org.spongepowered.api.world.gamerule.GameRule;
+import org.spongepowered.api.content.world.difficulty.Difficulty;
+import org.spongepowered.api.content.world.explosion.ExplosionBlockInteraction;
+import org.spongepowered.api.content.world.gamerule.GameRule;
 import org.spongepowered.api.content.world.generation.carver.Carver;
 import org.spongepowered.api.content.world.generation.carver.CarverType;
 import org.spongepowered.api.content.world.generation.config.flat.FlatGeneratorConfig;
@@ -224,6 +224,10 @@ public final class ContentRegistryTypes {
     public static final DefaultedRegistryType<ArtType> ART_TYPE = ContentRegistryTypes.minecraftKeyInServer("painting_variant");
 
     public static final DefaultedRegistryType<AttachmentSurface> ATTACHMENT_SURFACE = ContentRegistryTypes.spongeKeyInGame("attachment_surface");
+
+    public static final DefaultedRegistryType<AttributeOperation> ATTRIBUTE_OPERATION = ContentRegistryTypes.spongeKeyInGame("attribute_operation");
+
+    public static final DefaultedRegistryType<AttributeType> ATTRIBUTE_TYPE = ContentRegistryTypes.minecraftKeyInGame("attribute");
 
     public static final DefaultedRegistryType<AxolotlVariant> AXOLOTL_VARIANT = ContentRegistryTypes.spongeKeyInGame("axolotl_variant");
 
@@ -273,6 +277,8 @@ public final class ContentRegistryTypes {
 
     public static final DefaultedRegistryType<DensityFunction> DENSITY_FUNCTION = ContentRegistryTypes.minecraftKeyInServer("worldgen/density_function");
 
+    public static final DefaultedRegistryType<Difficulty> DIFFICULTY = ContentRegistryTypes.spongeKeyInGame("difficulty");
+
     public static final DefaultedRegistryType<DismountType> DISMOUNT_TYPE = ContentRegistryTypes.spongeKeyInGame("dismount_type");
 
     public static final DefaultedRegistryType<DisplaySlot> DISPLAY_SLOT = ContentRegistryTypes.spongeKeyInGame("display_slot");
@@ -287,6 +293,8 @@ public final class ContentRegistryTypes {
 
     public static final DefaultedRegistryType<EnchantmentType> ENCHANTMENT_TYPE = ContentRegistryTypes.minecraftKeyInServer("enchantment");
 
+    public static final DefaultedRegistryType<ExplosionBlockInteraction> EXPLOSION_BLOCK_INTERACTION = ContentRegistryTypes.spongeKeyInGame("explosion_block_interaction");
+
     public static final DefaultedRegistryType<Feature> FEATURE = ContentRegistryTypes.minecraftKeyInServer("worldgen/feature");
 
     public static final DefaultedRegistryType<FeatureType> FEATURE_TYPE = ContentRegistryTypes.spongeKeyInGame("feature_type");
@@ -298,6 +306,16 @@ public final class ContentRegistryTypes {
     public static final DefaultedRegistryType<FoxType> FOX_TYPE = ContentRegistryTypes.spongeKeyInGame("fox_type");
 
     public static final DefaultedRegistryType<FrogType> FROG_TYPE = ContentRegistryTypes.minecraftKeyInGame("frog_variant");
+
+    public static final DefaultedRegistryType<GameMode> GAME_MODE = ContentRegistryTypes.spongeKeyInGame("game_mode");
+
+    public static final DefaultedRegistryType<GameRule<?>> GAME_RULE = ContentRegistryTypes.minecraftKeyInGame("game_rule");
+
+    public static final DefaultedRegistryType<GoalExecutorType> GOAL_EXECUTOR_TYPE = ContentRegistryTypes.spongeKeyInGame("goal_executor_type");
+
+    public static final DefaultedRegistryType<GoalType> GOAL_TYPE = ContentRegistryTypes.spongeKeyInGame("goal_type");
+
+    public static final DefaultedRegistryType<GrassColorModifier> GRASS_COLOR_MODIFIER = ContentRegistryTypes.spongeKeyInGame("grass_color_modifier");
 
     public static final DefaultedRegistryType<HorseColor> HORSE_COLOR = ContentRegistryTypes.spongeKeyInGame("horse_color");
 
@@ -333,6 +351,8 @@ public final class ContentRegistryTypes {
 
     public static final DefaultedRegistryType<MovementType> MOVEMENT_TYPE = ContentRegistryTypes.spongeKeyInGame("movement_type");
 
+    public static final DefaultedRegistryType<MusicDisc> MUSIC_DISC = ContentRegistryTypes.minecraftKeyInServer("jukebox_song");
+
     public static final DefaultedRegistryType<Noise> NOISE = ContentRegistryTypes.minecraftKeyInServer("worldgen/noise");
 
     public static final DefaultedRegistryType<NoiseConfig> NOISE_CONFIG = ContentRegistryTypes.spongeKeyInGame("noise_config");
@@ -346,6 +366,10 @@ public final class ContentRegistryTypes {
     public static final DefaultedRegistryType<PandaGene> PANDA_GENE = ContentRegistryTypes.spongeKeyInGame("panda_gene");
 
     public static final DefaultedRegistryType<ParrotType> PARROT_TYPE = ContentRegistryTypes.spongeKeyInGame("parrot_type");
+
+    public static final DefaultedRegistryType<ParticleOption<?>> PARTICLE_OPTION = ContentRegistryTypes.spongeKeyInGame("particle_option");
+
+    public static final DefaultedRegistryType<ParticleType> PARTICLE_TYPE = ContentRegistryTypes.minecraftKeyInGame("particle_type");
 
     public static final DefaultedRegistryType<PhantomPhase> PHANTOM_PHASE = ContentRegistryTypes.spongeKeyInGame("phantom_phase");
 
@@ -364,6 +388,8 @@ public final class ContentRegistryTypes {
     public static final DefaultedRegistryType<PotionEffectType> POTION_EFFECT_TYPE = ContentRegistryTypes.minecraftKeyInGame("mob_effect");
 
     public static final DefaultedRegistryType<PotionType> POTION_TYPE = ContentRegistryTypes.minecraftKeyInGame("potion");
+
+    public static final DefaultedRegistryType<Precipitation> PRECIPITATION = ContentRegistryTypes.spongeKeyInGame("precipitation");
 
     public static final DefaultedRegistryType<ProcessorList> PROCESSOR_LIST = ContentRegistryTypes.minecraftKeyInServer("worldgen/processor_list");
 
@@ -389,6 +415,8 @@ public final class ContentRegistryTypes {
 
     public static final DefaultedRegistryType<SlabPortion> SLAB_PORTION = ContentRegistryTypes.spongeKeyInGame("slab_portion");
 
+    public static final DefaultedRegistryType<SoundType> SOUND_TYPE = ContentRegistryTypes.minecraftKeyInGame("sound_event");
+
     public static final DefaultedRegistryType<SpellType> SPELL_TYPE = ContentRegistryTypes.spongeKeyInGame("spell_type");
 
     public static final DefaultedRegistryType<StairShape> STAIR_SHAPE = ContentRegistryTypes.spongeKeyInGame("stair_shape");
@@ -404,6 +432,8 @@ public final class ContentRegistryTypes {
     public static final DefaultedRegistryType<StructureSet> STRUCTURE_SET = ContentRegistryTypes.minecraftKeyInServer("worldgen/structure_set");
 
     public static final DefaultedRegistryType<StructureType> STRUCTURE_TYPE = ContentRegistryTypes.minecraftKeyInGame("worldgen/structure_type");
+
+    public static final DefaultedRegistryType<TemperatureModifier> TEMPERATURE_MODIFIER = ContentRegistryTypes.spongeKeyInGame("temperature_modifier");
 
     public static final DefaultedRegistryType<TestBlockMode> TEST_BLOCK_MODE = ContentRegistryTypes.spongeKeyInGame("test_block_mode");
 

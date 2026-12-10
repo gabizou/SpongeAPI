@@ -25,7 +25,6 @@
 package org.spongepowered.api.world.generation;
 
 import org.spongepowered.api.Sponge;
-import org.spongepowered.api.world.biome.provider.BiomeProvider;
 import org.spongepowered.api.world.server.ServerWorld;
 
 import java.util.Objects;
@@ -41,10 +40,4 @@ import java.util.Objects;
  * - {@link ServerWorld#generator()}
  */
 public interface ChunkGenerator {
-    /**
-     * Returns the biome provider.
-     *
-     * @return The biome provider
-     */
-    BiomeProvider biomeProvider();
 }

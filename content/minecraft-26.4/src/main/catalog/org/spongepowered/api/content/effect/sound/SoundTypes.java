@@ -32,7 +32,7 @@ import org.spongepowered.api.registry.RegistryKey;
 import org.spongepowered.api.registry.RegistryScope;
 import org.spongepowered.api.registry.RegistryScopes;
 import org.spongepowered.api.registry.RegistryTypes;
-import org.spongepowered.api.effect.sound.SoundType;
+import org.spongepowered.api.content.registry.ContentRegistryTypes;
 import org.spongepowered.api.util.annotation.CatalogFor;
 
 /**
@@ -4145,10 +4145,10 @@ public final class SoundTypes {
     }
 
     public static Registry<SoundType> registry() {
-        return Sponge.game().registry(RegistryTypes.SOUND_TYPE);
+        return Sponge.game().registry(ContentRegistryTypes.SOUND_TYPE);
     }
 
     private static DefaultedRegistryReference<SoundType> key(final ResourceKey location) {
-        return RegistryKey.of(RegistryTypes.SOUND_TYPE, location).asDefaultedReference(Sponge::game);
+        return RegistryKey.of(ContentRegistryTypes.SOUND_TYPE, location).asDefaultedReference(Sponge::game);
     }
 }

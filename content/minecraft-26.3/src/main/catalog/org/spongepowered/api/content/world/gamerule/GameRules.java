@@ -32,7 +32,7 @@ import org.spongepowered.api.registry.RegistryKey;
 import org.spongepowered.api.registry.RegistryScope;
 import org.spongepowered.api.registry.RegistryScopes;
 import org.spongepowered.api.registry.RegistryTypes;
-import org.spongepowered.api.world.gamerule.GameRule;
+import org.spongepowered.api.content.registry.ContentRegistryTypes;
 import org.spongepowered.api.util.annotation.CatalogFor;
 
 /**
@@ -165,10 +165,10 @@ public final class GameRules {
     }
 
     public static Registry<GameRule<?>> registry() {
-        return Sponge.game().registry(RegistryTypes.GAME_RULE);
+        return Sponge.game().registry(ContentRegistryTypes.GAME_RULE);
     }
 
     private static <T> DefaultedRegistryReference<GameRule<T>> key(final ResourceKey location) {
-        return RegistryKey.of(RegistryTypes.GAME_RULE, location).asDefaultedReference(Sponge::game);
+        return RegistryKey.of(ContentRegistryTypes.GAME_RULE, location).asDefaultedReference(Sponge::game);
     }
 }

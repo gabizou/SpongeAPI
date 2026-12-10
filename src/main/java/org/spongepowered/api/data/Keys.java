@@ -42,26 +42,17 @@ import org.spongepowered.api.data.value.Value;
 import org.spongepowered.api.data.value.ValueContainer;
 import org.spongepowered.api.data.value.WeightedCollectionValue;
 import org.spongepowered.api.effect.VanishState;
-import org.spongepowered.api.effect.particle.ParticleEffect;
-import org.spongepowered.api.effect.particle.ParticleOption;
-import org.spongepowered.api.effect.particle.ParticleType;
-import org.spongepowered.api.effect.sound.SoundType;
-import org.spongepowered.api.effect.sound.music.MusicDisc;
 import org.spongepowered.api.entity.Entity;
 import org.spongepowered.api.entity.EntityArchetype;
 import org.spongepowered.api.entity.EntityCategory;
 import org.spongepowered.api.entity.EntityType;
 import org.spongepowered.api.entity.Item;
-import org.spongepowered.api.entity.ai.goal.GoalExecutorTypes;
-import org.spongepowered.api.entity.attribute.ItemAttribute;
-import org.spongepowered.api.entity.explosive.Explosive;
 import org.spongepowered.api.entity.living.Agent;
 import org.spongepowered.api.entity.living.Humanoid;
 import org.spongepowered.api.entity.living.Living;
 import org.spongepowered.api.entity.living.player.CooldownTracker;
 import org.spongepowered.api.entity.living.player.Player;
 import org.spongepowered.api.entity.living.player.User;
-import org.spongepowered.api.entity.living.player.gamemode.GameMode;
 import org.spongepowered.api.entity.living.player.server.ServerPlayer;
 import org.spongepowered.api.entity.projectile.Projectile;
 import org.spongepowered.api.fluid.FluidStackSnapshot;
@@ -91,17 +82,7 @@ import org.spongepowered.api.world.DefaultWorldKeys;
 import org.spongepowered.api.world.SerializationBehavior;
 import org.spongepowered.api.world.World;
 import org.spongepowered.api.world.WorldType;
-import org.spongepowered.api.world.WorldTypeEffect;
 import org.spongepowered.api.world.biome.Biome;
-import org.spongepowered.api.world.biome.ambient.ParticleConfig;
-import org.spongepowered.api.world.biome.ambient.SoundConfig;
-import org.spongepowered.api.world.biome.climate.GrassColorModifier;
-import org.spongepowered.api.world.biome.climate.Precipitation;
-import org.spongepowered.api.world.biome.climate.TemperatureModifier;
-import org.spongepowered.api.world.biome.spawner.NaturalSpawnCost;
-import org.spongepowered.api.world.biome.spawner.NaturalSpawner;
-import org.spongepowered.api.world.difficulty.Difficulty;
-import org.spongepowered.api.world.explosion.Explosion;
 import org.spongepowered.api.world.generation.ChunkGenerator;
 import org.spongepowered.api.world.generation.config.WorldGenerationConfig;
 import org.spongepowered.api.world.server.ServerLocation;
@@ -163,44 +144,6 @@ public final class Keys {
     public static final Key<Value<Integer>> AGE = Keys.key(ResourceKey.sponge("age"), Integer.class);
 
     /**
-     * The additional ambient sound settings in a {@link Biome}
-     * Readonly
-     */
-    public static final Key<Value<SoundConfig.Additional>> AMBIENT_ADDITIONAL_SOUND = Keys.key(ResourceKey.sponge("ambient_additional_sound"), SoundConfig.Additional.class);
-
-    /**
-     * The ambient lightning of a {@link WorldType}.
-     * <p>Affects ambient light effects in a {@link ServerWorld} of that type.</p>
-     * <p>In Vanilla, the value will be between {@code 0.0} and {@code 1.0}</p>
-     * Readonly
-     */
-    public static final Key<Value<Float>> AMBIENT_LIGHTING = Keys.key(ResourceKey.sponge("ambient_lighting"), Float.class);
-
-    /**
-     * The ambient mood settings in a {@link Biome}
-     * Readonly
-     */
-    public static final Key<Value<SoundConfig.Mood>> AMBIENT_MOOD = Keys.key(ResourceKey.sponge("ambient_mood"), SoundConfig.Mood.class);
-
-    /**
-     * The ambient particle settings in a {@link Biome}
-     * Readonly
-     */
-    public static final Key<Value<ParticleConfig>> AMBIENT_PARTICLE = Keys.key(ResourceKey.sponge("ambient_particle"), ParticleConfig.class);
-
-    /**
-     * The ambient sound in a {@link Biome}
-     * Readonly
-     */
-    public static final Key<Value<SoundType>> AMBIENT_SOUND = Keys.key(ResourceKey.sponge("ambient_sound"), SoundType.class);
-
-    /**
-     * The background music settings in a {@link Biome}
-     * Readonly
-     */
-    public static final Key<Value<SoundConfig.BackgroundMusic>> BACKGROUND_MUSIC = Keys.key(ResourceKey.sponge("background_music"), SoundConfig.BackgroundMusic.class);
-
-    /**
      * The width of the physical form of an {@link Entity}.
      *
      * <p>Together with {@link #HEIGHT} and {@code ContentKeys#SCALE} this defines
@@ -217,21 +160,6 @@ public final class Keys {
      * Readonly
      */
     public static final Key<Value<Entity>> BASE_VEHICLE = Keys.key(ResourceKey.sponge("base_vehicle"), Entity.class);
-
-    /**
-     * Whether a {@link WorldType} allows using beds.
-     * <p>When bed usage is not allowed beds will instead explode in a {@link ServerWorld world} of that type.</p>
-     * <p>Also see {@link #RESPAWN_ANCHOR_USABLE}</p>
-     * Readonly
-     */
-    public static final Key<Value<Boolean>> BEDS_USABLE = Keys.key(ResourceKey.sponge("beds_usable"), Boolean.class);
-
-    /**
-     * The default temperature of a {@link Biome} or the biome at a specific {@link ServerLocation}.
-     * For the exact block temperature see {@code ContentKeys#BLOCK_TEMPERATURE}.
-     * Readonly
-     */
-    public static final Key<Value<Double>> BIOME_TEMPERATURE = Keys.key(ResourceKey.sponge("biome_temperature"), Double.class);
 
     /**
      * The amount of light that is emitted by the surrounding blocks at a block {@link ServerLocation}.
@@ -319,24 +247,6 @@ public final class Keys {
     public static final Key<Value<Color>> COLOR = Keys.key(ResourceKey.sponge("color"), Color.class);
 
     /**
-     * The coordinate scale of a {@link WorldType} applied to the coordinates of a {@link ServerPlayer player}
-     * when traveling in between {@link ServerWorld worlds}.
-     * <p>
-     * Best seen when transferring that player from one world to another (as the player's
-     * coordinates will adjust to the scale of the destination world's).
-     * </p>
-     * Readonly
-     */
-    public static final Key<Value<Double>> COORDINATE_MULTIPLIER = Keys.key(ResourceKey.sponge("coordinate_multiplier"), Double.class);
-
-    /**
-     * Overrides whether a {@link WorldType} allows the {@code EnderDragon} fight mechanic to spawn.
-     * <p>By default, the dragon only spawns in the {@link DefaultWorldKeys#THE_END} world with {@code WorldTypes#THE_END} world type.</p>
-     * Readonly
-     */
-    public static final Key<Value<Boolean>> CREATE_DRAGON_FIGHT = Keys.key(ResourceKey.sponge("create_dragon_fight"), Boolean.class);
-
-    /**
      * The creator, usually of an {@link Entity}. It is up to the implementation to define.
      */
     public static final Key<Value<UUID>> CREATOR = Keys.key(ResourceKey.sponge("creator"), UUID.class);
@@ -410,15 +320,6 @@ public final class Keys {
     public static final Key<Value<Integer>> EXPERIENCE_SINCE_LEVEL = Keys.key(ResourceKey.sponge("experience_since_level"), Integer.class);
 
     /**
-     * The radius of the {@link Explosion} to be created by detonating an {@link Explosive}.
-     *
-     * <p>May be absent if the explosion radius is unknown because it is either
-     * determined randomly at the time of the explosion or computed from the
-     * context in which the {@link Explosive} explodes.</p>
-     */
-    public static final Key<Value<Float>> EXPLOSION_RADIUS = Keys.key(ResourceKey.sponge("explosion_radius"), Float.class);
-
-    /**
      * The eye height of an {@link Entity}.
      * Readonly
      */
@@ -451,30 +352,9 @@ public final class Keys {
     public static final Key<Value<Instant>> FIRST_DATE_JOINED = Keys.key(ResourceKey.sponge("first_date_joined"), Instant.class);
 
     /**
-     * The fixed time in a {@link ServerWorld world} of a {@link WorldType}.
-     * <p>If set the time is fixed at a particular {@link MinecraftDayTime} otherwise time flows freely.</p>
-     * Readonly
-     */
-    public static final Key<Value<MinecraftDayTime>> FIXED_TIME = Keys.key(ResourceKey.sponge("fixed_time"), MinecraftDayTime.class);
-
-    /**
      * The speed at which an {@link Player} flies.
      */
     public static final Key<Value<Double>> FLYING_SPEED = Keys.key(ResourceKey.sponge("flying_speed"), Double.class);
-
-    /**
-     * The color of fog in a {@link Biome}.
-     * Readonly
-     */
-    public static final Key<Value<Color>> FOG_COLOR = Keys.key(ResourceKey.sponge("fog_color"), Color.class);
-
-    /**
-     * The color override for foliage in a {@link Biome}.
-     * <p>Such as {@code BlockTypes#OAK_LEAVES}, other leaves, {@code BlockTypes#VINE}</p>
-     * <p>If not present foliage color is instead determined by {@link #BIOME_TEMPERATURE} and {@link #HUMIDITY}</p>
-     * Readonly
-     */
-    public static final Key<Value<Color>> FOLIAGE_COLOR = Keys.key(ResourceKey.sponge("foliage_color"), Color.class);
 
     /**
      * The food level of a {@link Humanoid}.
@@ -491,11 +371,6 @@ public final class Keys {
     public static final Key<Value<Ticks>> FROZEN_TIME = Keys.key(ResourceKey.sponge("frozen_time"), Ticks.class);
 
     /**
-     * The {@link GameMode} a {@link Humanoid} or {@link ServerWorldProperties} or {@link World} has.
-     */
-    public static final Key<Value<GameMode>> GAME_MODE = Keys.key(ResourceKey.sponge("game_mode"), GameMode.class);
-
-    /**
      * The player represented by a {@code BlockTypes#PLAYER_HEAD} (and {@code BlockTypes#PLAYER_WALL_HEAD})
      * {@link BlockState} or a {@code ItemTypes#PLAYER_HEAD} {@link ItemStack}.
      *
@@ -504,46 +379,6 @@ public final class Keys {
      * properties using {@link org.spongepowered.api.profile.GameProfileManager#profile}.</p>
      */
     public static final Key<Value<GameProfile>> GAME_PROFILE = Keys.key(ResourceKey.sponge("game_profile"), GameProfile.class);
-
-    /**
-     * The color override for grass in a {@link Biome}.
-     * <p>Such as {@code BlockTypes#GRASS_BLOCK}, {@code BlockTypes#SHORT_GRASS}, {@code BlockTypes#TALL_GRASS}, {@code BlockTypes#FERN}, {@code BlockTypes#LARGE_FERN}, {@code BlockTypes#SUGAR_CANE}</p>
-     * <p>If not present grass color is instead determined by {@link #BIOME_TEMPERATURE} and {@link #HUMIDITY}</p>
-     * Readonly
-     */
-    public static final Key<Value<Color>> GRASS_COLOR = Keys.key(ResourceKey.sponge("grass_color"), Color.class);
-
-    /**
-     * The grass color modifier in a {@link Biome}.
-     * Readonly
-     */
-    public static final Key<Value<GrassColorModifier>> GRASS_COLOR_MODIFIER = Keys.key(ResourceKey.sponge("grass_color_modifier"), GrassColorModifier.class);
-
-    /**
-     * Whether a {@link WorldType} generates a {@link ServerWorld world} with a ceiling at some
-     * pre-determined y value composed of {@code BlockTypes#BEDROCK}. Most notable usage of
-     * this is for the {@code WorldTypes#THE_NETHER}.
-     *
-     * <p>In Vanilla, used in weather, map items, and respawning mechanics</p>
-     * Readonly
-     */
-    public static final Key<Value<Boolean>> HAS_CEILING = Keys.key(ResourceKey.sponge("has_ceiling"), Boolean.class);
-
-    /**
-     * Whether a {@link WorldType} allows {@code Raid} to spawn.
-     * <p>If true {@link ServerPlayer players} who have the {@code PotionEffectTypes#BAD_OMEN} effect
-     * can cause a {@code Raid} while in a {@link ServerWorld world} of that type.</p>
-     * Readonly
-     */
-    public static final Key<Value<Boolean>> HAS_RAIDS = Keys.key(ResourceKey.sponge("has_rais"), Boolean.class);
-
-    /**
-     * Whether the {@link ServerWorld world} of a {@link WorldType} will have global lighting, used
-     * in game mechanics such as {@link Entity} spawning.
-     * <p>In Vanilla, used in weather, lighting engine, and respawning mechanics</p>
-     * Readonly
-     */
-    public static final Key<Value<Boolean>> HAS_SKYLIGHT = Keys.key(ResourceKey.sponge("has_skylight"), Boolean.class);
 
     /**
      * Whether a server player has viewed the credits.
@@ -596,18 +431,6 @@ public final class Keys {
      * Readonly
      */
     public static final Key<Value<Double>> HEIGHT = Keys.key(ResourceKey.sponge("height"), Double.class);
-
-    /**
-     * The humidity of a {@link Biome}.
-     * Readonly
-     */
-    public static final Key<Value<Double>> HUMIDITY = Keys.key(ResourceKey.sponge("humidity"), Double.class);
-
-    /**
-     * The tag to determine which {@link BlockType blocks} burn infinitely in a {@link ServerWorld world} of a {@link WorldType}.
-     * Readonly
-     */
-    public static final Key<Value<Tag<BlockType>>> INFINIBURN = Keys.key(ResourceKey.sponge("infiniburn"), new TypeToken<Tag<BlockType>>() {});
 
     /**
      * Whether a world of a {@link ServerWorldProperties} was initialized.
@@ -737,11 +560,6 @@ public final class Keys {
     public static final Key<Value<Boolean>> IS_WET = Keys.key(ResourceKey.sponge("is_wet"), Boolean.class);
 
     /**
-     * The {@link ItemAttribute}s an {@link ItemStackLike} can apply.
-     */
-    public static final Key<ListValue<ItemAttribute>> ITEM_ATTRIBUTES = Keys.listKey(ResourceKey.sponge("item_attributes"), ItemAttribute.class);
-
-    /**
      * The default item name of an {@link ItemStack}.
      * <p>May be overridden by {@link #CUSTOM_NAME}</p>
      */
@@ -859,30 +677,6 @@ public final class Keys {
     public static final Key<Value<Integer>> MAX_STACK_SIZE = Keys.key(ResourceKey.sponge("max_stack_size"), Integer.class);
 
     /**
-     * The settings for entities that can naturally spawn in a {@link Biome}.
-     * <p>See {@link #SPAWN_CHANCE} for the spawn chance during world generation</p>
-     * Readonly
-     */
-    public static final Key<MapValue<EntityCategory, List<NaturalSpawner>>> NATURAL_SPAWNERS = Keys.mapKey(ResourceKey.sponge("natural_spawners"), TypeToken.get(EntityCategory.class), new TypeToken<List<NaturalSpawner>>() {});
-
-    /**
-     * The cost settings for {@link #NATURAL_SPAWNERS} in a {@link Biome}.
-     * <p>This is an alternative to mob-cap</p>
-     * Readonly
-     */
-    public static final Key<MapValue<EntityType<?>, NaturalSpawnCost>> NATURAL_SPAWNER_COST = Keys.mapKey(ResourceKey.sponge("natural_spawner_cost"), new TypeToken<EntityType<?>>() {}, TypeToken.get(NaturalSpawnCost.class));
-
-    /**
-     * Whether a {@link WorldType} is considered natural.
-     * <p>Natural worlds allow
-     * sleeping in beds and setting the respawn point,
-     * {@code BlockTypes#NETHER_PORTAL} portals to spawn {@code ZombifiedPiglin} and
-     * {@code ItemTypes#COMPASS} to work</p>
-     * Readonly
-     */
-    public static final Key<Value<Boolean>> NATURAL_WORLD_TYPE = Keys.key(ResourceKey.sponge("natural_world_type"), Boolean.class);
-
-    /**
      * The notifier, usually of an {@link Entity}. It is up to the implementation to define.
      */
     public static final Key<Value<UUID>> NOTIFIER = Keys.key(ResourceKey.sponge("notifier"), UUID.class);
@@ -912,45 +706,14 @@ public final class Keys {
     public static final Key<Value<Ticks>> PICKUP_DELAY = Keys.key(ResourceKey.sponge("pickup_delay"), Ticks.class);
 
     /**
-     * Whether a {@link WorldType} is safe for {@code Piglin} to not transform
-     * into {@code ZombifiedPiglin} over time in a {@link ServerWorld world} of that type
-     * Readonly
-     */
-    public static final Key<Value<Boolean>> PIGLIN_SAFE = Keys.key(ResourceKey.sponge("piglin_safe"), Boolean.class);
-
-    /**
      * The plugin that created an {@link Inventory}
      */
     public static final Key<Value<PluginContainer>> PLUGIN_CONTAINER = Keys.key(ResourceKey.sponge("plugin_container"), PluginContainer.class);
 
     /**
-     * The default {@link Precipitation} type of a {@link Biome}. Readonly.
-     */
-    public static final Key<Value<Precipitation>> PRECIPITATION = Keys.key(ResourceKey.sponge("precipitation"), Precipitation.class);
-
-    /**
-     * Whether a {@link Biome} has {@link Precipitation}. Readonly.
-     */
-    public static final Key<Value<Boolean>> HAS_PRECIPITATION = Keys.key(ResourceKey.sponge("has_precipitation"), Boolean.class);
-
-    /**
-     * The previous {@link GameMode} of a {@link ServerPlayer}. Readonly.
-     */
-    public static final Key<Value<GameMode>> PREVIOUS_GAME_MODE = Keys.key(ResourceKey.sponge("previous_game_mode"), GameMode.class);
-
-    /**
      * The amount of air a {@link Living} has left.
      */
     public static final Key<Value<Integer>> REMAINING_AIR = Keys.key(ResourceKey.sponge("remaining_air"), Integer.class);
-
-    /**
-     * Whether a {@link WorldType} allows using {@code BlockTypes#RESPAWN_ANCHOR}s.
-     * TODO check if true
-     * <p>When respawn anchor usage is not allowed they will instead explode in a {@link ServerWorld world} of that type.</p>
-     * <p>Also see {@link #BEDS_USABLE}</p>
-     * Readonly
-     */
-    public static final Key<Value<Boolean>> RESPAWN_ANCHOR_USABLE = Keys.key(ResourceKey.sponge("respawn_anchor_usable"), Boolean.class);
 
     /**
      * The spawn locations a {@link Player}
@@ -976,13 +739,6 @@ public final class Keys {
      * https://minecraft.wiki/w/Scoreboard#Tags</a>
      */
     public static final Key<SetValue<String>> SCOREBOARD_TAGS = Keys.setKey(ResourceKey.sponge("scoreboard_tags"), String.class);
-
-    /**
-     * Whether a {@link WorldType} is considered scorching hot.
-     * <p>Affects {@code BlockTypes#WATER}, {@code BlockTypes#WET_SPONGE} and flow of {@code FluidTypes#LAVA}</p>
-     * Readonly
-     */
-    public static final Key<Value<Boolean>> SCORCHING = Keys.key(ResourceKey.sponge("scorching"), Boolean.class);
 
     /**
      * The seed of a {@link World}
@@ -1023,12 +779,6 @@ public final class Keys {
      * </p>
      */
     public static final Key<Value<Integer>> SKY_LIGHT = Keys.key(ResourceKey.sponge("sky_light"), Integer.class);
-
-    /**
-     * The color of the sky in a {@link Biome}.
-     * Readonly
-     */
-    public static final Key<Value<Color>> SKY_COLOR = Keys.key(ResourceKey.sponge("sky_color"), Color.class);
 
     /**
      * The sleep timer of a {@link Player}.
@@ -1078,24 +828,6 @@ public final class Keys {
     public static final Key<Value<Direction>> SLOT_SIDE = Keys.key(ResourceKey.sponge("slot_side"), Direction.class);
 
     /**
-     * The chance for an entity to spawn in a {@link Biome} during world generation.
-     * <p>Must be between 0 and 1</p>
-     * <p>Also see {@link #NATURAL_SPAWNERS}</p>
-     * Readonly
-     */
-    public static final Key<Value<Double>> SPAWN_CHANCE = Keys.key(ResourceKey.sponge("spawn_chance"), Double.class);
-
-    /**
-     * The light level needed to block monster spawning in a {@link WorldType}.
-     */
-    public static final Key<Value<Integer>> SPAWN_LIGHT_LIMIT = Keys.key(ResourceKey.sponge("spawn_light_limit"), Integer.class);
-
-    /**
-     * The light level range needed to block monster spawning in a {@link WorldType}
-     */
-    public static final Key<Value<Range<Integer>>> SPAWN_LIGHT_RANGE = Keys.key(ResourceKey.sponge("spawn_light_range"), new TypeToken<Range<Integer>>() {});
-
-    /**
      * The {@link Entity target} of the spectator camera of a {@link Player}.
      */
     public static final Key<Value<Entity>> SPECTATOR_TARGET = Keys.key(ResourceKey.sponge("spectator_target"), Entity.class);
@@ -1113,15 +845,9 @@ public final class Keys {
 
     /**
      * The targeted entity either by an {@link Agent} and it's
-     * {@link GoalExecutorTypes#TARGET} selector or by a {@code FishingBobber} or {@code ShulkerBullet}.
+     * {@code GoalExecutorTypes#TARGET} selector or by a {@code FishingBobber} or {@code ShulkerBullet}.
      */
     public static final Key<Value<Entity>> TARGET_ENTITY = Keys.key(ResourceKey.sponge("target_entity"), Entity.class);
-
-    /**
-     * The {@link TemperatureModifier} of a {@link Biome}.
-     * Readonly
-     */
-    public static final Key<Value<TemperatureModifier>> TEMPERATURE_MODIFIER = Keys.key(ResourceKey.sponge("temperature_modifier"), TemperatureModifier.class);
 
     /**
      * Whether an {@link Entity} is transient.
@@ -1190,18 +916,6 @@ public final class Keys {
     public static final Key<Value<Double>> WALKING_SPEED = Keys.key(ResourceKey.sponge("walking_speed"), Double.class);
 
     /**
-     * The color of water in a {@link Biome}.
-     * Readonly
-     */
-    public static final Key<Value<Color>> WATER_COLOR = Keys.key(ResourceKey.sponge("water_color"), Color.class);
-
-    /**
-     * The color of water fog in a {@link Biome}.
-     * Readonly
-     */
-    public static final Key<Value<Color>> WATER_FOG_COLOR = Keys.key(ResourceKey.sponge("water_fog_color"), Color.class);
-
-    /**
      * The {@link WorldArchetype} of a {@link World} or {@link ServerWorldProperties}
      * Readonly
      */
@@ -1214,49 +928,16 @@ public final class Keys {
     public static final Key<Value<WorldArchetypeType>> WORLD_ARCHETYPE_TYPE = Keys.key(ResourceKey.sponge("world_archetype_type"), WorldArchetypeType.class);
 
     /**
-     * The minimum {@code Y} coordinate of a {@link WorldType}
-     * <p>Blocks cannot exist at a lower {@code Y} value in a {@link ServerWorld} of that type</p>
-     * <p>In vanilla this is a multiple of 16 between -2032 and 2016</p>
-     * <p>Also see {@link #WORLD_HEIGHT}</p>
-     * Readonly
-     */
-    public static final Key<Value<Integer>> WORLD_FLOOR = Keys.key(ResourceKey.sponge("world_floor"), Integer.class);
-
-    /**
      * The world generation config of a {@link ServerWorldProperties}
      * Readonly
      */
     public static final Key<Value<WorldGenerationConfig>> WORLD_GEN_CONFIG = Keys.key(ResourceKey.sponge("world_gen_config"), WorldGenerationConfig.class);
 
     /**
-     * The height of a {@link WorldType}
-     * <p>In vanilla this is a multiple of 16 between 16 and 4064. {@code floor+height} may not be more than 2032</p>
-     * <p>Also see {@link #WORLD_FLOOR}</p>
-     * Readonly
-     */
-    public static final Key<Value<Integer>> WORLD_HEIGHT = Keys.key(ResourceKey.sponge("world_floor"), Integer.class);
-
-    /**
-     * The logical height of a {@link WorldType}
-     * <p>Restricts teleportation via {@code ItemTypes#CHORUS_FRUIT} or {@code PortalLogic}
-     * or portal generation
-     * to below the logical height.</p>
-     * Readonly
-     */
-    public static final Key<Value<Integer>> WORLD_LOGICAL_HEIGHT = Keys.key(ResourceKey.sponge("world_logical_height"), Integer.class);
-
-    /**
      * The {@link WorldType} of a {@link World} or {@link ServerWorldProperties}
      * Readonly
      */
     public static final Key<Value<WorldType>> WORLD_TYPE = Keys.key(ResourceKey.sponge("world_type"), WorldType.class);
-
-    /**
-     * The {@link WorldTypeEffect effect} of a {@link WorldType} that will play for a {@link ServerPlayer player}
-     * in a {@link ServerWorld world} of this type.
-     * Readonly
-     */
-    public static final Key<Value<WorldTypeEffect>> WORLD_TYPE_EFFECT = Keys.key(ResourceKey.sponge("world_type_effect"), WorldTypeEffect.class);
 
     // SORTFIELDS:OFF
 

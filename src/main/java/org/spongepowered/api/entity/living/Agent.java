@@ -29,8 +29,6 @@ import org.spongepowered.api.data.type.HandPreference;
 import org.spongepowered.api.data.value.Value;
 import org.spongepowered.api.entity.Leashable;
 import org.spongepowered.api.entity.Targeting;
-import org.spongepowered.api.entity.ai.goal.GoalExecutor;
-import org.spongepowered.api.entity.ai.goal.GoalExecutorType;
 import org.spongepowered.api.item.inventory.ArmorEquipable;
 
 import java.util.Optional;
@@ -68,12 +66,4 @@ public interface Agent extends Living, Leashable, Targeting, ArmorEquipable {
         return this.requireValue(Keys.IS_PERSISTENT).asMutable();
     }
 
-    /**
-     * Gets a {@link GoalExecutor} based on the {@link GoalExecutorType}.
-     *
-     * @param type GoalType to lookup
-     * @param <T> Inferred agent type
-     * @return The goal or {@link Optional#empty()} if not found.
-     */
-    <T extends Agent> Optional<GoalExecutor<T>> goal(GoalExecutorType type);
 }

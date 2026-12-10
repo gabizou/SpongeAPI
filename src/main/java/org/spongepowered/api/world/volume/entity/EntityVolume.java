@@ -29,7 +29,6 @@ import org.spongepowered.api.Sponge;
 import org.spongepowered.api.data.persistence.DataContainer;
 import org.spongepowered.api.data.value.Value;
 import org.spongepowered.api.entity.Entity;
-import org.spongepowered.api.entity.EntityPredicates;
 import org.spongepowered.api.entity.EntityType;
 import org.spongepowered.api.entity.living.player.Player;
 import org.spongepowered.api.util.AABB;
@@ -110,7 +109,7 @@ public interface EntityVolume extends Volume {
     Collection<? extends Entity> entities(AABB box, Predicate<? super Entity> filter);
 
     default <T extends Entity> Collection<? extends T> entities(Class<? extends T> entityClass, AABB box) {
-        return this.entities(entityClass, box, EntityPredicates.NO_SPECTATOR);
+        return this.entities(entityClass, box, entity -> true);
     }
 
     default Optional<? extends Player> nearestPlayer(double x, double y, double z, double distance, @Nullable Predicate<? super Entity> predicate) {

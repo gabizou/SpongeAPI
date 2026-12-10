@@ -27,7 +27,6 @@ package org.spongepowered.api.entity;
 
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.spongepowered.api.data.Keys;
-import org.spongepowered.api.entity.living.player.gamemode.GameModes;
 import org.spongepowered.math.vector.Vector3d;
 
 import java.util.function.Predicate;
@@ -35,10 +34,6 @@ import java.util.function.Predicate;
 public final class EntityPredicates {
 
     // TODO - decide whether we want this in the implementation or not.
-
-    public static final Predicate<? super Entity> NO_SPECTATOR = entity -> entity.get(Keys.GAME_MODE)
-        .map(gamemode -> gamemode == GameModes.SPECTATOR.get())
-        .orElse(false);
 
     public static final Predicate<? super Entity> STILL_ALIVE = entity -> !entity.isRemoved() && entity.get(Keys.HEALTH).map(hp -> hp > 0).orElse(false);
 

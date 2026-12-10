@@ -32,7 +32,7 @@ import org.spongepowered.api.registry.RegistryKey;
 import org.spongepowered.api.registry.RegistryScope;
 import org.spongepowered.api.registry.RegistryScopes;
 import org.spongepowered.api.registry.RegistryTypes;
-import org.spongepowered.api.effect.sound.music.MusicDisc;
+import org.spongepowered.api.content.registry.ContentRegistryTypes;
 import org.spongepowered.api.util.annotation.CatalogFor;
 
 /**
@@ -93,10 +93,10 @@ public final class MusicDiscs {
     }
 
     public static Registry<MusicDisc> registry() {
-        return Sponge.server().registry(RegistryTypes.MUSIC_DISC);
+        return Sponge.server().registry(ContentRegistryTypes.MUSIC_DISC);
     }
 
     private static DefaultedRegistryReference<MusicDisc> key(final ResourceKey location) {
-        return RegistryKey.of(RegistryTypes.MUSIC_DISC, location).asScopedReference();
+        return RegistryKey.of(ContentRegistryTypes.MUSIC_DISC, location).asScopedReference();
     }
 }

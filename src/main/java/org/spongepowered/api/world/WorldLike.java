@@ -27,7 +27,6 @@ package org.spongepowered.api.world;
 import org.spongepowered.api.Engine;
 import org.spongepowered.api.block.BlockState;
 import org.spongepowered.api.util.RandomProvider;
-import org.spongepowered.api.world.difficulty.Difficulty;
 import org.spongepowered.api.world.volume.biome.BiomeVolume;
 import org.spongepowered.api.world.volume.block.BlockVolume;
 import org.spongepowered.api.world.volume.block.PhysicsAwareMutableBlockVolume;
@@ -68,13 +67,6 @@ public interface WorldLike<P extends WorldLike<P>> extends
      * @return The seed
      */
     long seed();
-
-    /**
-     * Gets the current {@link Difficulty}.
-     *
-     * @return The difficulty for this world
-     */
-    Difficulty difficulty();
 
     @Override
     default boolean setBlock(final Vector3i position, final BlockState state, final BlockChangeFlag flag) {

@@ -32,7 +32,7 @@ import org.spongepowered.api.registry.RegistryKey;
 import org.spongepowered.api.registry.RegistryScope;
 import org.spongepowered.api.registry.RegistryScopes;
 import org.spongepowered.api.registry.RegistryTypes;
-import org.spongepowered.api.world.biome.climate.TemperatureModifier;
+import org.spongepowered.api.content.registry.ContentRegistryTypes;
 import org.spongepowered.api.util.annotation.CatalogFor;
 
 @SuppressWarnings("unused")
@@ -52,10 +52,10 @@ public final class TemperatureModifiers {
     }
 
     public static Registry<TemperatureModifier> registry() {
-        return Sponge.game().registry(RegistryTypes.TEMPERATURE_MODIFIER);
+        return Sponge.game().registry(ContentRegistryTypes.TEMPERATURE_MODIFIER);
     }
 
     private static DefaultedRegistryReference<TemperatureModifier> key(final ResourceKey location) {
-        return RegistryKey.of(RegistryTypes.TEMPERATURE_MODIFIER, location).asDefaultedReference(Sponge::game);
+        return RegistryKey.of(ContentRegistryTypes.TEMPERATURE_MODIFIER, location).asDefaultedReference(Sponge::game);
     }
 }

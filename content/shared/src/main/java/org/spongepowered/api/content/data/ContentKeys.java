@@ -111,13 +111,13 @@ import org.spongepowered.api.data.value.Value;
 import org.spongepowered.api.data.value.ValueContainer;
 import org.spongepowered.api.data.value.WeightedCollectionValue;
 import org.spongepowered.api.effect.VanishState;
-import org.spongepowered.api.effect.particle.ParticleEffect;
-import org.spongepowered.api.effect.particle.ParticleOption;
-import org.spongepowered.api.effect.particle.ParticleType;
+import org.spongepowered.api.content.effect.particle.ParticleEffect;
+import org.spongepowered.api.content.effect.particle.ParticleOption;
+import org.spongepowered.api.content.effect.particle.ParticleType;
 import org.spongepowered.api.content.effect.potion.PotionEffect;
 import org.spongepowered.api.content.effect.potion.PotionEffectType;
-import org.spongepowered.api.effect.sound.SoundType;
-import org.spongepowered.api.effect.sound.music.MusicDisc;
+import org.spongepowered.api.content.effect.sound.SoundType;
+import org.spongepowered.api.content.effect.sound.music.MusicDisc;
 import org.spongepowered.api.content.entity.Ageable;
 import org.spongepowered.api.content.entity.Angerable;
 import org.spongepowered.api.content.entity.AreaEffectCloud;
@@ -129,15 +129,15 @@ import org.spongepowered.api.content.entity.ExperienceOrb;
 import org.spongepowered.api.content.entity.FallingBlock;
 import org.spongepowered.api.entity.Item;
 import org.spongepowered.api.content.entity.Ownable;
-import org.spongepowered.api.entity.ai.goal.GoalExecutorTypes;
-import org.spongepowered.api.entity.attribute.ItemAttribute;
+import org.spongepowered.api.content.entity.ai.goal.GoalExecutorTypes;
+import org.spongepowered.api.content.entity.attribute.ItemAttribute;
 import org.spongepowered.api.content.entity.display.BillboardType;
 import org.spongepowered.api.content.entity.display.DisplayEntity;
 import org.spongepowered.api.content.entity.display.ItemDisplayType;
 import org.spongepowered.api.content.entity.display.TextAlignment;
 import org.spongepowered.api.content.entity.display.TextDisplay;
 import org.spongepowered.api.content.entity.explosive.EndCrystal;
-import org.spongepowered.api.entity.explosive.Explosive;
+import org.spongepowered.api.content.entity.explosive.Explosive;
 import org.spongepowered.api.content.entity.explosive.fused.FusedExplosive;
 import org.spongepowered.api.content.entity.explosive.fused.PrimedTNT;
 import org.spongepowered.api.content.entity.hanging.Hanging;
@@ -204,7 +204,7 @@ import org.spongepowered.api.entity.living.player.CooldownTracker;
 import org.spongepowered.api.entity.living.player.Player;
 import org.spongepowered.api.entity.living.player.User;
 import org.spongepowered.api.content.entity.living.player.chat.ChatVisibility;
-import org.spongepowered.api.entity.living.player.gamemode.GameMode;
+import org.spongepowered.api.content.entity.living.player.gamemode.GameMode;
 import org.spongepowered.api.entity.living.player.server.ServerPlayer;
 import org.spongepowered.api.content.entity.living.slime.Slime;
 import org.spongepowered.api.content.entity.living.trader.Villager;
@@ -270,18 +270,18 @@ import org.spongepowered.api.world.DefaultWorldKeys;
 import org.spongepowered.api.world.SerializationBehavior;
 import org.spongepowered.api.world.World;
 import org.spongepowered.api.world.WorldType;
-import org.spongepowered.api.world.WorldTypeEffect;
+import org.spongepowered.api.content.world.WorldTypeEffect;
 import org.spongepowered.api.world.biome.Biome;
-import org.spongepowered.api.world.biome.ambient.ParticleConfig;
-import org.spongepowered.api.world.biome.ambient.SoundConfig;
-import org.spongepowered.api.world.biome.climate.GrassColorModifier;
-import org.spongepowered.api.world.biome.climate.Precipitation;
-import org.spongepowered.api.world.biome.climate.TemperatureModifier;
-import org.spongepowered.api.world.biome.spawner.NaturalSpawnCost;
-import org.spongepowered.api.world.biome.spawner.NaturalSpawner;
+import org.spongepowered.api.content.world.biome.ambient.ParticleConfig;
+import org.spongepowered.api.content.world.biome.ambient.SoundConfig;
+import org.spongepowered.api.content.world.biome.climate.GrassColorModifier;
+import org.spongepowered.api.content.world.biome.climate.Precipitation;
+import org.spongepowered.api.content.world.biome.climate.TemperatureModifier;
+import org.spongepowered.api.content.world.biome.spawner.NaturalSpawnCost;
+import org.spongepowered.api.content.world.biome.spawner.NaturalSpawner;
 import org.spongepowered.api.content.world.border.WorldBorder;
-import org.spongepowered.api.world.difficulty.Difficulty;
-import org.spongepowered.api.world.explosion.Explosion;
+import org.spongepowered.api.content.world.difficulty.Difficulty;
+import org.spongepowered.api.content.world.explosion.Explosion;
 import org.spongepowered.api.world.generation.ChunkGenerator;
 import org.spongepowered.api.content.world.generation.carver.Carver;
 import org.spongepowered.api.world.generation.config.WorldGenerationConfig;
@@ -333,6 +333,38 @@ public final class ContentKeys {
      * The set of {@link EntityType} allowed to equip an {@link ItemStack}.
      */
     public static final Key<SetValue<EntityType<?>>> ALLOWED_ENTITIES = ContentKeys.setKey(ResourceKey.sponge("allowed_entities"), new TypeToken<>() {});
+
+    /**
+     * The additional ambient sound settings in a {@link Biome}
+     * Readonly
+     */
+    public static final Key<Value<SoundConfig.Additional>> AMBIENT_ADDITIONAL_SOUND = ContentKeys.key(ResourceKey.sponge("ambient_additional_sound"), SoundConfig.Additional.class);
+
+    /**
+     * The ambient lightning of a {@link WorldType}.
+     * <p>Affects ambient light effects in a {@link ServerWorld} of that type.</p>
+     * <p>In Vanilla, the value will be between {@code 0.0} and {@code 1.0}</p>
+     * Readonly
+     */
+    public static final Key<Value<Float>> AMBIENT_LIGHTING = ContentKeys.key(ResourceKey.sponge("ambient_lighting"), Float.class);
+
+    /**
+     * The ambient mood settings in a {@link Biome}
+     * Readonly
+     */
+    public static final Key<Value<SoundConfig.Mood>> AMBIENT_MOOD = ContentKeys.key(ResourceKey.sponge("ambient_mood"), SoundConfig.Mood.class);
+
+    /**
+     * The ambient particle settings in a {@link Biome}
+     * Readonly
+     */
+    public static final Key<Value<ParticleConfig>> AMBIENT_PARTICLE = ContentKeys.key(ResourceKey.sponge("ambient_particle"), ParticleConfig.class);
+
+    /**
+     * The ambient sound in a {@link Biome}
+     * Readonly
+     */
+    public static final Key<Value<SoundType>> AMBIENT_SOUND = ContentKeys.key(ResourceKey.sponge("ambient_sound"), SoundType.class);
 
     /**
      * The anger level of a {@link Angerable}.
@@ -429,6 +461,12 @@ public final class ContentKeys {
     public static final Key<Value<Ticks>> BABY_TICKS = ContentKeys.key(ResourceKey.sponge("baby_ticks"), Ticks.class);
 
     /**
+     * The background music settings in a {@link Biome}
+     * Readonly
+     */
+    public static final Key<Value<SoundConfig.BackgroundMusic>> BACKGROUND_MUSIC = ContentKeys.key(ResourceKey.sponge("background_music"), SoundConfig.BackgroundMusic.class);
+
+    /**
      * The {@link BannerPatternLayer}s of a {@link Banner}.
      */
     public static final Key<ListValue<BannerPatternLayer>> BANNER_PATTERN_LAYERS = ContentKeys.listKey(ResourceKey.sponge("banner_pattern_layers"), BannerPatternLayer.class);
@@ -439,9 +477,24 @@ public final class ContentKeys {
     public static final Key<Value<Living>> BEAM_TARGET_ENTITY = ContentKeys.key(ResourceKey.sponge("beam_target_entity"), Living.class);
 
     /**
+     * Whether a {@link WorldType} allows using beds.
+     * <p>When bed usage is not allowed beds will instead explode in a {@link ServerWorld world} of that type.</p>
+     * <p>Also see {@link #RESPAWN_ANCHOR_USABLE}</p>
+     * Readonly
+     */
+    public static final Key<Value<Boolean>> BEDS_USABLE = ContentKeys.key(ResourceKey.sponge("beds_usable"), Boolean.class);
+
+    /**
      * The {@link BillboardType} of a {@link DisplayEntity}.
      */
     public static final Key<Value<BillboardType>> BILLBOARD_TYPE = ContentKeys.key(ResourceKey.sponge("billboard_type"), BillboardType.class);
+
+    /**
+     * The default temperature of a {@link Biome} or the biome at a specific {@link ServerLocation}.
+     * For the exact block temperature see {@link #BLOCK_TEMPERATURE}.
+     * Readonly
+     */
+    public static final Key<Value<Double>> BIOME_TEMPERATURE = ContentKeys.key(ResourceKey.sponge("biome_temperature"), Double.class);
 
     /**
      * The blast resistance of a {@link BlockState}.
@@ -451,7 +504,7 @@ public final class ContentKeys {
 
     /**
      * The temperature at a specific {@link ServerLocation}.
-     * For the default biome temperature see {@link Keys#BIOME_TEMPERATURE}.
+     * For the default biome temperature see {@link #BIOME_TEMPERATURE}.
      * Readonly
      */
     public static final Key<Value<Double>> BLOCK_TEMPERATURE = ContentKeys.key(ResourceKey.sponge("block_temperature"), Double.class);
@@ -655,6 +708,17 @@ public final class ContentKeys {
     public static final Key<Value<ResourceKey>> COOLDOWN_GROUP = ContentKeys.key(ResourceKey.sponge("cooldown_group"), ResourceKey.class);
 
     /**
+     * The coordinate scale of a {@link WorldType} applied to the coordinates of a {@link ServerPlayer player}
+     * when traveling in between {@link ServerWorld worlds}.
+     * <p>
+     * Best seen when transferring that player from one world to another (as the player's
+     * coordinates will adjust to the scale of the destination world's).
+     * </p>
+     * Readonly
+     */
+    public static final Key<Value<Double>> COORDINATE_MULTIPLIER = ContentKeys.key(ResourceKey.sponge("coordinate_multiplier"), Double.class);
+
+    /**
      * The {@link CopperOxidation} state of a {@link BlockState block}
      * (given that it applies to the {@code BlockTypeTags#COPPER} tag) or
      * a {@link CopperGolem}
@@ -681,6 +745,13 @@ public final class ContentKeys {
      * invulnerable to most all {@link DamageSource}s. Note that this is not mutable.
      */
     public static final Key<Value<Boolean>> CREAKING_IS_LINKED = ContentKeys.key(ResourceKey.sponge("creaking_transient"), Boolean.class);
+
+    /**
+     * Overrides whether a {@link WorldType} allows the {@link EnderDragon dragon} fight mechanic to spawn.
+     * <p>By default, the dragon only spawns in the {@link DefaultWorldKeys#THE_END} world with {@code WorldTypes#THE_END} world type.</p>
+     * Readonly
+     */
+    public static final Key<Value<Boolean>> CREATE_DRAGON_FIGHT = ContentKeys.key(ResourceKey.sponge("create_dragon_fight"), Boolean.class);
 
     /**
      * The current {@link SpellType} a {@link Spellcaster} is casting.
@@ -903,6 +974,15 @@ public final class ContentKeys {
     public static final Key<Value<SoundType>> EQUIP_SOUND = ContentKeys.key(ResourceKey.sponge("equip_sound"), SoundType.class);
 
     /**
+     * The radius of the {@link Explosion} to be created by detonating an {@link Explosive}.
+     *
+     * <p>May be absent if the explosion radius is unknown because it is either
+     * determined randomly at the time of the explosion or computed from the
+     * context in which the {@link Explosive} explodes.</p>
+     */
+    public static final Key<Value<Float>> EXPLOSION_RADIUS = ContentKeys.key(ResourceKey.sponge("explosion_radius"), Float.class);
+
+    /**
      * The amount of ticks a {@link FallingBlock} has been falling for.
      */
     public static final Key<Value<Ticks>> FALL_TIME = ContentKeys.key(ResourceKey.sponge("fall_time"), Ticks.class);
@@ -949,6 +1029,13 @@ public final class ContentKeys {
     public static final Key<Value<Boolean>> FIXED = ContentKeys.key(ResourceKey.sponge("fixed"), Boolean.class);
 
     /**
+     * The fixed time in a {@link ServerWorld world} of a {@link WorldType}.
+     * <p>If set the time is fixed at a particular {@link MinecraftDayTime} otherwise time flows freely.</p>
+     * Readonly
+     */
+    public static final Key<Value<MinecraftDayTime>> FIXED_TIME = ContentKeys.key(ResourceKey.sponge("fixed_time"), MinecraftDayTime.class);
+
+    /**
      * The {@link FluidStackSnapshot} contained within an item container.
      * Item containers may include buckets and other mod added items.
      * See {@link #CONTAINER_ITEM}
@@ -965,6 +1052,20 @@ public final class ContentKeys {
      * TODO dataholder? cauldron blockstate? modded?
      */
     public static final Key<MapValue<Direction, List<FluidStackSnapshot>>> FLUID_TANK_CONTENTS = ContentKeys.mapKey(ResourceKey.sponge("fluid_tank_contents"), TypeToken.get(Direction.class), new TypeToken<List<FluidStackSnapshot>>() {});
+
+    /**
+     * The color of fog in a {@link Biome}.
+     * Readonly
+     */
+    public static final Key<Value<Color>> FOG_COLOR = ContentKeys.key(ResourceKey.sponge("fog_color"), Color.class);
+
+    /**
+     * The color override for foliage in a {@link Biome}.
+     * <p>Such as {@code BlockTypes#OAK_LEAVES}, other leaves, {@code BlockTypes#VINE}</p>
+     * <p>If not present foliage color is instead determined by {@link #BIOME_TEMPERATURE} and {@link #HUMIDITY}</p>
+     * Readonly
+     */
+    public static final Key<Value<Color>> FOLIAGE_COLOR = ContentKeys.key(ResourceKey.sponge("foliage_color"), Color.class);
 
     /**
      * The {@link ItemStack} a food {@link ItemStack} converts to when eaten.
@@ -997,6 +1098,11 @@ public final class ContentKeys {
     public static final Key<Value<Ticks>> FUSE_DURATION = ContentKeys.key(ResourceKey.sponge("fuse_duration"), Ticks.class);
 
     /**
+     * The {@link GameMode} a {@link Humanoid} or {@link ServerWorldProperties} or {@link World} has.
+     */
+    public static final Key<Value<GameMode>> GAME_MODE = ContentKeys.key(ResourceKey.sponge("game_mode"), GameMode.class);
+
+    /**
      * The generation of a {@code ItemTypes#WRITTEN_BOOK} {@link ItemStack}.
      * Depending on the book's generation it may be impossible to copy it.
      */
@@ -1007,6 +1113,20 @@ public final class ContentKeys {
      * with {@code ItemTypes#GLOW_INK_SAC}). When using it on {@link Sign} this refers to the {@link #SIGN_FRONT_TEXT} only.
      */
     public static final Key<Value<Boolean>> GLOWING_TEXT = ContentKeys.key(ResourceKey.sponge("glowing_text"), Boolean.class);
+
+    /**
+     * The color override for grass in a {@link Biome}.
+     * <p>Such as {@code BlockTypes#GRASS_BLOCK}, {@code BlockTypes#SHORT_GRASS}, {@code BlockTypes#TALL_GRASS}, {@code BlockTypes#FERN}, {@code BlockTypes#LARGE_FERN}, {@code BlockTypes#SUGAR_CANE}</p>
+     * <p>If not present grass color is instead determined by {@link #BIOME_TEMPERATURE} and {@link #HUMIDITY}</p>
+     * Readonly
+     */
+    public static final Key<Value<Color>> GRASS_COLOR = ContentKeys.key(ResourceKey.sponge("grass_color"), Color.class);
+
+    /**
+     * The grass color modifier in a {@link Biome}.
+     * Readonly
+     */
+    public static final Key<Value<GrassColorModifier>> GRASS_COLOR_MODIFIER = ContentKeys.key(ResourceKey.sponge("grass_color_modifier"), GrassColorModifier.class);
 
     /**
      * The "growth stage" state of a {@link BlockState}.
@@ -1035,6 +1155,16 @@ public final class ContentKeys {
      * {@code BlockTypes#CAVE_VINES_PLANT} has glow berries.
      */
     public static final Key<Value<Boolean>> HAS_BERRIES = ContentKeys.key(ResourceKey.sponge("has_berries"), Boolean.class);
+
+    /**
+     * Whether a {@link WorldType} generates a {@link ServerWorld world} with a ceiling at some
+     * pre-determined y value composed of {@code BlockTypes#BEDROCK}. Most notable usage of
+     * this is for the {@code WorldTypes#THE_NETHER}.
+     *
+     * <p>In Vanilla, used in weather, map items, and respawning mechanics</p>
+     * Readonly
+     */
+    public static final Key<Value<Boolean>> HAS_CEILING = ContentKeys.key(ResourceKey.sponge("has_ceiling"), Boolean.class);
 
     /**
      * Whether a {@link PackHorse} has a chest.
@@ -1098,6 +1228,27 @@ public final class ContentKeys {
      * Whether a giant mushroom {@link BlockState} has pores on the {@link Direction#WEST} direction. See {@link #PORES}.
      */
     public static final Key<Value<Boolean>> HAS_PORES_WEST = ContentKeys.key(ResourceKey.sponge("has_pores_west"), Boolean.class);
+
+    /**
+     * Whether a {@link Biome} has {@link Precipitation}. Readonly.
+     */
+    public static final Key<Value<Boolean>> HAS_PRECIPITATION = ContentKeys.key(ResourceKey.sponge("has_precipitation"), Boolean.class);
+
+    /**
+     * Whether a {@link WorldType} allows {@link Raid raids} to spawn.
+     * <p>If true {@link ServerPlayer players} who have the {@code PotionEffectTypes#BAD_OMEN} effect
+     * can cause a {@link Raid} while in a {@link ServerWorld world} of that type.</p>
+     * Readonly
+     */
+    public static final Key<Value<Boolean>> HAS_RAIDS = ContentKeys.key(ResourceKey.sponge("has_rais"), Boolean.class);
+
+    /**
+     * Whether the {@link ServerWorld world} of a {@link WorldType} will have global lighting, used
+     * in game mechanics such as {@link Entity} spawning.
+     * <p>In Vanilla, used in weather, lighting engine, and respawning mechanics</p>
+     * Readonly
+     */
+    public static final Key<Value<Boolean>> HAS_SKYLIGHT = ContentKeys.key(ResourceKey.sponge("has_skylight"), Boolean.class);
 
     /**
      * Whether the {@link TextDisplay} has a shadow.
@@ -1211,11 +1362,23 @@ public final class ContentKeys {
     public static final Key<Value<HorseStyle>> HORSE_STYLE = ContentKeys.key(ResourceKey.sponge("horse_style"), HorseStyle.class);
 
     /**
+     * The humidity of a {@link Biome}.
+     * Readonly
+     */
+    public static final Key<Value<Double>> HUMIDITY = ContentKeys.key(ResourceKey.sponge("humidity"), Double.class);
+
+    /**
      * The inaccuracy of an {@link ItemStack} that launches {@link Projectile}s.
      *
      * <p>An inaccuracy of 0 means perfect accuracy. Inaccuracy of 1 is the default for most vanilla items.</p>
      */
     public static final Key<Value<Double>> INACCURACY = ContentKeys.key(ResourceKey.sponge("inaccuracy"), Double.class);
+
+    /**
+     * The tag to determine which {@link BlockType blocks} burn infinitely in a {@link ServerWorld world} of a {@link WorldType}.
+     * Readonly
+     */
+    public static final Key<Value<Tag<BlockType>>> INFINIBURN = ContentKeys.key(ResourceKey.sponge("infiniburn"), new TypeToken<Tag<BlockType>>() {});
 
     /**
      * The {@link InstrumentType} of a {@code BlockTypes#NOTE_BLOCK} {@link BlockState}.
@@ -1683,6 +1846,11 @@ public final class ContentKeys {
     public static final Key<Value<Boolean>> IS_WATERLOGGED = ContentKeys.key(ResourceKey.sponge("is_waterlogged"), Boolean.class);
 
     /**
+     * The {@link ItemAttribute}s an {@link ItemStackLike} can apply.
+     */
+    public static final Key<ListValue<ItemAttribute>> ITEM_ATTRIBUTES = ContentKeys.listKey(ResourceKey.sponge("item_attributes"), ItemAttribute.class);
+
+    /**
      * The {@link ItemDisplayType display type} of a {@link org.spongepowered.api.content.entity.display.ItemDisplay}.
      */
     public static final Key<Value<ItemDisplayType>> ITEM_DISPLAY_TYPE = ContentKeys.key(ResourceKey.sponge("item_display_type"), ItemDisplayType.class);
@@ -1919,6 +2087,30 @@ public final class ContentKeys {
     public static final Key<Value<MusicDisc>> MUSIC_DISC = ContentKeys.key(ResourceKey.sponge("music_disc"), MusicDisc.class);
 
     /**
+     * The settings for entities that can naturally spawn in a {@link Biome}.
+     * <p>See {@link #SPAWN_CHANCE} for the spawn chance during world generation</p>
+     * Readonly
+     */
+    public static final Key<MapValue<EntityCategory, List<NaturalSpawner>>> NATURAL_SPAWNERS = ContentKeys.mapKey(ResourceKey.sponge("natural_spawners"), TypeToken.get(EntityCategory.class), new TypeToken<List<NaturalSpawner>>() {});
+
+    /**
+     * The cost settings for {@link #NATURAL_SPAWNERS} in a {@link Biome}.
+     * <p>This is an alternative to mob-cap</p>
+     * Readonly
+     */
+    public static final Key<MapValue<EntityType<?>, NaturalSpawnCost>> NATURAL_SPAWNER_COST = ContentKeys.mapKey(ResourceKey.sponge("natural_spawner_cost"), new TypeToken<EntityType<?>>() {}, TypeToken.get(NaturalSpawnCost.class));
+
+    /**
+     * Whether a {@link WorldType} is considered natural.
+     * <p>Natural worlds allow
+     * sleeping in beds and setting the respawn point,
+     * {@code BlockTypes#NETHER_PORTAL} portals to spawn {@link ZombifiedPiglin} and
+     * {@code ItemTypes#COMPASS} to work</p>
+     * Readonly
+     */
+    public static final Key<Value<Boolean>> NATURAL_WORLD_TYPE = ContentKeys.key(ResourceKey.sponge("natural_world_type"), Boolean.class);
+
+    /**
      * The next entity that will be spawned by a {@link MobSpawner} or {@link TrialSpawner}
      *
      * <p>Normally the entities to be spawned are determined by a random value
@@ -2005,6 +2197,13 @@ public final class ContentKeys {
      * The {@link PickupRule} of an {@link ArrowLike}.
      */
     public static final Key<Value<PickupRule>> PICKUP_RULE = ContentKeys.key(ResourceKey.sponge("pickup_rule"), PickupRule.class);
+
+    /**
+     * Whether a {@link WorldType} is safe for {@link Piglin} to not transform
+     * into {@link ZombifiedPiglin} over time in a {@link ServerWorld world} of that type
+     * Readonly
+     */
+    public static final Key<Value<Boolean>> PIGLIN_SAFE = ContentKeys.key(ResourceKey.sponge("piglin_safe"), Boolean.class);
 
     /**
      * The {@link PigType} for a {@link Pig}, which can vary based on
@@ -2112,6 +2311,16 @@ public final class ContentKeys {
      * {@code BlockTypes#LIGHT_WEIGHTED_PRESSURE_PLATE} etc.</p>
      */
     public static final Key<Value<Integer>> POWER = ContentKeys.key(ResourceKey.sponge("power"), Integer.class);
+
+    /**
+     * The default {@link Precipitation} type of a {@link Biome}. Readonly.
+     */
+    public static final Key<Value<Precipitation>> PRECIPITATION = ContentKeys.key(ResourceKey.sponge("precipitation"), Precipitation.class);
+
+    /**
+     * The previous {@link GameMode} of a {@link ServerPlayer}. Readonly.
+     */
+    public static final Key<Value<GameMode>> PREVIOUS_GAME_MODE = ContentKeys.key(ResourceKey.sponge("previous_game_mode"), GameMode.class);
 
     /**
      * A {@link Beacon}'s primary effect.
@@ -2235,6 +2444,15 @@ public final class ContentKeys {
     public static final Key<Value<Double>> REQUIRED_PLAYER_RANGE = ContentKeys.key(ResourceKey.sponge("required_player_range"), Double.class);
 
     /**
+     * Whether a {@link WorldType} allows using {@code BlockTypes#RESPAWN_ANCHOR}s.
+     * TODO check if true
+     * <p>When respawn anchor usage is not allowed they will instead explode in a {@link ServerWorld world} of that type.</p>
+     * <p>Also see {@link #BEDS_USABLE}</p>
+     * Readonly
+     */
+    public static final Key<Value<Boolean>> RESPAWN_ANCHOR_USABLE = ContentKeys.key(ResourceKey.sponge("respawn_anchor_usable"), Boolean.class);
+
+    /**
      * The rotation of an {@link ArmorStand}'s right arm.
      */
     public static final Key<Value<Vector3d>> RIGHT_ARM_ROTATION = ContentKeys.key(ResourceKey.sponge("right_arm_rotation"), Vector3d.class);
@@ -2260,6 +2478,13 @@ public final class ContentKeys {
      * <p>Together with {@link Keys#BASE_SIZE} and {@link Keys#HEIGHT} this defines the size of an {@link Entity}.</p>
      */
     public static final Key<Value<Double>> SCALE = ContentKeys.key(ResourceKey.sponge("scale"), Double.class);
+
+    /**
+     * Whether a {@link WorldType} is considered scorching hot.
+     * <p>Affects {@code BlockTypes#WATER}, {@code BlockTypes#WET_SPONGE} and flow of {@code FluidTypes#LAVA}</p>
+     * Readonly
+     */
+    public static final Key<Value<Boolean>> SCORCHING = ContentKeys.key(ResourceKey.sponge("scorching"), Boolean.class);
 
     /**
      * The triggering state of a {@code BlockTypes#SCULK_SENSOR}.
@@ -2359,6 +2584,12 @@ public final class ContentKeys {
     public static final Key<Value<Integer>> SKIN_MOISTURE = ContentKeys.key(ResourceKey.sponge("skin_moisture"), Integer.class);
 
     /**
+     * The color of the sky in a {@link Biome}.
+     * Readonly
+     */
+    public static final Key<Value<Color>> SKY_COLOR = ContentKeys.key(ResourceKey.sponge("sky_color"), Color.class);
+
+    /**
      * The {@link SlabPortion} of a {@link BlockState}.
      */
     public static final Key<Value<SlabPortion>> SLAB_PORTION = ContentKeys.key(ResourceKey.sponge("slab_portion"), SlabPortion.class);
@@ -2379,9 +2610,27 @@ public final class ContentKeys {
     public static final Key<WeightedCollectionValue<EntityArchetype>> SPAWNABLE_ENTITIES = ContentKeys.weightedKey(ResourceKey.sponge("spawnable_entities"), EntityArchetype.class);
 
     /**
+     * The chance for an entity to spawn in a {@link Biome} during world generation.
+     * <p>Must be between 0 and 1</p>
+     * <p>Also see {@link #NATURAL_SPAWNERS}</p>
+     * Readonly
+     */
+    public static final Key<Value<Double>> SPAWN_CHANCE = ContentKeys.key(ResourceKey.sponge("spawn_chance"), Double.class);
+
+    /**
      * How many entities a {@link MobSpawner} spawns at once.
      */
     public static final Key<Value<Integer>> SPAWN_COUNT = ContentKeys.key(ResourceKey.sponge("spawn_count"), Integer.class);
+
+    /**
+     * The light level needed to block monster spawning in a {@link WorldType}.
+     */
+    public static final Key<Value<Integer>> SPAWN_LIGHT_LIMIT = ContentKeys.key(ResourceKey.sponge("spawn_light_limit"), Integer.class);
+
+    /**
+     * The light level range needed to block monster spawning in a {@link WorldType}
+     */
+    public static final Key<Value<Range<Integer>>> SPAWN_LIGHT_RANGE = ContentKeys.key(ResourceKey.sponge("spawn_light_range"), new TypeToken<Range<Integer>>() {});
 
     /**
      * The spawn position in a world of a {@link World} or {@link WorldProperties}
@@ -2511,6 +2760,12 @@ public final class ContentKeys {
     public static final Key<Value<Ticks>> TELEPORT_DURATION = ContentKeys.key(ResourceKey.sponge("teleport_duration"), Ticks.class);
 
     /**
+     * The {@link TemperatureModifier} of a {@link Biome}.
+     * Readonly
+     */
+    public static final Key<Value<TemperatureModifier>> TEMPERATURE_MODIFIER = ContentKeys.key(ResourceKey.sponge("temperature_modifier"), TemperatureModifier.class);
+
+    /**
      * The {@link TextAlignment} of a {@link TextDisplay}.
      */
     public static final Key<Value<TextAlignment>> TEXT_ALIGNMENT = ContentKeys.key(ResourceKey.sponge("text_alignment"), TextAlignment.class);
@@ -2629,6 +2884,18 @@ public final class ContentKeys {
     public static final Key<MapValue<Direction, WallConnectionState>> WALL_CONNECTION_STATES = ContentKeys.mapKey(ResourceKey.sponge("wall_connection_states"), Direction.class, WallConnectionState.class);
 
     /**
+     * The color of water in a {@link Biome}.
+     * Readonly
+     */
+    public static final Key<Value<Color>> WATER_COLOR = ContentKeys.key(ResourceKey.sponge("water_color"), Color.class);
+
+    /**
+     * The color of water fog in a {@link Biome}.
+     * Readonly
+     */
+    public static final Key<Value<Color>> WATER_FOG_COLOR = ContentKeys.key(ResourceKey.sponge("water_fog_color"), Color.class);
+
+    /**
      * The state of whether a {@link BlockState} that is a copper block is waxed, or if a {@link CopperGolem}
      * is waxed.
      */
@@ -2712,6 +2979,39 @@ public final class ContentKeys {
      * Readonly
      */
     public static final Key<Value<Difficulty>> WORLD_DIFFICULTY = ContentKeys.key(ResourceKey.sponge("world_difficulty"), Difficulty.class);
+
+    /**
+     * The minimum {@code Y} coordinate of a {@link WorldType}
+     * <p>Blocks cannot exist at a lower {@code Y} value in a {@link ServerWorld} of that type</p>
+     * <p>In vanilla this is a multiple of 16 between -2032 and 2016</p>
+     * <p>Also see {@link #WORLD_HEIGHT}</p>
+     * Readonly
+     */
+    public static final Key<Value<Integer>> WORLD_FLOOR = ContentKeys.key(ResourceKey.sponge("world_floor"), Integer.class);
+
+    /**
+     * The height of a {@link WorldType}
+     * <p>In vanilla this is a multiple of 16 between 16 and 4064. {@code floor+height} may not be more than 2032</p>
+     * <p>Also see {@link #WORLD_FLOOR}</p>
+     * Readonly
+     */
+    public static final Key<Value<Integer>> WORLD_HEIGHT = ContentKeys.key(ResourceKey.sponge("world_floor"), Integer.class);
+
+    /**
+     * The logical height of a {@link WorldType}
+     * <p>Restricts teleportation via {@code ItemTypes#CHORUS_FRUIT} or {@link PortalLogic portal types}
+     * or portal generation
+     * to below the logical height.</p>
+     * Readonly
+     */
+    public static final Key<Value<Integer>> WORLD_LOGICAL_HEIGHT = ContentKeys.key(ResourceKey.sponge("world_logical_height"), Integer.class);
+
+    /**
+     * The {@link WorldTypeEffect effect} of a {@link WorldType} that will play for a {@link ServerPlayer player}
+     * in a {@link ServerWorld world} of this type.
+     * Readonly
+     */
+    public static final Key<Value<WorldTypeEffect>> WORLD_TYPE_EFFECT = ContentKeys.key(ResourceKey.sponge("world_type_effect"), WorldTypeEffect.class);
 
     // @formatter:on
 

@@ -24,7 +24,7 @@
  */
 package org.spongepowered.api.content.data.type;
 
-import org.spongepowered.api.effect.sound.SoundType;
+import org.spongepowered.api.content.effect.sound.SoundType;
 import org.spongepowered.api.registry.DefaultedRegistryValue;
 import org.spongepowered.api.data.type.StringRepresentable;
 

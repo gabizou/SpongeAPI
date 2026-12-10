@@ -35,19 +35,18 @@ import org.checkerframework.checker.nullness.qual.Nullable;
 import org.spongepowered.api.ResourceKeyed;
 import org.spongepowered.api.Sponge;
 import org.spongepowered.api.content.data.ContentKeys;
+import org.spongepowered.api.content.entity.living.player.gamemode.GameMode;
 import org.spongepowered.api.content.entity.living.trader.WanderingTrader;
 import org.spongepowered.api.content.world.border.WorldBorder;
+import org.spongepowered.api.content.world.difficulty.Difficulty;
 import org.spongepowered.api.content.world.weather.Weather;
 import org.spongepowered.api.data.Keys;
-import org.spongepowered.api.entity.living.player.gamemode.GameMode;
 import org.spongepowered.api.util.Identifiable;
 import org.spongepowered.api.util.MinecraftDayTime;
 import org.spongepowered.api.util.Nameable;
 import org.spongepowered.api.util.Ticks;
 import org.spongepowered.api.world.SerializationBehavior;
 import org.spongepowered.api.world.WorldType;
-import org.spongepowered.api.world.difficulty.Difficulty;
-import org.spongepowered.api.world.gamerule.GameRuleHolder;
 import org.spongepowered.api.world.generation.config.WorldGenerationConfig;
 import org.spongepowered.api.world.server.ServerWorld;
 import org.spongepowered.api.world.server.WorldArchetype;
@@ -56,6 +55,7 @@ import org.spongepowered.api.world.server.storage.ServerWorldProperties;
 import org.spongepowered.api.world.storage.WorldProperties;
 import org.spongepowered.api.content.world.storage.ContentWorldProperties;
 import org.spongepowered.api.content.world.weather.WeatherUniverse;
+import org.spongepowered.api.content.world.gamerule.GameRuleHolder;
 
 /**
  * The content-specific part of {@link ServerWorldProperties}: members whose signatures name
@@ -63,7 +63,7 @@ import org.spongepowered.api.content.world.weather.WeatherUniverse;
  * implementation is a {@link ContentServerWorldProperties}; use {@link #of(ServerWorldProperties)} to reach it.
  */
 public interface ContentServerWorldProperties extends ServerWorldProperties, ContentWorldProperties,
-    WeatherUniverse.Mutable {
+    WeatherUniverse.Mutable, GameRuleHolder {
 
     /**
      * Gets the content-specific view of the given {@link ServerWorldProperties}.
@@ -144,21 +144,21 @@ public interface ContentServerWorldProperties extends ServerWorldProperties, Con
     }
 
     /**
-     * Gets the default {@link GameMode}.
+     * Gets the default {@code GameMode}.
      *
      * @return The game mode
      */
     default GameMode gameMode() {
-        return this.require(Keys.GAME_MODE);
+        return this.require(ContentKeys.GAME_MODE);
     }
 
     /**
-     * Sets the {@link GameMode}.
+     * Sets the {@code GameMode}.
      *
      * @param gameMode game mode
      */
     default void setGameMode(GameMode gameMode) {
-        this.offer(Keys.GAME_MODE, gameMode);
+        this.offer(ContentKeys.GAME_MODE, gameMode);
     }
 
     /**
@@ -193,7 +193,7 @@ public interface ContentServerWorldProperties extends ServerWorldProperties, Con
     }
 
     /**
-     * Sets the {@link Difficulty}.
+     * Sets the {@code Difficulty}.
      *
      * @param difficulty The difficulty
      */

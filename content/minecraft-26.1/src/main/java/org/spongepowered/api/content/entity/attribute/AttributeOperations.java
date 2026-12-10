@@ -32,7 +32,7 @@ import org.spongepowered.api.registry.RegistryKey;
 import org.spongepowered.api.registry.RegistryScope;
 import org.spongepowered.api.registry.RegistryScopes;
 import org.spongepowered.api.registry.RegistryTypes;
-import org.spongepowered.api.entity.attribute.AttributeOperation;
+import org.spongepowered.api.content.registry.ContentRegistryTypes;
 import org.spongepowered.api.util.annotation.CatalogFor;
 
 /**
@@ -61,10 +61,10 @@ public final class AttributeOperations {
     }
 
     public static Registry<AttributeOperation> registry() {
-        return Sponge.game().registry(RegistryTypes.ATTRIBUTE_OPERATION);
+        return Sponge.game().registry(ContentRegistryTypes.ATTRIBUTE_OPERATION);
     }
 
     private static DefaultedRegistryReference<AttributeOperation> key(final ResourceKey location) {
-        return RegistryKey.of(RegistryTypes.ATTRIBUTE_OPERATION, location).asDefaultedReference(Sponge::game);
+        return RegistryKey.of(ContentRegistryTypes.ATTRIBUTE_OPERATION, location).asDefaultedReference(Sponge::game);
     }
 }

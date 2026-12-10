@@ -26,8 +26,8 @@ package org.spongepowered.api.content.entity.ai.goal.builtin.creature.horse;
 
 import org.spongepowered.api.Sponge;
 import org.spongepowered.api.entity.Entity;
-import org.spongepowered.api.entity.ai.goal.Goal;
-import org.spongepowered.api.entity.ai.goal.GoalBuilder;
+import org.spongepowered.api.content.entity.ai.goal.Goal;
+import org.spongepowered.api.content.entity.ai.goal.GoalBuilder;
 import org.spongepowered.api.content.entity.living.animal.horse.HorseLike;
 
 public interface RunAroundLikeCrazyGoal extends Goal<HorseLike> {

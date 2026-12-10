@@ -25,8 +25,8 @@
 package org.spongepowered.api.content.entity.ai.goal.builtin;
 
 import org.spongepowered.api.Sponge;
-import org.spongepowered.api.entity.ai.goal.Goal;
-import org.spongepowered.api.entity.ai.goal.GoalBuilder;
+import org.spongepowered.api.content.entity.ai.goal.Goal;
+import org.spongepowered.api.content.entity.ai.goal.GoalBuilder;
 import org.spongepowered.api.entity.living.Agent;
 
 public interface LookRandomlyGoal extends Goal<Agent> {

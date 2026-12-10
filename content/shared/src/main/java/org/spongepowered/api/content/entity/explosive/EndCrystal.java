@@ -30,7 +30,6 @@ import org.spongepowered.math.vector.Vector3i;
 
 import java.util.Optional;
 import org.spongepowered.api.content.data.ContentKeys;
-import org.spongepowered.api.entity.explosive.Explosive;
 
 /**
  * Represents an end crystal.

@@ -37,7 +37,6 @@ import org.spongepowered.api.world.World;
 import org.spongepowered.api.world.WorldType;
 import org.spongepowered.api.world.chunk.OfflineChunk;
 import org.spongepowered.api.world.chunk.WorldChunk;
-import org.spongepowered.api.world.explosion.Explosion;
 import org.spongepowered.api.world.generation.ChunkGenerator;
 import org.spongepowered.api.world.server.storage.ServerWorldProperties;
 import org.spongepowered.api.world.volume.game.InteractableVolume;
@@ -212,13 +211,6 @@ public interface ServerWorld extends World<ServerWorld, ServerLocation>, Identif
      * @return Whether the operation was successful
      */
     boolean unloadChunk(WorldChunk chunk);
-
-    /**
-     * Causes an {@link Explosion} in a world.
-     *
-     * @param explosion The explosion to cause
-     */
-    void triggerExplosion(Explosion explosion);
 
     @Override
     Collection<ServerPlayer> players();

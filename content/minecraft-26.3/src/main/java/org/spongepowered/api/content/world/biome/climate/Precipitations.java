@@ -32,7 +32,7 @@ import org.spongepowered.api.registry.RegistryKey;
 import org.spongepowered.api.registry.RegistryScope;
 import org.spongepowered.api.registry.RegistryScopes;
 import org.spongepowered.api.registry.RegistryTypes;
-import org.spongepowered.api.world.biome.climate.Precipitation;
+import org.spongepowered.api.content.registry.ContentRegistryTypes;
 import org.spongepowered.api.util.annotation.CatalogFor;
 
 @SuppressWarnings("unused")
@@ -54,10 +54,10 @@ public final class Precipitations {
     }
 
     public static Registry<Precipitation> registry() {
-        return Sponge.game().registry(RegistryTypes.PRECIPITATION);
+        return Sponge.game().registry(ContentRegistryTypes.PRECIPITATION);
     }
 
     private static DefaultedRegistryReference<Precipitation> key(final ResourceKey location) {
-        return RegistryKey.of(RegistryTypes.PRECIPITATION, location).asDefaultedReference(Sponge::game);
+        return RegistryKey.of(ContentRegistryTypes.PRECIPITATION, location).asDefaultedReference(Sponge::game);
     }
 }

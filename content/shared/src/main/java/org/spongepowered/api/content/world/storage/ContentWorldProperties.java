@@ -25,11 +25,11 @@
 package org.spongepowered.api.content.world.storage;
 
 import org.spongepowered.api.content.data.ContentKeys;
+import org.spongepowered.api.content.world.difficulty.Difficulty;
 import org.spongepowered.api.data.DataHolder;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.util.MinecraftDayTime;
 import org.spongepowered.api.world.World;
-import org.spongepowered.api.world.difficulty.Difficulty;
 import org.spongepowered.api.world.storage.WorldProperties;
 import org.spongepowered.math.vector.Vector3i;
 import org.spongepowered.api.content.world.weather.WeatherUniverse;
@@ -97,7 +97,7 @@ public interface ContentWorldProperties extends WorldProperties, WeatherUniverse
     }
 
     /**
-     * Gets the {@link Difficulty}.
+     * Gets the {@code Difficulty}.
      *
      * @return The difficulty
      */

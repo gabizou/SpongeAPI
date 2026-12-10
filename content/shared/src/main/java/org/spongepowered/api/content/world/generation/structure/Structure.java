@@ -29,7 +29,7 @@ import org.spongepowered.api.datapack.DataPackSerializable;
 import org.spongepowered.api.entity.EntityCategory;
 import org.spongepowered.api.registry.DefaultedRegistryValue;
 import org.spongepowered.api.world.biome.Biome;
-import org.spongepowered.api.world.biome.spawner.NaturalSpawner;
+import org.spongepowered.api.content.world.biome.spawner.NaturalSpawner;
 import org.spongepowered.api.content.world.generation.feature.DecorationStep;
 import org.spongepowered.api.world.server.ServerLocation;
 import org.spongepowered.api.world.server.ServerWorld;
@@ -85,7 +85,7 @@ public interface Structure extends DefaultedRegistryValue<Structure>, DataPackSe
     StructureType type();
 
     /**
-     * Returns the spawner overrides to use in the structure instead of {@link Biome#spawners()}
+     * Returns the spawner overrides to use in the structure instead of {@code Biome#spawners()}
      *
      * @return The spawner overrides
      */

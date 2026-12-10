@@ -26,7 +26,7 @@ package org.spongepowered.api.content.command.registrar.tree;
 
 import org.spongepowered.api.ResourceKey;
 import org.spongepowered.api.Sponge;
-import org.spongepowered.api.effect.sound.SoundType;
+import org.spongepowered.api.content.effect.sound.SoundType;
 import org.spongepowered.api.entity.Entity;
 import org.spongepowered.api.registry.DefaultedRegistryReference;
 import org.spongepowered.api.registry.Registry;

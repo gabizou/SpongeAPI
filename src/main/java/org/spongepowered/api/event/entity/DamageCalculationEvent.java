@@ -35,7 +35,6 @@ import org.spongepowered.api.event.cause.entity.damage.DamageStepType;
 import org.spongepowered.api.event.cause.entity.damage.DamageStepTypes;
 import org.spongepowered.api.event.impl.entity.AbstractDamageCalculationEventPre;
 import org.spongepowered.api.item.inventory.ItemStack;
-import org.spongepowered.api.world.difficulty.Difficulty;
 import org.spongepowered.eventgen.annotations.ImplementedBy;
 
 import java.util.List;
@@ -50,7 +49,7 @@ import java.util.function.Supplier;
  * Some of these operations are captured as {@link DamageStep}s and are modifiable.</p>
  *
  * <p>Optimally, these steps can be traced to a
- * particular object, be it an {@link ItemStack}, {@link Difficulty}, or
+ * particular object, be it an {@link ItemStack}, {@code Difficulty}, or
  * simply an attribute. Given that {@link Cause} has a unique capability of
  * storing any and every {@link Object} willing to be passed into it, we
  * can easily represent these "sources" of "steps" in a {@link Cause}.

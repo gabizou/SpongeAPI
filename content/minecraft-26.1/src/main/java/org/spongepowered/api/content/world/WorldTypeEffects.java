@@ -25,7 +25,6 @@
 package org.spongepowered.api.content.world;
 
 import org.spongepowered.api.Sponge;
-import org.spongepowered.api.world.WorldTypeEffect;
 
 public final class WorldTypeEffects {
 

@@ -24,7 +24,7 @@
  */
 package org.spongepowered.api.content.entity.projectile.explosive;
 
-import org.spongepowered.api.entity.explosive.Explosive;
+import org.spongepowered.api.content.entity.explosive.Explosive;
 import org.spongepowered.api.content.entity.projectile.AcceleratingProjectile;
 
 /**

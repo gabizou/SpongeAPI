@@ -28,8 +28,7 @@ import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.content.data.type.StructureMode;
 import org.spongepowered.api.data.value.Value;
 import org.spongepowered.api.entity.living.player.Player;
-import org.spongepowered.api.entity.living.player.gamemode.GameMode;
-import org.spongepowered.api.entity.living.player.gamemode.GameModes;
+import org.spongepowered.api.content.entity.living.player.gamemode.GameMode;
 import org.spongepowered.math.vector.Vector3i;
 
 import java.util.Optional;
@@ -66,8 +65,8 @@ public interface StructureBlock extends BlockEntity {
      * {@link ContentKeys#STRUCTURE_SHOW_BOUNDING_BOX}
      *
      * <p>In vanilla, this is only visible to {@link Player}s whose
-     * {@link GameMode} is {@link GameModes#CREATIVE} or
-     * {@link GameModes#SPECTATOR}.</p>
+     * {@link GameMode} is {@code GameModes#CREATIVE} or
+     * {@code GameModes#SPECTATOR}.</p>
      *
      * @return Whether the bounding box should be visible.
      */

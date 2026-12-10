@@ -37,6 +37,7 @@ import org.spongepowered.api.world.server.ServerWorld;
 import org.spongepowered.math.vector.Vector3i;
 
 import java.util.Objects;
+import org.spongepowered.api.content.world.difficulty.Difficulty;
 
 /**
  * A region of {@link GenerationChunk}s that are being generated for a
@@ -54,6 +55,13 @@ import java.util.Objects;
  * or {@link ServerWorld}(s).
  */
 public interface GenerationRegion extends WorldLike<GenerationRegion> {
+
+    /**
+     * Gets the current {@link Difficulty}.
+     *
+     * @return The difficulty for this region
+     */
+    Difficulty difficulty();
 
     /**
      * The {@link ResourceKey} of the {@link ServerWorld} that this region will

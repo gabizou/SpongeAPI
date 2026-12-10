@@ -31,7 +31,6 @@ import org.spongepowered.api.data.persistence.DataView;
 import org.spongepowered.api.entity.Entity;
 import org.spongepowered.api.entity.EntityType;
 import org.spongepowered.api.entity.living.player.Player;
-import org.spongepowered.api.entity.living.player.gamemode.GameMode;
 import org.spongepowered.api.util.Range;
 import org.spongepowered.api.world.server.ServerLocation;
 import org.spongepowered.math.vector.Vector3d;
@@ -272,50 +271,6 @@ public interface Selector {
          * @return This builder, for chaining
          */
         Builder experienceLevel(Range<Integer> range);
-
-        /**
-         * Adds a {@link GameMode} constraint to the selector, requiring players
-         * be in the given game mode.
-         *
-         * <p>Cannot be used with {@link #addNotGameMode(GameMode)}.</p>
-         *
-         * @param mode The gamemode
-         * @return This builder, for chaining
-         */
-        Builder addGameMode(Supplier<? extends GameMode> mode);
-
-        /**
-         * Adds a {@link GameMode} constraint to the selector, requiring players
-         * be in the given game mode
-         *
-         * <p>Cannot be used with {@link #addNotGameMode(GameMode)}.</p>
-         *
-         * @param mode The gamemode
-         * @return This builder, for chaining
-         */
-        Builder addGameMode(GameMode mode);
-
-        /**
-         * Adds a {@link GameMode} constraint to the selector, requiring that
-         * players are not in the given game mode
-         *
-         * <p>Cannot be used with {@link #addGameMode(GameMode)}.</p>
-         *
-         * @param mode The gamemode
-         * @return This builder, for chaining
-         */
-        Builder addNotGameMode(Supplier<? extends GameMode> mode);
-
-        /**
-         * Adds a {@link GameMode} constraint to the selector, requiring that
-         * players are not in the given game mode
-         *
-         * <p>Cannot be used with {@link #addGameMode(GameMode)}.</p>
-         *
-         * @param mode The gamemode
-         * @return This builder, for chaining
-         */
-        Builder addNotGameMode(GameMode mode);
 
         /**
          * Adds a {@code Team} constraint to the selector, requiring that

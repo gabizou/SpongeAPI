@@ -37,6 +37,7 @@ import org.spongepowered.api.Server;
 import org.spongepowered.api.block.BlockSnapshot;
 import org.spongepowered.api.block.BlockType;
 import org.spongepowered.api.content.raid.Raid;
+import org.spongepowered.api.content.world.explosion.Explosion;
 import org.spongepowered.api.entity.living.player.server.ServerPlayer;
 import org.spongepowered.api.util.Identifiable;
 import org.spongepowered.api.world.BlockChangeFlag;
@@ -45,7 +46,6 @@ import org.spongepowered.api.world.World;
 import org.spongepowered.api.world.WorldType;
 import org.spongepowered.api.world.chunk.OfflineChunk;
 import org.spongepowered.api.world.chunk.WorldChunk;
-import org.spongepowered.api.world.explosion.Explosion;
 import org.spongepowered.api.world.generation.ChunkGenerator;
 import org.spongepowered.api.world.server.ServerWorld;
 import org.spongepowered.api.world.server.storage.ServerWorldProperties;
@@ -94,6 +94,13 @@ public interface ContentServerWorld extends ServerWorld, ContentWorld<ServerWorl
      * @return The raid at that location, if present
      */
     Optional<Raid> raidAt(Vector3i blockPosition);
+
+    /**
+     * Causes an {@code Explosion} in a world.
+     *
+     * @param explosion The explosion to cause
+     */
+    void triggerExplosion(Explosion explosion);
 
 
 }

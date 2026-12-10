@@ -33,13 +33,13 @@ import org.spongepowered.api.command.CommandCause;
 import org.spongepowered.api.command.selector.Selector;
 import org.spongepowered.api.content.advancement.Advancement;
 import org.spongepowered.api.content.advancement.criteria.AdvancementCriterion;
+import org.spongepowered.api.content.entity.living.player.gamemode.GameMode;
 import org.spongepowered.api.content.scoreboard.Team;
 import org.spongepowered.api.content.scoreboard.objective.Objective;
 import org.spongepowered.api.data.persistence.DataView;
 import org.spongepowered.api.entity.Entity;
 import org.spongepowered.api.entity.EntityType;
 import org.spongepowered.api.entity.living.player.Player;
-import org.spongepowered.api.entity.living.player.gamemode.GameMode;
 import org.spongepowered.api.util.Range;
 import org.spongepowered.api.world.server.ServerLocation;
 import org.spongepowered.math.vector.Vector3d;
@@ -119,6 +119,50 @@ public interface ContentSelectorBuilder extends Selector.Builder {
      * @return This builder, for chaining
      */
     Selector.Builder addNotAdvancementCriterion(ResourceKey advancement, AdvancementCriterion criterion);
+
+    /**
+     * Adds a {@code GameMode} constraint to the selector, requiring players
+     * be in the given game mode.
+     *
+     * <p>Cannot be used with {@link #addNotGameMode(GameMode)}.</p>
+     *
+     * @param mode The gamemode
+     * @return This builder, for chaining
+     */
+    Selector.Builder addGameMode(Supplier<? extends GameMode> mode);
+
+    /**
+     * Adds a {@code GameMode} constraint to the selector, requiring players
+     * be in the given game mode
+     *
+     * <p>Cannot be used with {@link #addNotGameMode(GameMode)}.</p>
+     *
+     * @param mode The gamemode
+     * @return This builder, for chaining
+     */
+    Selector.Builder addGameMode(GameMode mode);
+
+    /**
+     * Adds a {@code GameMode} constraint to the selector, requiring that
+     * players are not in the given game mode
+     *
+     * <p>Cannot be used with {@link #addGameMode(GameMode)}.</p>
+     *
+     * @param mode The gamemode
+     * @return This builder, for chaining
+     */
+    Selector.Builder addNotGameMode(Supplier<? extends GameMode> mode);
+
+    /**
+     * Adds a {@code GameMode} constraint to the selector, requiring that
+     * players are not in the given game mode
+     *
+     * <p>Cannot be used with {@link #addGameMode(GameMode)}.</p>
+     *
+     * @param mode The gamemode
+     * @return This builder, for chaining
+     */
+    Selector.Builder addNotGameMode(GameMode mode);
 
 
 }

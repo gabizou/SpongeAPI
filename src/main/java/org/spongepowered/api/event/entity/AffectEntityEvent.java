@@ -30,7 +30,6 @@ import org.spongepowered.api.event.Cancellable;
 import org.spongepowered.api.event.Event;
 import org.spongepowered.api.event.Order;
 import org.spongepowered.api.event.impl.entity.AbstractAffectEntityEvent;
-import org.spongepowered.api.world.explosion.Explosion;
 import org.spongepowered.api.world.server.ServerLocation;
 import org.spongepowered.eventgen.annotations.ImplementedBy;
 import org.spongepowered.eventgen.annotations.NoFactoryMethod;
@@ -45,7 +44,7 @@ import java.util.function.Predicate;
  * individualized processing, such as {@link DamageEntityEvent},
  * the actioned {@link Event} is handled individually. If a bulk of
  * {@link Entity} instances are being affected, for example by an
- * {@link Explosion} "damaging" a varying amount of {@link Entity} instances.
+ * {@code Explosion} "damaging" a varying amount of {@link Entity} instances.
  * Other cases will be included as necessary.
  */
 @ImplementedBy(AbstractAffectEntityEvent.class)

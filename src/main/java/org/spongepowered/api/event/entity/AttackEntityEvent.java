@@ -29,7 +29,6 @@ import org.spongepowered.api.entity.living.player.Player;
 import org.spongepowered.api.event.Cause;
 import org.spongepowered.api.item.inventory.ItemStack;
 import org.spongepowered.api.world.World;
-import org.spongepowered.api.world.difficulty.Difficulty;
 
 /**
  * Represents the base event for when an {@link Entity} is being "attacked".
@@ -41,7 +40,7 @@ import org.spongepowered.api.world.difficulty.Difficulty;
  * <p>An {@code ArrowLike},
  *  that was shot by a {@code Skeleton},
  *    with an enchanted {@code ItemTypes#BOW} {@link ItemStack},
- *  when the {@link World} {@link Difficulty} was set to
+ *  when the {@link World} {@code Difficulty} was set to
  *  {@code Difficulties#HARD},
  * will deal possibly "5" damage to any {@link Entity} it hits.
  * </p>

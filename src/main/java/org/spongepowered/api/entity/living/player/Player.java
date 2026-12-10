@@ -29,7 +29,6 @@ import net.kyori.adventure.identity.Identified;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.data.type.HandPreference;
 import org.spongepowered.api.data.value.Value;
-import org.spongepowered.api.effect.Viewer;
 import org.spongepowered.api.entity.Aerial;
 import org.spongepowered.api.entity.living.Humanoid;
 import org.spongepowered.api.item.inventory.Carrier;
@@ -37,11 +36,12 @@ import org.spongepowered.api.item.inventory.Inventory;
 import org.spongepowered.api.item.inventory.entity.PlayerInventory;
 import org.spongepowered.api.profile.GameProfile;
 import org.spongepowered.api.util.locale.LocaleSource;
+import net.kyori.adventure.audience.Audience;
 
 /**
  * A Player is the representation of an actual unit playing the game.
  */
-public interface Player extends Humanoid, Identified, LocaleSource, Viewer, BossBarViewer, Carrier, Aerial {
+public interface Player extends Humanoid, Identified, LocaleSource, Audience, BossBarViewer, Carrier, Aerial {
 
     /**
      * Gets the associated {@link GameProfile} of this player.

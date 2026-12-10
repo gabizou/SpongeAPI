@@ -25,8 +25,6 @@
 package org.spongepowered.api.world;
 
 import org.spongepowered.api.Server;
-import org.spongepowered.api.effect.ForwardingViewer;
-import org.spongepowered.api.effect.Viewer;
 import org.spongepowered.api.entity.Entity;
 import org.spongepowered.api.entity.living.player.Player;
 import org.spongepowered.api.event.CauseStackManager;
@@ -45,13 +43,15 @@ import java.util.Collection;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.function.Predicate;
+import net.kyori.adventure.audience.Audience;
+import net.kyori.adventure.audience.ForwardingAudience;
 
 /**
  * A loaded Minecraft world.
  */
 @DoNotStore
 public interface World<W extends World<W, L>, L extends Location<W, L>> extends
-    ForwardingViewer,
+    ForwardingAudience,
     WorldLike<W>,
     LocationCreator<W, L>,
     PhysicsAwareMutableBlockVolume<W>,
@@ -90,7 +90,7 @@ public interface World<W extends World<W, L>, L extends Location<W, L>> extends
     Collection<? extends Player> players();
 
     @Override
-    default Iterable<? extends Viewer> audiences() {
+    default Iterable<? extends Audience> audiences() {
         return this.players();
     }
 

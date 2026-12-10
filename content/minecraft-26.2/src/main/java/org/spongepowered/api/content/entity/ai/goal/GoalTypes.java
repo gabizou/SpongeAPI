@@ -39,8 +39,7 @@ import org.spongepowered.api.registry.RegistryScopes;
 import org.spongepowered.api.registry.RegistryTypes;
 
 import java.util.function.Predicate;
-import org.spongepowered.api.entity.ai.goal.Goal;
-import org.spongepowered.api.entity.ai.goal.GoalType;
+import org.spongepowered.api.content.registry.ContentRegistryTypes;
 import org.spongepowered.api.util.annotation.CatalogFor;
 
 @SuppressWarnings("unused")
@@ -90,10 +89,10 @@ public final class GoalTypes {
     }
 
     public static Registry<GoalType> registry() {
-        return Sponge.game().registry(RegistryTypes.GOAL_TYPE);
+        return Sponge.game().registry(ContentRegistryTypes.GOAL_TYPE);
     }
 
     private static DefaultedRegistryReference<GoalType> key(final ResourceKey location) {
-        return RegistryKey.of(RegistryTypes.GOAL_TYPE, location).asDefaultedReference(Sponge::game);
+        return RegistryKey.of(ContentRegistryTypes.GOAL_TYPE, location).asDefaultedReference(Sponge::game);
     }
 }

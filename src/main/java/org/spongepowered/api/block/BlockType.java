@@ -70,13 +70,6 @@ public interface BlockType extends DefaultedRegistryValue<BlockType>, ComponentL
     void setUpdateRandomly(boolean updateRandomly);
 
     /**
-     * Gets the {@link BlockSoundGroup} for this block.
-     *
-     * @return This block's sound group.
-     */
-    BlockSoundGroup soundGroup();
-
-    /**
      * Returns true if this type is any of the given block types
      *
      * @param types the block types to check

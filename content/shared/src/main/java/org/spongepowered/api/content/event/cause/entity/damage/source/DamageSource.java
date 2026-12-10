@@ -32,7 +32,7 @@ import org.spongepowered.api.event.Cause;
 import org.spongepowered.api.content.event.cause.entity.damage.DamageScaling;
 import org.spongepowered.api.content.event.cause.entity.damage.DamageType;
 import org.spongepowered.api.util.CopyableBuilder;
-import org.spongepowered.api.world.difficulty.Difficulty;
+import org.spongepowered.api.content.world.difficulty.Difficulty;
 import org.spongepowered.api.world.server.ServerLocation;
 import org.spongepowered.math.vector.Vector3d;
 

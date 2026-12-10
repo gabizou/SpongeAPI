@@ -28,7 +28,7 @@ import org.spongepowered.api.Sponge;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.content.effect.potion.PotionEffect;
 import org.spongepowered.api.content.effect.potion.PotionEffectType;
-import org.spongepowered.api.effect.sound.SoundType;
+import org.spongepowered.api.content.effect.sound.SoundType;
 import org.spongepowered.api.entity.living.Living;
 import org.spongepowered.api.item.inventory.ItemStack;
 import org.spongepowered.api.item.inventory.ItemStackLike;

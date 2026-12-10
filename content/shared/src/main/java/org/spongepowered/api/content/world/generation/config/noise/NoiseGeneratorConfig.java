@@ -30,7 +30,7 @@ import org.spongepowered.api.datapack.DataPackSerializable;
 import org.spongepowered.api.registry.DefaultedRegistryValue;
 import org.spongepowered.api.util.Builder;
 import org.spongepowered.api.util.CopyableBuilder;
-import org.spongepowered.api.world.biome.BiomeAttributes;
+import org.spongepowered.api.content.world.biome.BiomeAttributes;
 import org.spongepowered.api.content.world.generation.ConfigurableChunkGenerator;
 import org.spongepowered.api.content.world.generation.config.ChunkGeneratorConfig;
 import org.spongepowered.api.content.world.generation.config.SurfaceRule;

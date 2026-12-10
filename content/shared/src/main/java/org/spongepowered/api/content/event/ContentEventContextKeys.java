@@ -51,7 +51,7 @@ import org.spongepowered.api.util.Ticks;
 import org.spongepowered.api.world.LocatableBlock;
 import org.spongepowered.api.world.Location;
 import org.spongepowered.api.world.World;
-import org.spongepowered.api.world.explosion.Explosion;
+import org.spongepowered.api.content.world.explosion.Explosion;
 import org.spongepowered.api.content.world.portal.Portal;
 import org.spongepowered.api.content.world.portal.PortalLogic;
 import org.spongepowered.api.world.server.ServerLocation;

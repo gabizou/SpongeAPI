@@ -32,8 +32,9 @@ import org.spongepowered.api.registry.DefaultedRegistryValue;
 import org.spongepowered.api.service.context.ContextSource;
 import org.spongepowered.api.util.Builder;
 import org.spongepowered.api.util.CopyableBuilder;
+import org.spongepowered.api.data.DataHolder;
 
-public interface WorldType extends DefaultedRegistryValue<WorldType>, ContextSource, WorldTypeDataFetcher, DataPackSerializable {
+public interface WorldType extends DefaultedRegistryValue<WorldType>, ContextSource, DataHolder, DataPackSerializable {
 
     static WorldType.Builder builder() {
         return Sponge.game().builderProvider().provide(WorldType.Builder.class);

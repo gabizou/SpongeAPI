@@ -47,7 +47,6 @@ import org.spongepowered.api.entity.Entity;
 import org.spongepowered.api.entity.living.player.CooldownTracker;
 import org.spongepowered.api.entity.living.player.Player;
 import org.spongepowered.api.entity.living.player.User;
-import org.spongepowered.api.entity.living.player.gamemode.GameMode;
 import org.spongepowered.api.entity.living.player.server.ServerPlayer;
 import org.spongepowered.api.entity.living.player.tab.TabList;
 import org.spongepowered.api.event.Cause;
@@ -58,13 +57,14 @@ import org.spongepowered.api.network.ServerSideConnection;
 import org.spongepowered.api.service.permission.Subject;
 import org.spongepowered.api.world.server.ServerWorld;
 import org.spongepowered.plugin.PluginContainer;
+import org.spongepowered.api.content.effect.Viewer;
 
 /**
  * The content-specific part of {@link ServerPlayer}: members whose signatures name
  * Minecraft content, which core cannot reference. Every {@link ServerPlayer} of an
  * implementation is a {@link ContentServerPlayer}; use {@link #of(ServerPlayer)} to reach it.
  */
-public interface ContentServerPlayer extends ServerPlayer {
+public interface ContentServerPlayer extends ServerPlayer, Viewer {
 
     /**
      * Gets the content-specific view of the given {@link ServerPlayer}.

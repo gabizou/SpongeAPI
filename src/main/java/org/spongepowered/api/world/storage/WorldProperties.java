@@ -28,7 +28,6 @@ import org.spongepowered.api.data.DataHolder;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.util.MinecraftDayTime;
 import org.spongepowered.api.world.World;
-import org.spongepowered.api.world.difficulty.Difficulty;
 import org.spongepowered.math.vector.Vector3i;
 
 /**

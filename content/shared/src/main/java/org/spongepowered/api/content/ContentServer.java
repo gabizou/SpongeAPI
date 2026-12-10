@@ -35,10 +35,11 @@ import net.kyori.adventure.resource.ResourcePackRequest;
 import net.kyori.adventure.text.Component;
 import org.spongepowered.api.Server;
 import org.spongepowered.api.command.manager.CommandManager;
+import org.spongepowered.api.content.entity.living.player.gamemode.GameMode;
 import org.spongepowered.api.content.item.recipe.RecipeManager;
 import org.spongepowered.api.content.map.MapStorage;
 import org.spongepowered.api.content.scoreboard.Scoreboard;
-import org.spongepowered.api.entity.living.player.gamemode.GameMode;
+import org.spongepowered.api.content.world.difficulty.Difficulty;
 import org.spongepowered.api.entity.living.player.server.ServerPlayer;
 import org.spongepowered.api.event.lifecycle.RegisterCommandEvent;
 import org.spongepowered.api.network.ServerSideConnection;
@@ -47,7 +48,6 @@ import org.spongepowered.api.service.ServiceProvider;
 import org.spongepowered.api.user.UserManager;
 import org.spongepowered.api.util.Ticks;
 import org.spongepowered.api.util.locale.LocaleSource;
-import org.spongepowered.api.world.difficulty.Difficulty;
 import org.spongepowered.api.world.generation.config.WorldGenerationConfig;
 import org.spongepowered.api.world.server.DataPackManager;
 import org.spongepowered.api.world.server.ServerLocation;
@@ -107,6 +107,20 @@ public interface ContentServer extends Server {
      * @return The recipe manager
      */
     RecipeManager recipeManager();
+
+    /**
+     * Gets the {@code Difficulty}.
+     *
+     * @return The difficulty
+     */
+    Difficulty difficulty();
+
+    /**
+     * Gets the {@code GameMode}.
+     *
+     * @return The gamemode
+     */
+    GameMode gameMode();
 
 
 }

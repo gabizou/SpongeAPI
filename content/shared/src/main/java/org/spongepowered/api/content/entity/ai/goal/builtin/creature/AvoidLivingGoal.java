@@ -25,8 +25,8 @@
 package org.spongepowered.api.content.entity.ai.goal.builtin.creature;
 
 import org.spongepowered.api.Sponge;
-import org.spongepowered.api.entity.ai.goal.Goal;
-import org.spongepowered.api.entity.ai.goal.GoalBuilder;
+import org.spongepowered.api.content.entity.ai.goal.Goal;
+import org.spongepowered.api.content.entity.ai.goal.GoalBuilder;
 import org.spongepowered.api.entity.living.Agent;
 import org.spongepowered.api.entity.living.Living;
 import org.spongepowered.api.content.entity.living.PathfinderAgent;

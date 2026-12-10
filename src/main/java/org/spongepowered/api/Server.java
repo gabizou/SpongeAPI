@@ -29,7 +29,6 @@ import net.kyori.adventure.audience.ForwardingAudience;
 import net.kyori.adventure.resource.ResourcePackRequest;
 import net.kyori.adventure.text.Component;
 import org.spongepowered.api.command.manager.CommandManager;
-import org.spongepowered.api.entity.living.player.gamemode.GameMode;
 import org.spongepowered.api.entity.living.player.server.ServerPlayer;
 import org.spongepowered.api.event.lifecycle.RegisterCommandEvent;
 import org.spongepowered.api.network.ServerSideConnection;
@@ -38,7 +37,6 @@ import org.spongepowered.api.service.ServiceProvider;
 import org.spongepowered.api.user.UserManager;
 import org.spongepowered.api.util.Ticks;
 import org.spongepowered.api.util.locale.LocaleSource;
-import org.spongepowered.api.world.difficulty.Difficulty;
 import org.spongepowered.api.world.generation.config.WorldGenerationConfig;
 import org.spongepowered.api.world.server.DataPackManager;
 import org.spongepowered.api.world.server.ServerLocation;
@@ -140,23 +138,9 @@ public interface Server extends ForwardingAudience, Engine, LocaleSource {
     boolean isHardcoreModeEnabled();
 
     /**
-     * Gets the {@link Difficulty}.
-     *
-     * @return The difficulty
-     */
-    Difficulty difficulty();
-
-    /**
-     * Gets the {@link GameMode}.
-     *
-     * @return The gamemode
-     */
-    GameMode gameMode();
-
-    /**
-     * Gets if {@link ServerPlayer players} will have their {@link GameMode game mode} set to the default.
+     * Gets if {@link ServerPlayer players} will have their {@code GameMode} set to the default.
      * <p>
-     * {@link Server#gameMode()}
+     * {@code ContentServer#gameMode()}
      *
      * @return True if enforced, false if not
      */

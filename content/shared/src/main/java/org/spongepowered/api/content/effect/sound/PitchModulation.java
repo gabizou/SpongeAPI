@@ -25,7 +25,7 @@
 package org.spongepowered.api.content.effect.sound;
 
 import net.kyori.adventure.sound.Sound;
-import org.spongepowered.api.effect.Viewer;
+import org.spongepowered.api.content.effect.Viewer;
 import org.spongepowered.math.vector.Vector3d;
 
 /**

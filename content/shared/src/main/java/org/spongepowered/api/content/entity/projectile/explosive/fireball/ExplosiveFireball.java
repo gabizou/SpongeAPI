@@ -24,7 +24,7 @@
  */
 package org.spongepowered.api.content.entity.projectile.explosive.fireball;
 
-import org.spongepowered.api.entity.explosive.Explosive;
+import org.spongepowered.api.content.entity.explosive.Explosive;
 import org.spongepowered.api.content.entity.living.monster.Ghast;
 import org.spongepowered.api.content.entity.projectile.IgnitingProjectile;
 import org.spongepowered.api.entity.projectile.Projectile;

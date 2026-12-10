@@ -37,7 +37,6 @@ import org.spongepowered.api.entity.Entity;
 import org.spongepowered.api.entity.living.player.CooldownTracker;
 import org.spongepowered.api.entity.living.player.Player;
 import org.spongepowered.api.entity.living.player.User;
-import org.spongepowered.api.entity.living.player.gamemode.GameMode;
 import org.spongepowered.api.entity.living.player.tab.TabList;
 import org.spongepowered.api.event.Cause;
 import org.spongepowered.api.item.inventory.Container;
@@ -243,24 +242,6 @@ public interface ServerPlayer extends Player, Subject {
      */
     default Value.Mutable<Entity> spectatorTarget() {
         return this.requireValue(Keys.SPECTATOR_TARGET).asMutable();
-    }
-
-    /**
-     * {@link Keys#GAME_MODE}
-     *
-     * @return The game mode the player has
-     */
-    default Value.Mutable<GameMode> gameMode() {
-        return this.requireValue(Keys.GAME_MODE).asMutable();
-    }
-
-    /**
-     * {@link Keys#PREVIOUS_GAME_MODE}
-     *
-     * @return The previous game mode of the player
-     */
-    default Value<GameMode> previousGameMode() {
-        return this.requireValue(Keys.PREVIOUS_GAME_MODE);
     }
 
     /**

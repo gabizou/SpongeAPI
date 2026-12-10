@@ -28,8 +28,6 @@ import net.kyori.adventure.text.Component;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.spongepowered.api.Sponge;
 import org.spongepowered.api.entity.living.player.Player;
-import org.spongepowered.api.entity.living.player.gamemode.GameMode;
-import org.spongepowered.api.entity.living.player.gamemode.GameModes;
 import org.spongepowered.api.profile.GameProfile;
 import org.spongepowered.api.util.CopyableBuilder;
 
@@ -132,25 +130,6 @@ public interface TabListEntry {
     TabListEntry setLatency(int latency);
 
     /**
-     * Gets the {@link GameMode} this entry is in.
-     *
-     * @return The gamemode this entry is in
-     */
-    GameMode gameMode();
-
-    /**
-     * Sets this entry's gamemode.
-     *
-     * <p>When using {@link GameModes#SPECTATOR} and this entry is of an
-     * online {@link Player}, the player will have "spectator effects". Such
-     * effects can include invisibility and noclip.</p>
-     *
-     * @param gameMode The new gamemode
-     * @return This entry, for chaining
-     */
-    TabListEntry setGameMode(GameMode gameMode);
-
-    /**
      * Gets whatever this entry is shown in the tab list.
      * The entry is still sent to the client, however.
      *
@@ -229,15 +208,6 @@ public interface TabListEntry {
          * @see TabListEntry#setLatency(int)
          */
         Builder latency(int latency);
-
-        /**
-         * Sets the gamemode for entries created by this builder.
-         *
-         * @param gameMode The gamemode
-         * @return The builder
-         * @see TabListEntry#setGameMode(GameMode)
-         */
-        Builder gameMode(GameMode gameMode);
 
         /**
          * Sets whatever this entry is listed in the tab list.

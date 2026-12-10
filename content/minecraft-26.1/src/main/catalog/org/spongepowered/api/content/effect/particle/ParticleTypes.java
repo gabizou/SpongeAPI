@@ -32,7 +32,7 @@ import org.spongepowered.api.registry.RegistryKey;
 import org.spongepowered.api.registry.RegistryScope;
 import org.spongepowered.api.registry.RegistryScopes;
 import org.spongepowered.api.registry.RegistryTypes;
-import org.spongepowered.api.effect.particle.ParticleType;
+import org.spongepowered.api.content.registry.ContentRegistryTypes;
 import org.spongepowered.api.util.annotation.CatalogFor;
 
 /**
@@ -281,10 +281,10 @@ public final class ParticleTypes {
     }
 
     public static Registry<ParticleType> registry() {
-        return Sponge.game().registry(RegistryTypes.PARTICLE_TYPE);
+        return Sponge.game().registry(ContentRegistryTypes.PARTICLE_TYPE);
     }
 
     private static DefaultedRegistryReference<ParticleType> key(final ResourceKey location) {
-        return RegistryKey.of(RegistryTypes.PARTICLE_TYPE, location).asDefaultedReference(Sponge::game);
+        return RegistryKey.of(ContentRegistryTypes.PARTICLE_TYPE, location).asDefaultedReference(Sponge::game);
     }
 }

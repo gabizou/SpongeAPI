@@ -25,7 +25,7 @@
 package org.spongepowered.api.content.raid;
 
 import org.spongepowered.api.content.entity.living.monster.raider.Raider;
-import org.spongepowered.api.world.difficulty.Difficulty;
+import org.spongepowered.api.content.world.difficulty.Difficulty;
 
 import java.util.Optional;
 

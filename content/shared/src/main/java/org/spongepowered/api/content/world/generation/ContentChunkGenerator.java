@@ -26,9 +26,9 @@ package org.spongepowered.api.content.world.generation;
 
 import java.util.Objects;
 import org.spongepowered.api.Sponge;
+import org.spongepowered.api.content.world.biome.provider.BiomeProvider;
 import org.spongepowered.api.content.world.generation.config.flat.FlatGeneratorConfig;
 import org.spongepowered.api.content.world.generation.config.noise.NoiseGeneratorConfig;
-import org.spongepowered.api.world.biome.provider.BiomeProvider;
 import org.spongepowered.api.world.generation.ChunkGenerator;
 import org.spongepowered.api.world.server.ServerWorld;
 
@@ -115,6 +115,13 @@ public interface ContentChunkGenerator extends ChunkGenerator {
          */
         ConfigurableChunkGenerator<NoiseGeneratorConfig> theEnd();
     }
+
+    /**
+     * Returns the biome provider.
+     *
+     * @return The biome provider
+     */
+    BiomeProvider biomeProvider();
 
 
 }

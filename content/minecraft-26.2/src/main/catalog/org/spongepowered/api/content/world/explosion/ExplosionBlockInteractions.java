@@ -30,7 +30,7 @@ import org.spongepowered.api.registry.DefaultedRegistryReference;
 import org.spongepowered.api.registry.Registry;
 import org.spongepowered.api.registry.RegistryKey;
 import org.spongepowered.api.registry.RegistryTypes;
-import org.spongepowered.api.world.explosion.ExplosionBlockInteraction;
+import org.spongepowered.api.content.registry.ContentRegistryTypes;
 import org.spongepowered.api.util.annotation.CatalogFor;
 
 /**
@@ -51,10 +51,10 @@ public final class ExplosionBlockInteractions {
     }
 
     public static Registry<ExplosionBlockInteraction> registry() {
-        return Sponge.game().registry(RegistryTypes.EXPLOSION_BLOCK_INTERACTION);
+        return Sponge.game().registry(ContentRegistryTypes.EXPLOSION_BLOCK_INTERACTION);
     }
 
     private static DefaultedRegistryReference<ExplosionBlockInteraction> key(final ResourceKey location) {
-        return RegistryKey.of(RegistryTypes.EXPLOSION_BLOCK_INTERACTION, location).asDefaultedReference(Sponge::game);
+        return RegistryKey.of(ContentRegistryTypes.EXPLOSION_BLOCK_INTERACTION, location).asDefaultedReference(Sponge::game);
     }
 }

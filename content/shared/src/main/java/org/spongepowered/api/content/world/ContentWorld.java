@@ -28,9 +28,9 @@ import java.util.Collection;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.function.Predicate;
+import net.kyori.adventure.audience.Audience;
+import net.kyori.adventure.audience.ForwardingAudience;
 import org.spongepowered.api.Server;
-import org.spongepowered.api.effect.ForwardingViewer;
-import org.spongepowered.api.effect.Viewer;
 import org.spongepowered.api.entity.Entity;
 import org.spongepowered.api.entity.living.player.Player;
 import org.spongepowered.api.event.CauseStackManager;
@@ -47,6 +47,8 @@ import org.spongepowered.api.world.volume.block.PhysicsAwareMutableBlockVolume;
 import org.spongepowered.math.vector.Vector3d;
 import org.spongepowered.math.vector.Vector3i;
 import org.spongepowered.api.content.world.weather.WeatherUniverse;
+import org.spongepowered.api.content.effect.ForwardingViewer;
+import org.spongepowered.api.content.effect.Viewer;
 
 /**
  * The content-specific part of {@link World}: members whose signatures name
@@ -54,7 +56,15 @@ import org.spongepowered.api.content.world.weather.WeatherUniverse;
  * implementation is a {@link ContentWorld}; use {@link #of(World)} to reach it.
  */
 public interface ContentWorld<W extends World<W, L>, L extends Location<W, L>> extends World<W, L>,
-    WeatherUniverse {
+    WeatherUniverse, ForwardingViewer {
+
+    // core World forwards to its players as plain audiences; every player of an implementation is a Viewer
+    @Override
+    @SuppressWarnings("unchecked")
+    default Iterable<? extends Viewer> audiences() {
+        return (Iterable<? extends Viewer>) (Iterable<?>) this.players();
+    }
+
 
     /**
      * Gets the content-specific view of the given {@link World}.
