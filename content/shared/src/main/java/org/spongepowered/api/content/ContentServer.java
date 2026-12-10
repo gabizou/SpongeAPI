@@ -59,23 +59,10 @@ import org.spongepowered.api.world.teleport.TeleportHelper;
 /**
  * The content-specific part of {@link Server}: members whose signatures name
  * Minecraft content, which core cannot reference. Every {@link Server} of an
- * implementation is a {@link ContentServer}; use {@link #of(Server)} to reach it.
+ * implementation is a {@link ContentServer}, reached with {@link Server#content()}:
+ * {@code ContentServer c = x.content();}
  */
 public interface ContentServer extends Server {
-
-    /**
-     * Gets the content-specific view of the given {@link Server}.
-     *
-     * @param value The value
-     * @return The value as a {@link ContentServer}
-     * @throws UnsupportedOperationException If the implementation has no such view
-     */
-    static ContentServer of(final Server value) {
-        if (value instanceof final ContentServer content) {
-            return content;
-        }
-        throw new UnsupportedOperationException(value + " has no ContentServer view in this implementation");
-    }
 
     /**
      * Gets the 'server' scoreboard. In Vanilla, this is the scoreboard of

@@ -29,10 +29,11 @@ import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.util.MinecraftDayTime;
 import org.spongepowered.api.world.World;
 import org.spongepowered.math.vector.Vector3i;
+import org.spongepowered.api.util.ContentHolder;
 
 /**
  * Represents the properties of a {@link World} which are persisted across runtime instances.
  */
-public interface WorldProperties extends DataHolder.Mutable {
+public interface WorldProperties extends ContentHolder, DataHolder.Mutable {
 
 }

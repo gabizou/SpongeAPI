@@ -34,6 +34,7 @@ import org.spongepowered.api.tag.Taggable;
 
 import java.util.Optional;
 import java.util.function.Supplier;
+import org.spongepowered.api.util.ContentHolder;
 
 /**
  * Describes a base type of block.
@@ -42,7 +43,7 @@ import java.util.function.Supplier;
  * data, such as inventory contents, are considered data, which is provided
  * via {@link BlockEntity}.</p>
  */
-public interface BlockType extends DefaultedRegistryValue<BlockType>, ComponentLike, StateContainer<BlockState>, DataHolder.Immutable<BlockType>, Taggable<BlockType> {
+public interface BlockType extends ContentHolder, DefaultedRegistryValue<BlockType>, ComponentLike, StateContainer<BlockState>, DataHolder.Immutable<BlockType>, Taggable<BlockType> {
 
     /**
      * Return the {@link ItemType} that represents this block.

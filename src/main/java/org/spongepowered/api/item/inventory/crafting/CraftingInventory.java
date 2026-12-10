@@ -28,12 +28,13 @@ import org.spongepowered.api.item.inventory.Inventory;
 import org.spongepowered.api.world.server.ServerWorld;
 
 import java.util.Optional;
+import org.spongepowered.api.util.ContentHolder;
 
 /**
  * A CraftingInventory represents the inventory of something that can craft
  * items.
  */
-public interface CraftingInventory extends Inventory {
+public interface CraftingInventory extends ContentHolder, Inventory {
 
     /**
      * Gets the crafting matrix of this CraftingInventory.

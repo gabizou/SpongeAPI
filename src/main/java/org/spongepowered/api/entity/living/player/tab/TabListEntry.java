@@ -32,11 +32,12 @@ import org.spongepowered.api.profile.GameProfile;
 import org.spongepowered.api.util.CopyableBuilder;
 
 import java.util.Optional;
+import org.spongepowered.api.util.ContentHolder;
 
 /**
  * Represents the information attached to an entry in a {@link TabList}.
  */
-public interface TabListEntry {
+public interface TabListEntry extends ContentHolder {
 
     /**
      * Creates a new {@link Builder} to create {@link TabListEntry}s.
@@ -170,7 +171,7 @@ public interface TabListEntry {
      *
      * @see TabListEntry
      */
-    interface Builder extends org.spongepowered.api.util.Builder<TabListEntry, Builder>, CopyableBuilder<TabListEntry, Builder> {
+    interface Builder extends ContentHolder, org.spongepowered.api.util.Builder<TabListEntry, Builder>, CopyableBuilder<TabListEntry, Builder> {
 
         /**
          * Sets the {@link TabList} this entry is owned by.

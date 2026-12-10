@@ -35,23 +35,10 @@ import org.spongepowered.api.world.server.ServerWorld;
 /**
  * The content-specific part of {@link ChunkGenerator}: members whose signatures name
  * Minecraft content, which core cannot reference. Every {@link ChunkGenerator} of an
- * implementation is a {@link ContentChunkGenerator}; use {@link #of(ChunkGenerator)} to reach it.
+ * implementation is a {@link ContentChunkGenerator}, reached with {@link ChunkGenerator#content()}:
+ * {@code ContentChunkGenerator c = x.content();}
  */
 public interface ContentChunkGenerator extends ChunkGenerator {
-
-    /**
-     * Gets the content-specific view of the given {@link ChunkGenerator}.
-     *
-     * @param value The value
-     * @return The value as a {@link ContentChunkGenerator}
-     * @throws UnsupportedOperationException If the implementation has no such view
-     */
-    static ContentChunkGenerator of(final ChunkGenerator value) {
-        if (value instanceof final ContentChunkGenerator content) {
-            return content;
-        }
-        throw new UnsupportedOperationException(value + " has no ContentChunkGenerator view in this implementation");
-    }
 
 
     static ConfigurableChunkGenerator<FlatGeneratorConfig> flat(final FlatGeneratorConfig config) {

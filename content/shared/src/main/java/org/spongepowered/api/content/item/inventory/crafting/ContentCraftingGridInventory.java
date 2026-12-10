@@ -35,23 +35,10 @@ import org.spongepowered.api.world.server.ServerWorld;
 /**
  * The content-specific part of {@link CraftingGridInventory}: members whose signatures name
  * Minecraft content, which core cannot reference. Every {@link CraftingGridInventory} of an
- * implementation is a {@link ContentCraftingGridInventory}; use {@link #of(CraftingGridInventory)} to reach it.
+ * implementation is a {@link ContentCraftingGridInventory}, reached with {@link CraftingGridInventory#content()}:
+ * {@code ContentCraftingGridInventory c = x.content();}
  */
 public interface ContentCraftingGridInventory extends CraftingGridInventory {
-
-    /**
-     * Gets the content-specific view of the given {@link CraftingGridInventory}.
-     *
-     * @param value The value
-     * @return The value as a {@link ContentCraftingGridInventory}
-     * @throws UnsupportedOperationException If the implementation has no such view
-     */
-    static ContentCraftingGridInventory of(final CraftingGridInventory value) {
-        if (value instanceof final ContentCraftingGridInventory content) {
-            return content;
-        }
-        throw new UnsupportedOperationException(value + " has no ContentCraftingGridInventory view in this implementation");
-    }
 
     /**
      * Retrieves the recipe formed by this CraftingGridInventory, if any.

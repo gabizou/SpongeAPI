@@ -37,23 +37,10 @@ import org.spongepowered.api.content.world.weather.WeatherUniverse;
 /**
  * The content-specific part of {@link WorldProperties}: members whose signatures name
  * Minecraft content, which core cannot reference. Every {@link WorldProperties} of an
- * implementation is a {@link ContentWorldProperties}; use {@link #of(WorldProperties)} to reach it.
+ * implementation is a {@link ContentWorldProperties}, reached with {@link WorldProperties#content()}:
+ * {@code ContentWorldProperties c = x.content();}
  */
 public interface ContentWorldProperties extends WorldProperties, WeatherUniverse {
-
-    /**
-     * Gets the content-specific view of the given {@link WorldProperties}.
-     *
-     * @param value The value
-     * @return The value as a {@link ContentWorldProperties}
-     * @throws UnsupportedOperationException If the implementation has no such view
-     */
-    static ContentWorldProperties of(final WorldProperties value) {
-        if (value instanceof final ContentWorldProperties content) {
-            return content;
-        }
-        throw new UnsupportedOperationException(value + " has no ContentWorldProperties view in this implementation");
-    }
 
     /**
      * Gets the default spawn position.

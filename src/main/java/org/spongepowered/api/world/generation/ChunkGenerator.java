@@ -28,6 +28,7 @@ import org.spongepowered.api.Sponge;
 import org.spongepowered.api.world.server.ServerWorld;
 
 import java.util.Objects;
+import org.spongepowered.api.util.ContentHolder;
 
 /**
  * A chunk generator.
@@ -39,5 +40,5 @@ import java.util.Objects;
  * Other chunk generators may be provided by third parties and may be obtained from
  * - {@link ServerWorld#generator()}
  */
-public interface ChunkGenerator {
+public interface ChunkGenerator extends ContentHolder {
 }

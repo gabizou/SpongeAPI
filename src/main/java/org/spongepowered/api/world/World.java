@@ -45,12 +45,13 @@ import java.util.Optional;
 import java.util.function.Predicate;
 import net.kyori.adventure.audience.Audience;
 import net.kyori.adventure.audience.ForwardingAudience;
+import org.spongepowered.api.util.ContentHolder;
 
 /**
  * A loaded Minecraft world.
  */
 @DoNotStore
-public interface World<W extends World<W, L>, L extends Location<W, L>> extends
+public interface World<W extends World<W, L>, L extends Location<W, L>> extends ContentHolder,
     ForwardingAudience,
     WorldLike<W>,
     LocationCreator<W, L>,

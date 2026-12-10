@@ -33,23 +33,10 @@ import org.spongepowered.api.world.server.ServerWorld;
 /**
  * The content-specific part of {@link CraftingInventory}: members whose signatures name
  * Minecraft content, which core cannot reference. Every {@link CraftingInventory} of an
- * implementation is a {@link ContentCraftingInventory}; use {@link #of(CraftingInventory)} to reach it.
+ * implementation is a {@link ContentCraftingInventory}, reached with {@link CraftingInventory#content()}:
+ * {@code ContentCraftingInventory c = x.content();}
  */
 public interface ContentCraftingInventory extends CraftingInventory {
-
-    /**
-     * Gets the content-specific view of the given {@link CraftingInventory}.
-     *
-     * @param value The value
-     * @return The value as a {@link ContentCraftingInventory}
-     * @throws UnsupportedOperationException If the implementation has no such view
-     */
-    static ContentCraftingInventory of(final CraftingInventory value) {
-        if (value instanceof final ContentCraftingInventory content) {
-            return content;
-        }
-        throw new UnsupportedOperationException(value + " has no ContentCraftingInventory view in this implementation");
-    }
 
     /**
      * Retrieves the recipe formed by this CraftingInventory, if any.
@@ -58,7 +45,7 @@ public interface ContentCraftingInventory extends CraftingInventory {
      * @return The recipe or {@link Optional#empty()} if no recipe is formed
      */
     default Optional<CraftingRecipe> recipe(ServerWorld world) {
-        return ContentCraftingGridInventory.of(this.craftingGrid()).recipe(world);
+        return this.craftingGrid().<ContentCraftingGridInventory>content().recipe(world);
     }
 
 

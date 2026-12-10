@@ -36,8 +36,9 @@ import org.spongepowered.api.world.volume.block.entity.BlockEntityVolume;
 import org.spongepowered.math.vector.Vector3i;
 
 import java.util.Objects;
+import org.spongepowered.api.util.ContentHolder;
 
-public interface Region<R extends Region<R>> extends
+public interface Region<R extends Region<R>> extends ContentHolder,
     EnvironmentalVolume,
     SignalAwareVolume,
     BiomeVolume.Streamable<R>,

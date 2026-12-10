@@ -58,24 +58,11 @@ import org.spongepowered.api.content.world.weather.WeatherUniverse;
 /**
  * The content-specific part of {@link ServerWorld}: members whose signatures name
  * Minecraft content, which core cannot reference. Every {@link ServerWorld} of an
- * implementation is a {@link ContentServerWorld}; use {@link #of(ServerWorld)} to reach it.
+ * implementation is a {@link ContentServerWorld}, reached with {@link ServerWorld#content()}:
+ * {@code ContentServerWorld c = x.content();}
  */
 public interface ContentServerWorld extends ServerWorld, ContentWorld<ServerWorld, ServerLocation>,
     WeatherUniverse.Mutable {
-
-    /**
-     * Gets the content-specific view of the given {@link ServerWorld}.
-     *
-     * @param value The value
-     * @return The value as a {@link ContentServerWorld}
-     * @throws UnsupportedOperationException If the implementation has no such view
-     */
-    static ContentServerWorld of(final ServerWorld value) {
-        if (value instanceof final ContentServerWorld content) {
-            return content;
-        }
-        throw new UnsupportedOperationException(value + " has no ContentServerWorld view in this implementation");
-    }
 
     /**
      * Gets all {@code Raid}s occuring in this {@link ServerWorld}.

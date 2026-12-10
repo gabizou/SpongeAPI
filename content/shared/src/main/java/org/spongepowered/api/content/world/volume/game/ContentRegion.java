@@ -41,24 +41,10 @@ import org.spongepowered.math.vector.Vector3i;
 /**
  * The content-specific part of {@link Region}: members whose signatures name
  * Minecraft content, which core cannot reference. Every {@link Region} of an
- * implementation is a {@link ContentRegion}; use {@link #of(Region)} to reach it.
+ * implementation is a {@link ContentRegion}, reached with {@link Region#content()}:
+ * {@code ContentRegion c = x.content();}
  */
 public interface ContentRegion<R extends Region<R>> extends Region<R> {
-
-    /**
-     * Gets the content-specific view of the given {@link Region}.
-     *
-     * @param value The value
-     * @return The value as a {@link ContentRegion}
-     * @throws UnsupportedOperationException If the implementation has no such view
-     */
-    @SuppressWarnings("unchecked")
-    static <R extends Region<R>> ContentRegion<R> of(final Region<R> value) {
-        if (value instanceof final ContentRegion<?> content) {
-            return (ContentRegion<R>) content;
-        }
-        throw new UnsupportedOperationException(value + " has no ContentRegion view in this implementation");
-    }
 
     /**
      * Gets the {@code WorldBorder} for this {@link Region}.

@@ -59,6 +59,7 @@ import java.util.UUID;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
 import java.util.function.UnaryOperator;
+import org.spongepowered.api.util.ContentHolder;
 
 /**
  * An entity is a Minecraft entity.
@@ -77,7 +78,7 @@ import java.util.function.UnaryOperator;
  * <p>Blocks and items (when they are in inventories) are not entities.</p>
  */
 @DoNotStore
-public interface Entity extends Identifiable, HoverEventSource<HoverEvent.ShowEntity>, Locatable, EntityProjectileSource, Sound.Emitter,
+public interface Entity extends ContentHolder, Identifiable, HoverEventSource<HoverEvent.ShowEntity>, Locatable, EntityProjectileSource, Sound.Emitter,
         SerializableDataHolder.Mutable, RandomProvider, TeamMember {
 
     /**

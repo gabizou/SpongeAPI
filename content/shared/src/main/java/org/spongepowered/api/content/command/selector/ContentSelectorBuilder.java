@@ -47,23 +47,10 @@ import org.spongepowered.math.vector.Vector3d;
 /**
  * The content-specific part of {@link Selector.Builder}: members whose signatures name
  * Minecraft content, which core cannot reference. Every {@link Selector.Builder} of an
- * implementation is a {@link ContentSelectorBuilder}; use {@link #of(Selector.Builder)} to reach it.
+ * implementation is a {@link ContentSelectorBuilder}, reached with {@link Selector.Builder#content()}:
+ * {@code ContentSelectorBuilder c = x.content();}
  */
 public interface ContentSelectorBuilder extends Selector.Builder {
-
-    /**
-     * Gets the content-specific view of the given {@link Selector.Builder}.
-     *
-     * @param value The value
-     * @return The value as a {@link ContentSelectorBuilder}
-     * @throws UnsupportedOperationException If the implementation has no such view
-     */
-    static ContentSelectorBuilder of(final Selector.Builder value) {
-        if (value instanceof final ContentSelectorBuilder content) {
-            return content;
-        }
-        throw new UnsupportedOperationException(value + " has no ContentSelectorBuilder view in this implementation");
-    }
 
     /**
      * Adds a {@code Team} constraint to the selector, requiring that

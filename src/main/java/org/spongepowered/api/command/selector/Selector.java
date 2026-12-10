@@ -38,6 +38,7 @@ import org.spongepowered.math.vector.Vector3d;
 import java.util.Collection;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
+import org.spongepowered.api.util.ContentHolder;
 
 /**
  * Allows for the selection of {@link Entity entities} in a world based on given
@@ -118,7 +119,7 @@ public interface Selector {
     /**
      * Creates a {@link Selector} based on the provided criteria.
      */
-    interface Builder extends org.spongepowered.api.util.Builder<Selector, Builder> {
+    interface Builder extends ContentHolder, org.spongepowered.api.util.Builder<Selector, Builder> {
 
         /**
          * Applies the defaults associated with a given {@link SelectorType}

@@ -50,8 +50,9 @@ import org.spongepowered.plugin.PluginContainer;
 import java.time.Instant;
 import java.util.Collection;
 import java.util.Optional;
+import org.spongepowered.api.util.ContentHolder;
 
-public interface ServerPlayer extends Player, Subject {
+public interface ServerPlayer extends ContentHolder, Player, Subject {
 
     @Override
     ServerWorld world();

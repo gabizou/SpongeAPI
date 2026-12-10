@@ -62,23 +62,10 @@ import org.spongepowered.api.content.effect.Viewer;
 /**
  * The content-specific part of {@link ServerPlayer}: members whose signatures name
  * Minecraft content, which core cannot reference. Every {@link ServerPlayer} of an
- * implementation is a {@link ContentServerPlayer}; use {@link #of(ServerPlayer)} to reach it.
+ * implementation is a {@link ContentServerPlayer}, reached with {@link ServerPlayer#content()}:
+ * {@code ContentServerPlayer c = x.content();}
  */
 public interface ContentServerPlayer extends ServerPlayer, Viewer {
-
-    /**
-     * Gets the content-specific view of the given {@link ServerPlayer}.
-     *
-     * @param value The value
-     * @return The value as a {@link ContentServerPlayer}
-     * @throws UnsupportedOperationException If the implementation has no such view
-     */
-    static ContentServerPlayer of(final ServerPlayer value) {
-        if (value instanceof final ContentServerPlayer content) {
-            return content;
-        }
-        throw new UnsupportedOperationException(value + " has no ContentServerPlayer view in this implementation");
-    }
 
     /**
      * Gets the {@code Scoreboard} displayed to the player.

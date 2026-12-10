@@ -50,11 +50,12 @@ import java.util.Collection;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.stream.Stream;
+import org.spongepowered.api.util.ContentHolder;
 
 /**
  * Represents a typical Minecraft Server.
  */
-public interface Server extends ForwardingAudience, Engine, LocaleSource {
+public interface Server extends ContentHolder, ForwardingAudience, Engine, LocaleSource {
 
     /**
      * Gets the {@link WorldManager}.

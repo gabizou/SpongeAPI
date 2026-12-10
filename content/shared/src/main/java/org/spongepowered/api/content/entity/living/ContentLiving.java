@@ -41,23 +41,9 @@ import org.spongepowered.api.content.entity.attribute.AttributeHolder;
 /**
  * The content-specific part of {@link Living}: members whose signatures name
  * Minecraft content, which core cannot reference. Every {@link Living} of an
- * implementation is a {@link ContentLiving}; use {@link #of(Living)} to reach it.
+ * implementation is a {@link ContentLiving}, reached with {@link Living#content()}:
+ * {@code ContentLiving c = x.content();}
  */
 public interface ContentLiving extends Living, AttributeHolder {
-
-    /**
-     * Gets the content-specific view of the given {@link Living}.
-     *
-     * @param value The value
-     * @return The value as a {@link ContentLiving}
-     * @throws UnsupportedOperationException If the implementation has no such view
-     */
-    static ContentLiving of(final Living value) {
-        if (value instanceof final ContentLiving content) {
-            return content;
-        }
-        throw new UnsupportedOperationException(value + " has no ContentLiving view in this implementation");
-    }
-
 
 }

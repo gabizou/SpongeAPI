@@ -53,7 +53,8 @@ import org.spongepowered.api.content.effect.Viewer;
 /**
  * The content-specific part of {@link World}: members whose signatures name
  * Minecraft content, which core cannot reference. Every {@link World} of an
- * implementation is a {@link ContentWorld}; use {@link #of(World)} to reach it.
+ * implementation is a {@link ContentWorld}, reached with {@link World#content()}:
+ * {@code ContentWorld c = x.content();}
  */
 public interface ContentWorld<W extends World<W, L>, L extends Location<W, L>> extends World<W, L>,
     WeatherUniverse, ForwardingViewer {
@@ -63,22 +64,6 @@ public interface ContentWorld<W extends World<W, L>, L extends Location<W, L>> e
     @SuppressWarnings("unchecked")
     default Iterable<? extends Viewer> audiences() {
         return (Iterable<? extends Viewer>) (Iterable<?>) this.players();
-    }
-
-
-    /**
-     * Gets the content-specific view of the given {@link World}.
-     *
-     * @param value The value
-     * @return The value as a {@link ContentWorld}
-     * @throws UnsupportedOperationException If the implementation has no such view
-     */
-    @SuppressWarnings("unchecked")
-    static <W extends World<W, L>, L extends Location<W, L>> ContentWorld<W, L> of(final World<W, L> value) {
-        if (value instanceof final ContentWorld<?, ?> content) {
-            return (ContentWorld<W, L>) content;
-        }
-        throw new UnsupportedOperationException(value + " has no ContentWorld view in this implementation");
     }
 
 

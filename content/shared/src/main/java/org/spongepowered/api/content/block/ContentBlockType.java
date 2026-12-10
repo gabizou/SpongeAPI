@@ -38,23 +38,10 @@ import org.spongepowered.api.tag.Taggable;
 /**
  * The content-specific part of {@link BlockType}: members whose signatures name
  * Minecraft content, which core cannot reference. Every {@link BlockType} of an
- * implementation is a {@link ContentBlockType}; use {@link #of(BlockType)} to reach it.
+ * implementation is a {@link ContentBlockType}, reached with {@link BlockType#content()}:
+ * {@code ContentBlockType c = x.content();}
  */
 public interface ContentBlockType extends BlockType {
-
-    /**
-     * Gets the content-specific view of the given {@link BlockType}.
-     *
-     * @param value The value
-     * @return The value as a {@link ContentBlockType}
-     * @throws UnsupportedOperationException If the implementation has no such view
-     */
-    static ContentBlockType of(final BlockType value) {
-        if (value instanceof final ContentBlockType content) {
-            return content;
-        }
-        throw new UnsupportedOperationException(value + " has no ContentBlockType view in this implementation");
-    }
 
     /**
      * Gets the {@code BlockSoundGroup} for this block.

@@ -65,23 +65,10 @@ import org.spongepowered.api.content.world.server.storage.ContentServerWorldProp
 /**
  * The content-specific part of {@link Entity}: members whose signatures name
  * Minecraft content, which core cannot reference. Every {@link Entity} of an
- * implementation is a {@link ContentEntity}; use {@link #of(Entity)} to reach it.
+ * implementation is a {@link ContentEntity}, reached with {@link Entity#content()}:
+ * {@code ContentEntity c = x.content();}
  */
 public interface ContentEntity extends Entity {
-
-    /**
-     * Gets the content-specific view of the given {@link Entity}.
-     *
-     * @param value The value
-     * @return The value as a {@link ContentEntity}
-     * @throws UnsupportedOperationException If the implementation has no such view
-     */
-    static ContentEntity of(final Entity value) {
-        if (value instanceof final ContentEntity content) {
-            return content;
-        }
-        throw new UnsupportedOperationException(value + " has no ContentEntity view in this implementation");
-    }
 
     /**
      * Damages this {@link Entity} with the given {@code DamageSource}.
@@ -114,7 +101,7 @@ public interface ContentEntity extends Entity {
      */
     default boolean transferToWorld(final ServerWorld world) {
         Objects.requireNonNull(world, "World cannot be null");
-        return this.transferToWorld(world, ContentServerWorldProperties.of(world.properties()).spawnPosition().toDouble());
+        return this.transferToWorld(world, world.properties().<ContentServerWorldProperties>content().spawnPosition().toDouble());
     }
 
 

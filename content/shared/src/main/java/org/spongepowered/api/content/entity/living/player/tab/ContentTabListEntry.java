@@ -37,23 +37,10 @@ import org.spongepowered.api.util.CopyableBuilder;
 /**
  * The content-specific part of {@link TabListEntry}: members whose signatures name
  * Minecraft content, which core cannot reference. Every {@link TabListEntry} of an
- * implementation is a {@link ContentTabListEntry}; use {@link #of(TabListEntry)} to reach it.
+ * implementation is a {@link ContentTabListEntry}, reached with {@link TabListEntry#content()}:
+ * {@code ContentTabListEntry c = x.content();}
  */
 public interface ContentTabListEntry extends TabListEntry {
-
-    /**
-     * Gets the content-specific view of the given {@link TabListEntry}.
-     *
-     * @param value The value
-     * @return The value as a {@link ContentTabListEntry}
-     * @throws UnsupportedOperationException If the implementation has no such view
-     */
-    static ContentTabListEntry of(final TabListEntry value) {
-        if (value instanceof final ContentTabListEntry content) {
-            return content;
-        }
-        throw new UnsupportedOperationException(value + " has no ContentTabListEntry view in this implementation");
-    }
 
     /**
      * Gets the {@code GameMode} this entry is in.

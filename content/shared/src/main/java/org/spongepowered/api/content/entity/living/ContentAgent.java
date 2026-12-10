@@ -39,23 +39,10 @@ import org.spongepowered.api.item.inventory.ArmorEquipable;
 /**
  * The content-specific part of {@link Agent}: members whose signatures name
  * Minecraft content, which core cannot reference. Every {@link Agent} of an
- * implementation is a {@link ContentAgent}; use {@link #of(Agent)} to reach it.
+ * implementation is a {@link ContentAgent}, reached with {@link Agent#content()}:
+ * {@code ContentAgent c = x.content();}
  */
 public interface ContentAgent extends Agent {
-
-    /**
-     * Gets the content-specific view of the given {@link Agent}.
-     *
-     * @param value The value
-     * @return The value as a {@link ContentAgent}
-     * @throws UnsupportedOperationException If the implementation has no such view
-     */
-    static ContentAgent of(final Agent value) {
-        if (value instanceof final ContentAgent content) {
-            return content;
-        }
-        throw new UnsupportedOperationException(value + " has no ContentAgent view in this implementation");
-    }
 
     /**
      * Gets a {@code GoalExecutor} based on the {@code GoalExecutorType}.

@@ -60,24 +60,11 @@ import org.spongepowered.api.content.world.gamerule.GameRuleHolder;
 /**
  * The content-specific part of {@link ServerWorldProperties}: members whose signatures name
  * Minecraft content, which core cannot reference. Every {@link ServerWorldProperties} of an
- * implementation is a {@link ContentServerWorldProperties}; use {@link #of(ServerWorldProperties)} to reach it.
+ * implementation is a {@link ContentServerWorldProperties}, reached with {@link ServerWorldProperties#content()}:
+ * {@code ContentServerWorldProperties c = x.content();}
  */
 public interface ContentServerWorldProperties extends ServerWorldProperties, ContentWorldProperties,
     WeatherUniverse.Mutable, GameRuleHolder {
-
-    /**
-     * Gets the content-specific view of the given {@link ServerWorldProperties}.
-     *
-     * @param value The value
-     * @return The value as a {@link ContentServerWorldProperties}
-     * @throws UnsupportedOperationException If the implementation has no such view
-     */
-    static ContentServerWorldProperties of(final ServerWorldProperties value) {
-        if (value instanceof final ContentServerWorldProperties content) {
-            return content;
-        }
-        throw new UnsupportedOperationException(value + " has no ContentServerWorldProperties view in this implementation");
-    }
 
     /**
      * Gets the saved {@code WorldBorder} for this world.

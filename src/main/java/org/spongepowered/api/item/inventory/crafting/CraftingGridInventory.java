@@ -29,12 +29,13 @@ import org.spongepowered.api.item.inventory.type.GridInventory;
 import org.spongepowered.api.world.server.ServerWorld;
 
 import java.util.Optional;
+import org.spongepowered.api.util.ContentHolder;
 
 /**
  * A CraftingGridInventory represents the inventory of something that can craft
  * items. This is excluding the Result slot.
  */
-public interface CraftingGridInventory extends Inventory {
+public interface CraftingGridInventory extends ContentHolder, Inventory {
     /**
      * Returns this inventory as a grid.
      *

@@ -32,28 +32,16 @@ import org.spongepowered.api.content.entity.living.player.gamemode.GameMode;
 import org.spongepowered.api.entity.living.player.Player;
 import org.spongepowered.api.entity.living.player.tab.TabListEntry;
 import org.spongepowered.api.profile.GameProfile;
+import org.spongepowered.api.util.ContentHolder;
 import org.spongepowered.api.util.CopyableBuilder;
 
 /**
  * The content-specific part of {@link TabListEntry.Builder}: members whose signatures name
  * Minecraft content, which core cannot reference. Every {@link TabListEntry.Builder} of an
- * implementation is a {@link ContentTabListEntryBuilder}; use {@link #of(TabListEntry.Builder)} to reach it.
+ * implementation is a {@link ContentTabListEntryBuilder}, reached with {@link TabListEntry.Builder#content()}:
+ * {@code ContentTabListEntryBuilder c = x.content();}
  */
 public interface ContentTabListEntryBuilder extends TabListEntry.Builder {
-
-    /**
-     * Gets the content-specific view of the given {@link TabListEntry.Builder}.
-     *
-     * @param value The value
-     * @return The value as a {@link ContentTabListEntryBuilder}
-     * @throws UnsupportedOperationException If the implementation has no such view
-     */
-    static ContentTabListEntryBuilder of(final TabListEntry.Builder value) {
-        if (value instanceof final ContentTabListEntryBuilder content) {
-            return content;
-        }
-        throw new UnsupportedOperationException(value + " has no ContentTabListEntryBuilder view in this implementation");
-    }
 
     /**
      * Sets the gamemode for entries created by this builder.
