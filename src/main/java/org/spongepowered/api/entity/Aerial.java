@@ -30,7 +30,7 @@ import org.spongepowered.api.data.value.Value;
 /**
  * Represents an {@link Entity} which can fly.
  *
- * @contentType
+ * @contentInherited
  */
 public interface Aerial extends Entity {
 

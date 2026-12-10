@@ -51,7 +51,7 @@ import java.util.UUID;
 import java.util.stream.Stream;
 
 /**
- * @contentType
+ * @contentType ContentServerWorld
  */
 public interface ServerWorld extends World<ServerWorld, ServerLocation>, Identifiable, InteractableVolume,
         ServerLocationCreator {

@@ -29,7 +29,7 @@ import org.spongepowered.api.entity.Entity;
 /**
  * An abstract representation of a Vehicle.
  *
- * @contentType
+ * @contentInherited
  */
 public interface Vehicle extends Entity {
 

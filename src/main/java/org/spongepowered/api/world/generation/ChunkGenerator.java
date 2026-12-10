@@ -40,7 +40,7 @@ import org.spongepowered.api.util.ContentHolder;
  * Other chunk generators may be provided by third parties and may be obtained from
  * - {@link ServerWorld#generator()}
  *
- * @contentType
+ * @contentType ContentChunkGenerator
  */
 public interface ChunkGenerator extends ContentHolder {
 }

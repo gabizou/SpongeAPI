@@ -34,7 +34,7 @@ import java.util.Optional;
 /**
  * Represents an abstract projectile.
  *
- * @contentType
+ * @contentInherited
  */
 public interface Projectile extends Entity {
 

@@ -30,7 +30,7 @@ import org.spongepowered.api.data.value.Value;
 import java.util.Optional;
 
 /**
- * @contentType
+ * @contentInherited
  */
 public interface Attackable extends Entity {
 

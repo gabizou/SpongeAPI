@@ -42,7 +42,7 @@ import org.spongepowered.math.vector.Vector3i;
 import java.util.Objects;
 
 /**
- * @contentType
+ * @contentInherited
  */
 public interface WorldLike<P extends WorldLike<P>> extends
     Region<P>,

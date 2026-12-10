@@ -44,7 +44,7 @@ import java.util.Optional;
  * under water, custom names, hold {@code Attribute}s, and become invisible.</p>
  *
  * @contentKey potionEffects() POTION_EFFECTS
- * @contentType
+ * @contentType ContentLiving
  */
 public interface Living extends Entity, Attackable {
 

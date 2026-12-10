@@ -30,7 +30,7 @@ import org.spongepowered.api.Server;
 /**
  * Represents a {@link Server} which is used in a SinglePlayer game instance.
  *
- * @contentType
+ * @contentInherited
  */
 public interface LocalServer extends Server {
 

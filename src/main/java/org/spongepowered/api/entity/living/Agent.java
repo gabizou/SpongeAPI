@@ -37,7 +37,7 @@ import java.util.Optional;
  * An Agent represents a {@link Living} that has AI. In the future Sponge will
  * allow for custom AIs, but for now vanilla behavior can only be disabled.
  *
- * @contentType
+ * @contentType ContentAgent
  */
 public interface Agent extends Living, Leashable, Targeting, ArmorEquipable {
 

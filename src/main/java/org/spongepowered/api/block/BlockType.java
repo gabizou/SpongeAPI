@@ -43,7 +43,7 @@ import org.spongepowered.api.util.ContentHolder;
  * data, such as inventory contents, are considered data, which is provided
  * via {@link BlockEntity}.</p>
  *
- * @contentType
+ * @contentType ContentBlockType
  */
 public interface BlockType extends ContentHolder, DefaultedRegistryValue<BlockType>, ComponentLike, StateContainer<BlockState>, DataHolder.Immutable<BlockType>, Taggable<BlockType> {
 

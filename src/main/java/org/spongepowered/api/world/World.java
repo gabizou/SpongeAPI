@@ -50,7 +50,7 @@ import org.spongepowered.api.util.ContentHolder;
 /**
  * A loaded Minecraft world.
  *
- * @contentType
+ * @contentType ContentWorld
  */
 @DoNotStore
 public interface World<W extends World<W, L>, L extends Location<W, L>> extends ContentHolder,

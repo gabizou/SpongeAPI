@@ -35,7 +35,7 @@ import org.spongepowered.api.util.ContentHolder;
  * A CraftingGridInventory represents the inventory of something that can craft
  * items. This is excluding the Result slot.
  *
- * @contentType
+ * @contentType ContentCraftingGridInventory
  */
 public interface CraftingGridInventory extends ContentHolder, Inventory {
     /**

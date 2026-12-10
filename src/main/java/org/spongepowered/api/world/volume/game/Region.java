@@ -39,7 +39,7 @@ import java.util.Objects;
 import org.spongepowered.api.util.ContentHolder;
 
 /**
- * @contentType
+ * @contentType ContentRegion
  */
 public interface Region<R extends Region<R>> extends ContentHolder,
     EnvironmentalVolume,

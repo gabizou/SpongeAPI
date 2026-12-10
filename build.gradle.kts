@@ -225,12 +225,23 @@ tasks {
                     links("https://jd.advntr.dev/$it/${libs.versions.adventure.get()}/")
                 }
                 addBooleanOption("quiet", true)
-                taglets("org.spongepowered.javadoc.taglet.ContentTypeTaglet",
-                    "org.spongepowered.javadoc.taglet.ContentKeyTaglet")
+                taglets(
+                    "org.spongepowered.javadoc.taglet.ContentTypeTaglet",
+                    "org.spongepowered.javadoc.taglet.ContentInheritedTaglet",
+                    "org.spongepowered.javadoc.taglet.ContentKeyTaglet"
+                )
                 tagletPath(*taglet.files.toTypedArray())
+                val contentVersions = rootProject.subprojects.map { it.path }
+                    .filter { it.startsWith(":content:minecraft-") }.map { it.removePrefix(":content:minecraft-") }.sorted()
+                jFlags(
+                    "-Dsponge.content.versions=${contentVersions.joinToString(",")}",
+                    "-Dsponge.content.javadocUrl=${providers.gradleProperty("javadocPublishRoot").get()}sponge-content-mc{mc}/${project.version}/",
+                    "-Dsponge.content.coordinate=org.spongepowered:sponge-content-mc<mc>:${project.version}",
+                    "-Dsponge.content.manifests=${rootProject.project(":content:minecraft-26.4").layout.buildDirectory.dir("content-manifest").get().asFile}"
+                )
             }
         }
-        dependsOn(taglet)
+        dependsOn(taglet, ":content:minecraft-26.4:contentManifest")
     }
 
     withType(JavaCompile::class).configureEach {

@@ -49,7 +49,7 @@ import java.util.UUID;
 import java.util.function.Consumer;
 
 /**
- * @contentType
+ * @contentType ContentServerWorldProperties
  */
 public interface ServerWorldProperties extends WorldProperties, Nameable, Identifiable, ResourceKeyed {
 

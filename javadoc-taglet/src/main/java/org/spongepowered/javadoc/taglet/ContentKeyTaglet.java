@@ -41,9 +41,9 @@ import javax.lang.model.element.TypeElement;
 
 /**
  * {@code @contentKey member() KEY} on a core type says that the member was removed from core and its data is the
- * content key {@code KEY}, in {@code ContentKeys} or the version's {@code MinecraftKeys}. Renders a "Moved to content
- * keys" section linking each key, and marking a key a supported version lacks. In a run without the content sources
- * it renders nothing. Subtypes see these keys through {@link ContentTypeTaglet}.
+ * content key {@code KEY}. Renders a "Moved to content keys" section: the key links to its field when the content
+ * sources are in the run, and to the newest supported version's published javadoc in core's own run. A key a
+ * supported version lacks is marked. Subtypes see these keys through {@link ContentInheritedTaglet}.
  */
 public final class ContentKeyTaglet implements Taglet {
 
@@ -76,7 +76,7 @@ public final class ContentKeyTaglet implements Taglet {
         for (final DocTree tag : tags) {
             final String[] parts = ((UnknownBlockTagTree) tag).getContent().stream().map(Object::toString)
                 .collect(Collectors.joining()).trim().split(" +");
-            if (parts.length >= 2 && support.keyHolder(parts[1]) != null) {
+            if (parts.length >= 2) {
                 moved.put(parts[0], parts[1]);
             }
         }

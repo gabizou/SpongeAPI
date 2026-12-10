@@ -42,25 +42,33 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 import javax.lang.model.element.Element;
+import javax.lang.model.element.ElementKind;
+import javax.lang.model.element.ExecutableElement;
+import javax.lang.model.element.Modifier;
 import javax.lang.model.element.TypeElement;
 import javax.lang.model.type.DeclaredType;
 import javax.lang.model.type.TypeMirror;
 import javax.lang.model.util.ElementFilter;
 
 /**
- * What both content taglets know about the documented types: which Content* type extends which core type, the data
- * the build has about each supported Minecraft version, and the links between them.
+ * What the content taglets share. A core type names its content companion in its own javadoc,
+ * {@code @contentType ContentEntity}; the companion lives in the content package that mirrors the core package
+ * ({@code org.spongepowered.api.entity} to {@code org.spongepowered.api.content.entity}).
  *
- * <p>System properties on the javadoc JVM (set by Gradle): {@code sponge.content.versions} (comma-separated),
- * {@code sponge.content.current}, {@code sponge.content.javadocUrl} ({@code {mc}} placeholder),
- * {@code sponge.content.coordinate} and {@code sponge.content.manifests}, a directory with one
- * {@code <version>.txt} per version listing that version's content types ({@code a.b.Type}) and key fields
- * ({@code ContentKeys#NAME}, {@code MinecraftKeys#NAME}). Without manifests every version is assumed to have
- * everything.</p>
+ * <p>With the content sources in the run, the name is resolved among the documented types and must resolve, be
+ * unique and extend the tagged type directly: otherwise rendering throws, which fails the javadoc run. Without them
+ * (core's own javadoc) the name is printed as plain text, with links into the published javadoc of each version.</p>
+ *
+ * <p>System properties on the javadoc JVM (set by Gradle): {@code sponge.content.versions} (comma-separated, sorted),
+ * {@code sponge.content.current} (empty in core's run), {@code sponge.content.javadocUrl} ({@code {mc}} placeholder),
+ * {@code sponge.content.coordinate} and {@code sponge.content.manifests}, a directory with one {@code <version>.txt}
+ * per version listing its content types ({@code a.b.Type}) and key fields ({@code ContentKeys#NAME}). Without
+ * manifests every version is assumed to have everything.</p>
  */
 final class ContentSupport {
 
-    static final String CONTENT_PACKAGE = "org.spongepowered.api.content.";
+    static final String API_PACKAGE = "org.spongepowered.api";
+    static final String CONTENT_PACKAGE = API_PACKAGE + ".content.";
     private static final String[] KEY_HOLDERS = {CONTENT_PACKAGE + "data.ContentKeys", CONTENT_PACKAGE + "data.MinecraftKeys"};
 
     private static ContentSupport instance;
@@ -70,12 +78,13 @@ final class ContentSupport {
     final String current = System.getProperty("sponge.content.current", "");
     final String coordinate = System.getProperty("sponge.content.coordinate", "");
     final String javadocUrl = System.getProperty("sponge.content.javadocUrl", "");
-    final List<String> otherVersions = List.of(System.getProperty("sponge.content.versions", "").split(",")).stream()
-        .map(String::trim).filter(v -> !v.isEmpty() && !v.equals(this.current)).toList();
+    final List<String> versions = split(System.getProperty("sponge.content.versions", ""));
+    /** The versions to cross-link: the others in a version's run, all of them in core's. */
+    final List<String> otherVersions = this.versions.stream().filter(v -> !v.equals(this.current)).toList();
     private final String manifestDir = System.getProperty("sponge.content.manifests", "");
     private final Map<String, Set<String>> manifests = new HashMap<>();
-    /** Core type's qualified name to the documented Content* type that directly extends it. */
-    private final Map<String, TypeElement> companions = new HashMap<>();
+    private final Map<String, TypeElement> resolved = new HashMap<>();
+    private Boolean present;
 
     static synchronized ContentSupport of(final DocletEnvironment env) {
         if (instanceEnv != env) {
@@ -87,21 +96,85 @@ final class ContentSupport {
 
     private ContentSupport(final DocletEnvironment env) {
         this.env = env;
-        for (final TypeElement type : ElementFilter.typesIn(env.getIncludedElements())) {
-            if (!type.getSimpleName().toString().startsWith("Content")) {
-                continue;
-            }
-            for (final TypeMirror parent : type.getInterfaces()) {
-                final Element core = ((DeclaredType) parent).asElement();
-                if (!core.getSimpleName().toString().startsWith("Content")) {
-                    this.companions.putIfAbsent(((TypeElement) core).getQualifiedName().toString(), type);
-                }
-            }
-        }
     }
 
-    TypeElement companionOf(final TypeElement core) {
-        return this.companions.get(core.getQualifiedName().toString());
+    private static List<String> split(final String value) {
+        return List.of(value.split(",")).stream().map(String::trim).filter(v -> !v.isEmpty()).toList();
+    }
+
+    static String escape(final String text) {
+        return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;");
+    }
+
+    /** Are the content sources part of this run? Core's own javadoc has none. */
+    boolean contentPresent() {
+        if (this.present == null) {
+            this.present = ElementFilter.typesIn(this.env.getIncludedElements()).stream()
+                .anyMatch(t -> t.getQualifiedName().toString().startsWith(CONTENT_PACKAGE));
+        }
+        return this.present;
+    }
+
+    /** The companion named by {@code @contentType} in {@code core}'s doc comment, or null if it has no such tag. */
+    String declaredCompanion(final TypeElement core) {
+        final DocCommentTree comment = this.env.getDocTrees().getDocCommentTree(core);
+        if (comment == null) {
+            return null;
+        }
+        for (final DocTree tag : comment.getBlockTags()) {
+            if (tag instanceof UnknownBlockTagTree unknown && unknown.getTagName().equals("contentType")) {
+                final String text = unknown.getContent().stream().map(Object::toString).collect(Collectors.joining()).trim();
+                if (text.isEmpty() || text.contains(" ")) {
+                    throw new IllegalStateException("@contentType on " + core.getQualifiedName()
+                        + " takes the simple name of its content companion, for example '@contentType ContentEntity', not '" + text + "'");
+                }
+                return text;
+            }
+        }
+        return null;
+    }
+
+    /** The content package that mirrors {@code core}'s package. */
+    String contentPackage(final TypeElement core) {
+        final String pkg = this.env.getElementUtils().getPackageOf(core).getQualifiedName().toString();
+        return pkg.equals(API_PACKAGE) ? CONTENT_PACKAGE.substring(0, CONTENT_PACKAGE.length() - 1)
+            : CONTENT_PACKAGE + pkg.substring(API_PACKAGE.length() + 1);
+    }
+
+    /** The documented companion {@code core} names. Throws unless it resolves, is unique and extends {@code core} directly. */
+    TypeElement resolve(final TypeElement core) {
+        final String name = this.declaredCompanion(core);
+        if (name == null) {
+            return null;
+        }
+        final TypeElement known = this.resolved.get(core.getQualifiedName().toString());
+        if (known != null) {
+            return known;
+        }
+        final String where = "@contentType " + name + " on " + core.getQualifiedName() + ": ";
+        final List<TypeElement> found = ElementFilter.typesIn(this.env.getIncludedElements()).stream()
+            .filter(t -> t.getQualifiedName().toString().startsWith(CONTENT_PACKAGE) && t.getSimpleName().contentEquals(name)
+                && t.getEnclosingElement().getKind() == ElementKind.PACKAGE)
+            .toList();
+        if (found.isEmpty()) {
+            throw new IllegalStateException(where + "no documented content type has that name");
+        }
+        if (found.size() > 1) {
+            throw new IllegalStateException(where + "ambiguous, " + found.stream().map(t -> t.getQualifiedName().toString())
+                .collect(Collectors.joining(", ")));
+        }
+        final TypeElement companion = found.get(0);
+        if (companion.getInterfaces().stream().noneMatch(t -> ((DeclaredType) t).asElement().equals(core))) {
+            throw new IllegalStateException(where + companion.getQualifiedName() + " does not directly extend " + core.getQualifiedName());
+        }
+        final String expected = this.contentPackage(core);
+        final String actual = this.env.getElementUtils().getPackageOf(companion).getQualifiedName().toString();
+        if (!actual.equals(expected)) {
+            throw new IllegalStateException(where + companion.getQualifiedName() + " is not in " + expected
+                + ", where core's own javadoc links the companion");
+        }
+        this.resolved.put(core.getQualifiedName().toString(), companion);
+        return companion;
     }
 
     /** The documented interfaces {@code type} extends, nearest first, content types left out. */
@@ -121,7 +194,7 @@ final class ContentSupport {
         return out;
     }
 
-    /** {@code @contentKey member() KEY} tags in the type's own doc comment whose key is documented, in order. */
+    /** {@code @contentKey member() KEY} tags in the type's own doc comment, in order. */
     Map<String, String> keyTags(final TypeElement type) {
         final Map<String, String> out = new LinkedHashMap<>();
         final DocCommentTree comment = this.env.getDocTrees().getDocCommentTree(type);
@@ -132,7 +205,7 @@ final class ContentSupport {
             if (tag instanceof UnknownBlockTagTree unknown && unknown.getTagName().equals("contentKey")) {
                 final String[] parts = unknown.getContent().stream().map(Object::toString).collect(Collectors.joining())
                     .trim().split(" +");
-                if (parts.length >= 2 && this.keyHolder(parts[1]) != null) { // none in a core-only run
+                if (parts.length >= 2) {
                     out.put(parts[0], parts[1]);
                 }
             }
@@ -180,35 +253,87 @@ final class ContentSupport {
         });
     }
 
-    /** The "Other Minecraft versions" list for a companion: a link where that version has the type, a note where not. */
-    String versionList(final TypeElement companion) {
+    private String published(final String version) {
+        return this.javadocUrl.replace("{mc}", version);
+    }
+
+    /** A list of the type's page in other versions' published javadoc; a note where a version lacks it. */
+    String versionList(final String qualifiedName, final String label) {
         if (this.javadocUrl.isEmpty() || this.otherVersions.isEmpty()) {
             return "";
         }
-        final String name = companion.getQualifiedName().toString();
-        final StringBuilder out = new StringBuilder("<details><summary>Other Minecraft versions</summary><ul>");
+        final String page = qualifiedName.replace('.', '/') + ".html";
+        final String simple = qualifiedName.substring(qualifiedName.lastIndexOf('.') + 1);
+        final StringBuilder out = new StringBuilder("<details><summary>").append(label).append("</summary><ul>");
         for (final String version : this.otherVersions) {
-            if (this.versionHasType(version, name)) {
-                out.append("<li><a href=\"").append(this.javadocUrl.replace("{mc}", version)).append(this.page(companion))
-                    .append("\">Minecraft ").append(version).append("</a></li>");
+            if (this.versionHasType(version, qualifiedName)) {
+                out.append("<li><a href=\"").append(this.published(version)).append(page).append("\">Minecraft ")
+                    .append(version).append("</a></li>");
             } else {
-                out.append("<li>Minecraft ").append(version).append(": no <code>").append(companion.getSimpleName())
-                    .append("</code></li>");
+                out.append("<li>Minecraft ").append(version).append(": no <code>").append(simple).append("</code></li>");
             }
         }
         return out.append("</ul></details>").toString();
     }
 
-    /** One list item per moved member, each linking its key; a key some supported version lacks is marked. */
+    /** What {@code owner}'s companion adds to {@code type}'s page: the companion, its members and how to reach it. */
+    String companionBlock(final TypeElement type, final TypeElement owner) {
+        final String name = this.declaredCompanion(owner);
+        final boolean here = this.contentPresent();
+        final TypeElement companion = here ? this.resolve(owner) : null;
+        final String qualified = here ? companion.getQualifiedName().toString() : this.contentPackage(owner) + "." + name;
+        final String page = this.toRoot(type) + qualified.replace('.', '/') + ".html";
+        final StringBuilder out = new StringBuilder("<code>");
+        out.append(here ? "<a href=\"" + page + "\">" + name + "</a>" : name).append("</code>");
+        if (owner != type) {
+            out.append(" (through <code>").append(owner.getSimpleName()).append("</code>)");
+        }
+        if (here) {
+            final List<ExecutableElement> methods = ElementFilter.methodsIn(companion.getEnclosedElements()).stream()
+                .filter(m -> !m.getModifiers().contains(Modifier.PRIVATE)).toList();
+            if (methods.isEmpty()) {
+                // a companion that only takes over supertypes the core type no longer has
+                out.append(", which adds ").append(companion.getInterfaces().stream()
+                    .filter(t -> !((DeclaredType) t).asElement().equals(owner))
+                    .map(t -> "<code>" + ((DeclaredType) t).asElement().getSimpleName() + "</code>")
+                    .collect(Collectors.joining(", ")));
+            } else {
+                out.append(":<ul>");
+                for (final ExecutableElement method : methods) {
+                    out.append("<li><code><a href=\"").append(page).append('#').append(this.anchor(method)).append("\">")
+                        .append(method.getSimpleName()).append('(')
+                        .append(method.getParameters().stream().map(p -> this.simple(p.asType())).collect(Collectors.joining(", ")))
+                        .append(")</a></code></li>");
+                }
+                out.append("</ul>");
+            }
+        }
+        final String simple = type.getSimpleName().toString();
+        final String variable = Character.toLowerCase(simple.charAt(0)) + simple.substring(1);
+        final int typeParameters = here ? companion.getTypeParameters().size() : 0;
+        final String view = name + (typeParameters == 0 ? "" : "<" + "?, ".repeat(typeParameters).replaceAll(", $", "") + ">");
+        out.append("<p>Reach it with <code>").append(escape(view)).append(" content = ").append(variable).append(".content();</code>");
+        out.append(" (").append(here ? "requires" : "comes with").append(" <code>").append(escape(this.coordinate)).append("</code>)");
+        out.append(". Asking for a view the implementation doesn't provide throws <code>ClassCastException</code>.</p>");
+        return out.append(this.versionList(qualified, here ? "Other Minecraft versions" : "Published javadoc")).toString();
+    }
+
+    /** One list item per moved member, each naming its key as a link; a key some supported version lacks is marked. */
     String keyItems(final TypeElement from, final Map<String, String> moved) {
-        final String root = this.toRoot(from);
         final StringBuilder out = new StringBuilder();
         moved.forEach((member, key) -> {
             final TypeElement holder = this.keyHolder(key);
             out.append("<li><code>").append(member).append("</code> is <code>");
             if (holder != null) {
-                out.append("<a href=\"").append(root).append(this.page(holder)).append('#').append(key).append("\">")
+                out.append("<a href=\"").append(this.toRoot(from)).append(this.page(holder)).append('#').append(key).append("\">")
                     .append(holder.getSimpleName()).append('.').append(key).append("</a>");
+            } else if (!this.javadocUrl.isEmpty() && !this.versions.isEmpty()) {
+                final String latest = this.versions.get(this.versions.size() - 1);
+                final boolean version = !this.manifestDir.isEmpty() && this.manifest(latest).contains("MinecraftKeys#" + key)
+                    && !this.manifest(latest).contains("ContentKeys#" + key);
+                final String name = version ? "MinecraftKeys" : "ContentKeys";
+                out.append("<a href=\"").append(this.published(latest)).append(CONTENT_PACKAGE.replace('.', '/')).append("data/")
+                    .append(name).append(".html#").append(key).append("\">").append(name).append('.').append(key).append("</a>");
             } else {
                 out.append(key);
             }
@@ -220,5 +345,22 @@ final class ContentSupport {
             out.append("</li>");
         });
         return out.toString();
+    }
+
+    // the standard doclet's member anchor: name(erased.parameter.Types,...)
+    private String anchor(final ExecutableElement method) {
+        final List<String> types = method.getParameters().stream()
+            .map(p -> this.env.getTypeUtils().erasure(p.asType()).toString())
+            .collect(Collectors.toList());
+        if (method.isVarArgs() && !types.isEmpty()) {
+            final String last = types.remove(types.size() - 1);
+            types.add(last.substring(0, last.length() - 2) + "...");
+        }
+        return method.getSimpleName() + "(" + String.join(",", types) + ")";
+    }
+
+    private String simple(final TypeMirror type) {
+        final String erased = this.env.getTypeUtils().erasure(type).toString();
+        return erased.substring(erased.lastIndexOf('.') + 1);
     }
 }

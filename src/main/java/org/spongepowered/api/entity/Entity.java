@@ -77,7 +77,7 @@ import org.spongepowered.api.util.ContentHolder;
  *
  * <p>Blocks and items (when they are in inventories) are not entities.</p>
  *
- * @contentType
+ * @contentType ContentEntity
  */
 @DoNotStore
 public interface Entity extends ContentHolder, Identifiable, HoverEventSource<HoverEvent.ShowEntity>, Locatable, EntityProjectileSource, Sound.Emitter,
