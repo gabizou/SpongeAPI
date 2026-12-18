@@ -103,7 +103,12 @@ tasks {
                 "-Dsponge.content.coordinate=org.spongepowered:sponge-content-mc$minecraftVersion:${rootProject.version}",
                 "-Dsponge.content.manifests=${layout.buildDirectory.dir("content-manifest").get().asFile}",
                 "-Dsponge.content.versions=${versions.joinToString(",")}",
-                "-Dsponge.content.javadocUrl=${publishRoot}sponge-content-mc{mc}/${rootProject.version}/"
+                "-Dsponge.content.javadocUrl=${publishRoot}sponge-content-mc{mc}/${rootProject.version}/",
+                // local or published links to the other versions (set up in the root build)
+                "-Dsponge.content.linkMode=${rootProject.extra["contentJavadocLinks"]}",
+                "-Dsponge.content.localDocs=${rootProject.extra["contentLocalDocs"]}",
+                "-Dsponge.content.localVersions=${rootProject.extra["contentLocalVersions"]}",
+                "-Dsponge.content.outputDir=${layout.buildDirectory.dir("docs/contentJavadoc").get().asFile}"
             )
             tags("apiNote:a:API Note:", "implSpec:a:Implementation Requirements:", "implNote:a:Implementation Note:")
             addBooleanOption("quiet", true)

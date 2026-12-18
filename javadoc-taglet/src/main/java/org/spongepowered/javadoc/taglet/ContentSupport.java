@@ -82,6 +82,14 @@ final class ContentSupport {
     /** The versions to cross-link: the others in a version's run, all of them in core's. */
     final List<String> otherVersions = this.versions.stream().filter(v -> !v.equals(this.current)).toList();
     private final String manifestDir = System.getProperty("sponge.content.manifests", "");
+    /** {@code local} links built javadoc on disk (relative paths); anything else links the published javadoc. */
+    private final String linkMode = System.getProperty("sponge.content.linkMode", "remote");
+    /** Each version's local output directory, with a {@code {mc}} placeholder. */
+    private final String localDocs = System.getProperty("sponge.content.localDocs", "");
+    /** The versions whose local output the build produces; the others keep their published link. */
+    private final List<String> localVersions = split(System.getProperty("sponge.content.localVersions", ""));
+    /** This run's output directory, which relative links start from. */
+    private final String outputDir = System.getProperty("sponge.content.outputDir", "");
     private final Map<String, Set<String>> manifests = new HashMap<>();
     private final Map<String, TypeElement> resolved = new HashMap<>();
     private Boolean present;
@@ -253,12 +261,23 @@ final class ContentSupport {
         });
     }
 
-    private String published(final String version) {
+    /**
+     * Where version {@code version}'s javadoc is, as seen from {@code from}'s page: its locally built output (a relative
+     * path, so it works over file://) when {@code sponge.content.linkMode} is {@code local} and the version is one of
+     * {@code sponge.content.localVersions}, else its published URL.
+     */
+    private String published(final Element from, final String version) {
+        if (this.linkMode.equals("local") && this.localVersions.contains(version) && !this.outputDir.isEmpty()) {
+            final String relative = Path.of(this.outputDir).toAbsolutePath().normalize()
+                .relativize(Path.of(this.localDocs.replace("{mc}", version)).toAbsolutePath().normalize())
+                .toString().replace('\\', '/');
+            return this.toRoot(from) + relative + "/";
+        }
         return this.javadocUrl.replace("{mc}", version);
     }
 
     /** A list of the type's page in other versions' published javadoc; a note where a version lacks it. */
-    String versionList(final String qualifiedName, final String label) {
+    String versionList(final Element from, final String qualifiedName, final String label) {
         if (this.javadocUrl.isEmpty() || this.otherVersions.isEmpty()) {
             return "";
         }
@@ -267,7 +286,7 @@ final class ContentSupport {
         final StringBuilder out = new StringBuilder("<details><summary>").append(label).append("</summary><ul>");
         for (final String version : this.otherVersions) {
             if (this.versionHasType(version, qualifiedName)) {
-                out.append("<li><a href=\"").append(this.published(version)).append(page).append("\">Minecraft ")
+                out.append("<li><a href=\"").append(this.published(from, version)).append(page).append("\">Minecraft ")
                     .append(version).append("</a></li>");
             } else {
                 out.append("<li>Minecraft ").append(version).append(": no <code>").append(simple).append("</code></li>");
@@ -315,7 +334,7 @@ final class ContentSupport {
         out.append("<p>Reach it with <code>").append(escape(view)).append(" content = ").append(variable).append(".content();</code>");
         out.append(" (").append(here ? "requires" : "comes with").append(" <code>").append(escape(this.coordinate)).append("</code>)");
         out.append(". Asking for a view the implementation doesn't provide throws <code>ClassCastException</code>.</p>");
-        return out.append(this.versionList(qualified, here ? "Other Minecraft versions" : "Published javadoc")).toString();
+        return out.append(this.versionList(type, qualified, here ? "Other Minecraft versions" : "Published javadoc")).toString();
     }
 
     /** One list item per moved member, each naming its key as a link; a key some supported version lacks is marked. */
@@ -332,7 +351,7 @@ final class ContentSupport {
                 final boolean version = !this.manifestDir.isEmpty() && this.manifest(latest).contains("MinecraftKeys#" + key)
                     && !this.manifest(latest).contains("ContentKeys#" + key);
                 final String name = version ? "MinecraftKeys" : "ContentKeys";
-                out.append("<a href=\"").append(this.published(latest)).append(CONTENT_PACKAGE.replace('.', '/')).append("data/")
+                out.append("<a href=\"").append(this.published(from, latest)).append(CONTENT_PACKAGE.replace('.', '/')).append("data/")
                     .append(name).append(".html#").append(key).append("\">").append(name).append('.').append(key).append("</a>");
             } else {
                 out.append(key);

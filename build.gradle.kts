@@ -46,6 +46,23 @@ dependencies {
     taglet(project(":javadoc-taglet"))
 }
 
+// Javadoc content links: "local" links the javadoc built on disk (relative paths, works over file://), "remote"
+// the published javadoc. Remote on CI, local otherwise; -PcontentJavadocLinks=local|remote picks one.
+extra["contentJavadocLinks"] = providers.gradleProperty("contentJavadocLinks")
+    .getOrElse(if (System.getenv("CI") != null) "remote" else "local")
+extra["contentLocalDocs"] = "${projectDir.absolutePath.replace('\\', '/')}/content/minecraft-{mc}/build/docs/contentJavadoc"
+// 26.1's combined javadoc fails (shared Processor links Processors, which 26.1 lacks): it keeps its published link
+val contentJavadocSkipped = setOf("26.1")
+val contentJavadocVersions = subprojects.map { it.path }.filter { it.startsWith(":content:minecraft-") }
+    .map { it.removePrefix(":content:minecraft-") }.sorted().filter { it !in contentJavadocSkipped }
+extra["contentLocalVersions"] = contentJavadocVersions.joinToString(",")
+// core javadoc plus every version's combined javadoc, so all the local link targets exist
+tasks.register("allContentJavadoc") {
+    group = "documentation"
+    dependsOn(":javadoc")
+    contentJavadocVersions.forEach { dependsOn(":content:minecraft-$it:contentJavadoc") }
+}
+
 tasks {
     register("printSourceDirs") {
         doLast {
@@ -237,7 +254,11 @@ tasks {
                     "-Dsponge.content.versions=${contentVersions.joinToString(",")}",
                     "-Dsponge.content.javadocUrl=${providers.gradleProperty("javadocPublishRoot").get()}sponge-content-mc{mc}/${project.version}/",
                     "-Dsponge.content.coordinate=org.spongepowered:sponge-content-mc<mc>:${project.version}",
-                    "-Dsponge.content.manifests=${rootProject.project(":content:minecraft-26.4").layout.buildDirectory.dir("content-manifest").get().asFile}"
+                    "-Dsponge.content.manifests=${rootProject.project(":content:minecraft-26.4").layout.buildDirectory.dir("content-manifest").get().asFile}",
+                    "-Dsponge.content.linkMode=${rootProject.extra["contentJavadocLinks"]}",
+                    "-Dsponge.content.localDocs=${rootProject.extra["contentLocalDocs"]}",
+                    "-Dsponge.content.localVersions=${rootProject.extra["contentLocalVersions"]}",
+                    "-Dsponge.content.outputDir=${layout.buildDirectory.dir("docs/javadoc").get().asFile}"
                 )
             }
         }
