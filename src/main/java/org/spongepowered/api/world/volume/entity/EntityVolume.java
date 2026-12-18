@@ -108,10 +108,6 @@ public interface EntityVolume extends Volume {
      */
     Collection<? extends Entity> entities(AABB box, Predicate<? super Entity> filter);
 
-    default <T extends Entity> Collection<? extends T> entities(Class<? extends T> entityClass, AABB box) {
-        return this.entities(entityClass, box, entity -> true);
-    }
-
     default Optional<? extends Player> nearestPlayer(double x, double y, double z, double distance, @Nullable Predicate<? super Entity> predicate) {
         @Nullable Player nearest = null;
         double closest = -1.0D;
